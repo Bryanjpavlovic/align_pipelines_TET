@@ -1,0 +1,313 @@
+{
+  "report": "Tet_DV40_Temporary_Results.zip",
+  "report_sha256": "80606d0d2d7b4bcc8f17c900b5ada09b8c4f6e42b072f0e9818e5476aebbb0b7",
+  "target_x": 40,
+  "donors": {
+    "C40280": {
+      "vcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/temp_dv40_20261217/staged/gather/C40280/attempt_rdmb80nr/native/products/nuclear/candidate.vcf.gz",
+      "reference": "/mnt/beegfs/genomes_annotations/Tet_panel_Phasing/resources/references/chimp/reference.fa",
+      "source_x": 77.86123301993423,
+      "template_fraction": 0.5137344792595193,
+      "records": 10332177,
+      "phased_het_snps": 4943510,
+      "contigs": {
+        "CM054434.2": {
+          "records": 754417,
+          "records_sha256": "8e86281a4f3f2ba96364205f3fc4427bb718be5419c2c6f3b646a684a0574a13"
+        },
+        "CM054437.2": {
+          "records": 661851,
+          "records_sha256": "cd0da51879ac6b85ba9601ec2f3fd54584dd7e82bb3264373c1c06f5cb3af38e"
+        },
+        "CM054438.2": {
+          "records": 549452,
+          "records_sha256": "ecf32bf4961ffb394e4c8c231f023d03f4c0cef0126ace6ebf2c24a66b7215f3"
+        },
+        "CM054439.2": {
+          "records": 607321,
+          "records_sha256": "36f2534ea1ad481f753e18a42a6cfbc4520fdf5745b43a58654e708317858d5b"
+        },
+        "CM054440.2": {
+          "records": 663383,
+          "records_sha256": "b4eea844e2e3ef36a0a5769a8a8e1453e25a9aa7f8e5d0c9b3e1bfa3d9e59012"
+        },
+        "CM054441.2": {
+          "records": 496345,
+          "records_sha256": "de8f70d3e6a16bcdb88c44660cab45b04aabfcc2e0cd62c0306f2f122fd66256"
+        },
+        "CM054442.2": {
+          "records": 511794,
+          "records_sha256": "0759ce0f6cd372126083251010a8236aafb962d3dce17033fefc3338eb59e58e"
+        },
+        "CM054443.2": {
+          "records": 501545,
+          "records_sha256": "bf314f9d94de9c4b85a93bb5494d00941b3e54c9868f098b643a18dc65ee8ab8"
+        },
+        "CM054444.2": {
+          "records": 456473,
+          "records_sha256": "73a697e860fe59d9bd1026e3029eda881a65d2cdfef5544680d330d51d518c92"
+        },
+        "CM054445.2": {
+          "records": 470850,
+          "records_sha256": "9930cb43cf463b6fc725e42f6d1ca034332d1c3b99c426bca27d6cbac45bb014"
+        },
+        "CM054446.2": {
+          "records": 452444,
+          "records_sha256": "e4a9c94a804f089387c4c3e18c5ca9e6d1d2bdc1e1e193981e668d0120e18c35"
+        },
+        "CM054447.2": {
+          "records": 429728,
+          "records_sha256": "1975d4b7470f02234f286d8823ae105018c90d35f111e27d809dccd196273dbf"
+        },
+        "CM054448.2": {
+          "records": 470820,
+          "records_sha256": "652a2ffc87579f1d0b96843dcc67f0d98f41dadc6edab7f694fe1d701060e40b"
+        },
+        "CM054449.2": {
+          "records": 348861,
+          "records_sha256": "036e9e5dbdb2be15dc6516a9a2e81c0a3a82bd0690b9b08fda63c11917eb3409"
+        },
+        "CM054450.2": {
+          "records": 416778,
+          "records_sha256": "8afe4a6f08aed5d7e3b76c6ee4a046502f2c86f2b2b68600ffb3c1b3f6f9837f"
+        },
+        "CM054451.2": {
+          "records": 313356,
+          "records_sha256": "4fc86610c29815281b96576a07d14cd28b42134fc3003867ceb62049bb991f6f"
+        },
+        "CM054452.2": {
+          "records": 309982,
+          "records_sha256": "e1a80a4ebb1583f03e75ccf6b8f630f3c4dc9dcb6bd3dd58bb5f1e34d6728df5"
+        },
+        "CM054453.2": {
+          "records": 422243,
+          "records_sha256": "b91c89ae6587b7b731d9d83bd99301591e4f6115e6f81959c5297f6a10daf0a4"
+        },
+        "CM054454.2": {
+          "records": 300854,
+          "records_sha256": "7a57fb4ad7c53799e74e75fa8da40d1bdb2b51c1433802de0840b3b56092d018"
+        },
+        "CM054455.2": {
+          "records": 320700,
+          "records_sha256": "f680ad18d5a1f214e56cf84252190231a95d35ef13229fad10f63d1d2d1abc1d"
+        },
+        "CM054456.2": {
+          "records": 208371,
+          "records_sha256": "413850b73f3acd498973ff47d1c29a713dcaf1fd20758fcc8be84249d139efc9"
+        },
+        "CM068905.1": {
+          "records": 441630,
+          "records_sha256": "0f55535a0f94e41588d2293246f053e750d1afe1a60cdc956d60dea6218d75aa"
+        },
+        "CM068906.1": {
+          "records": 222979,
+          "records_sha256": "8c3d91e187324445f955be0b54bdb6cec62c9c279824e3a4567e61b7fe963224"
+        }
+      }
+    },
+    "C8861": {
+      "vcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/temp_dv40_20261217/staged/gather/C8861/attempt_0bwsue3n/native/products/nuclear/candidate.vcf.gz",
+      "reference": "/mnt/beegfs/genomes_annotations/Tet_panel_Phasing/resources/references/chimp/reference.fa",
+      "source_x": 81.70160215720225,
+      "template_fraction": 0.4895864823193541,
+      "records": 9173627,
+      "phased_het_snps": 4304010,
+      "contigs": {
+        "CM054434.2": {
+          "records": 534287,
+          "records_sha256": "4b3d02edf89edddd5c35545e96d8ce49c55b8a6fe4710dd4109e234c90c6644a"
+        },
+        "CM054437.2": {
+          "records": 563648,
+          "records_sha256": "6fd35704f462b06fb8d62878a901e6d99ebe2cbd121662944349706d89b93712"
+        },
+        "CM054438.2": {
+          "records": 539573,
+          "records_sha256": "4ab14742db11fd9c8a636d0e1ca2661f60b56a32b2920ca826651f64badb3887"
+        },
+        "CM054439.2": {
+          "records": 603020,
+          "records_sha256": "c8d7884a99c5b8a6fd699f70e306ac48b6226c2ff4a4fdf3a778f72be09ebcfb"
+        },
+        "CM054440.2": {
+          "records": 663616,
+          "records_sha256": "4fef572b4e9f3506b9f1eba6289bb4aa881ed08793634ceb5b53727949692aed"
+        },
+        "CM054441.2": {
+          "records": 395192,
+          "records_sha256": "92b89d6260fb102ecd48be77bac10cfb1ea253a4047f7e9c6dcf454cf037badb"
+        },
+        "CM054442.2": {
+          "records": 408320,
+          "records_sha256": "238f6b79903a08f447a1f121257b8e1d19e6c9ef499f22913150b257058b769f"
+        },
+        "CM054443.2": {
+          "records": 413604,
+          "records_sha256": "285a597a4d14b1e7881b3151d8086cc4e2e08cd17b0b698fe9accaebd9ba9c78"
+        },
+        "CM054444.2": {
+          "records": 517930,
+          "records_sha256": "d3181ac99eb36ac3de5c7d9ad698adfd9fc8f67167d1f02c43432b47f473121c"
+        },
+        "CM054445.2": {
+          "records": 422973,
+          "records_sha256": "8ca379dec205fa60858cf641439730f4b69017c1ccaad8bc008fb96ec0cd9adb"
+        },
+        "CM054446.2": {
+          "records": 266002,
+          "records_sha256": "adaf305646e643b66c6dffff0ad1c1b3b29238fd165729f4f96bd5e9f07344a0"
+        },
+        "CM054447.2": {
+          "records": 450173,
+          "records_sha256": "b7401ad688d079eb812202ced9f37929d88cd21742242f5ef48a38915d7ece2f"
+        },
+        "CM054448.2": {
+          "records": 312452,
+          "records_sha256": "2111040806a08cc58081c1c86ac0dc52a1388d4a8d2418615dee3e5ed33669b9"
+        },
+        "CM054449.2": {
+          "records": 364626,
+          "records_sha256": "7c6d595e4a5ca65680639804036a542b1c88c64b94ae466bd865ffc2719baba1"
+        },
+        "CM054450.2": {
+          "records": 408987,
+          "records_sha256": "51730650e6756f7cb103ae08db2f16986f799f44b2ae117e12a53e78cda6de10"
+        },
+        "CM054451.2": {
+          "records": 193709,
+          "records_sha256": "472cbddc54917310e4d033e46b029cfdd736702a8b132cbad595bed42ca8001b"
+        },
+        "CM054452.2": {
+          "records": 374415,
+          "records_sha256": "3f53673057a661933405bcff2772a9f5b56be45dfff1c64c7448c96409be6f6d"
+        },
+        "CM054453.2": {
+          "records": 287555,
+          "records_sha256": "8f7f934451a4d0317753e8bb14fdac1d00744b324c041bdaccc030910d899cad"
+        },
+        "CM054454.2": {
+          "records": 198183,
+          "records_sha256": "678e5dd562afa939db051a59b8dfc5af405fbc84cb7b6f7c3198335a2e08e757"
+        },
+        "CM054455.2": {
+          "records": 301367,
+          "records_sha256": "e1f8e19b6fa5b2fae40cf63b08661f9ac0cbbe85db7171b370d9523c992e6444"
+        },
+        "CM054456.2": {
+          "records": 186041,
+          "records_sha256": "0c4328b92cdf094427f251abbf0a3a2f46f156608f2664076e6d7aa33ae448db"
+        },
+        "CM068905.1": {
+          "records": 574261,
+          "records_sha256": "4be298e0ce6bb45cb1b2e9c5aa76642a6517bf632414a0da727db4827bfafc74"
+        },
+        "CM068906.1": {
+          "records": 193693,
+          "records_sha256": "b8fa9c0ccf4cde596b7bf8d24e9918abfea43dc061d8f1ac0525217aef84e08a"
+        }
+      }
+    },
+    "C3649": {
+      "vcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/temp_dv40_20261217/staged/gather/C3649/attempt_x82ydvxg/native/products/nuclear/candidate.vcf.gz",
+      "reference": "/mnt/beegfs/genomes_annotations/Tet_panel_Phasing/resources/references/chimp/reference.fa",
+      "source_x": 109.39882040430344,
+      "template_fraction": 0.3656346554027973,
+      "records": 6643609,
+      "phased_het_snps": 2351901,
+      "contigs": {
+        "CM054434.2": {
+          "records": 441449,
+          "records_sha256": "3c28fa588de708cdbec03d92272df39181140985f62c3d71b1ca43b9b9d8ff0c"
+        },
+        "CM054437.2": {
+          "records": 379528,
+          "records_sha256": "a9967c4005007b950f5fbfd4fb44658562b3b72cb37dc5b5af46c9475a7bed34"
+        },
+        "CM054438.2": {
+          "records": 333476,
+          "records_sha256": "610e7e68d604e96ffc99335c3a948e423af2a599b4567cb20bb955ae476e80dd"
+        },
+        "CM054439.2": {
+          "records": 381287,
+          "records_sha256": "475ecd47875ec4d61bc0ade96442028e69a4a86c90dd08a1cc77eee064dabd03"
+        },
+        "CM054440.2": {
+          "records": 390392,
+          "records_sha256": "091b8bcbbe19a74b3718a6dc5bb0d46541eb9dad2eb6322c8dfbf8f50132ce67"
+        },
+        "CM054441.2": {
+          "records": 344631,
+          "records_sha256": "76bc83c37f7b204d865aa898cc8c8279ffdc12fde7b0e8ac7a82859c7113b47c"
+        },
+        "CM054442.2": {
+          "records": 347514,
+          "records_sha256": "335053d2a819b8bc026b84d8b14f2fcb4a7035145529a778979960f3c4b748b4"
+        },
+        "CM054443.2": {
+          "records": 280250,
+          "records_sha256": "aa4dcb69dd58e296a1c0fe0505c10cdc2c3beef41a8cb03b6a41dbda132dae5b"
+        },
+        "CM054444.2": {
+          "records": 295309,
+          "records_sha256": "faf4865615b8437a5cc7e4bef3bbf138322000972dedfeeee456c9177aea6f9d"
+        },
+        "CM054445.2": {
+          "records": 267469,
+          "records_sha256": "488c63ad13f858f7cfea05f9bc103a4c4495757011c23c596886a98369c2d8f3"
+        },
+        "CM054446.2": {
+          "records": 282661,
+          "records_sha256": "bf120da0404bc956dc09d2a816e505c42ecef407d39416d5da5b8a7c7e3e6684"
+        },
+        "CM054447.2": {
+          "records": 311167,
+          "records_sha256": "e4501366931b5cbace4eaff76217426945f6f0cbec976d565db5e72442574090"
+        },
+        "CM054448.2": {
+          "records": 288717,
+          "records_sha256": "91772adb479b9619953c1182e45bdc5999ac5f4ea44b321f40aa552f480c9179"
+        },
+        "CM054449.2": {
+          "records": 205318,
+          "records_sha256": "6be52296ba98e2cf35817973dba855d82399175260b79b2b5e7a24cfa79e2e47"
+        },
+        "CM054450.2": {
+          "records": 239190,
+          "records_sha256": "c131c616fd41c9171d8e13f6fc5a522d73acf1dd127270dec2583d7420607823"
+        },
+        "CM054451.2": {
+          "records": 182307,
+          "records_sha256": "360e7d0e5dc5029395bd329d4c8e57f947d88054a0ca8a199cafb1b73daa71a5"
+        },
+        "CM054452.2": {
+          "records": 277754,
+          "records_sha256": "c2ac7b4c00032e8e1731cc9a56775045ec999621cbc2f5ec6be6488cff1b6d21"
+        },
+        "CM054453.2": {
+          "records": 247328,
+          "records_sha256": "58867aee1873ffa7f95a0de925184239834a1fd0aa5e07f2ce5f3ea4be5215d9"
+        },
+        "CM054454.2": {
+          "records": 192138,
+          "records_sha256": "1f4e9a08bdc1df8a7253060ec4dc46f295d85abd32a9581ff02984785d91920d"
+        },
+        "CM054455.2": {
+          "records": 232530,
+          "records_sha256": "543e143387135b48e5ab5d130cf014263643b1632ca44e06ee2465478af8f089"
+        },
+        "CM054456.2": {
+          "records": 147400,
+          "records_sha256": "c8fb20031f43d1495ab2682d8a6bf6572f8b5ffe2eb55e6fd9047c62efbae246"
+        },
+        "CM068905.1": {
+          "records": 410007,
+          "records_sha256": "8729983b95fb65ae5d8254f38df6a9e5b7ec6c65c0c5afa8deafc1a265185d5b"
+        },
+        "CM068906.1": {
+          "records": 165787,
+          "records_sha256": "418461e3a781322f02887b66aac8c0a7c48c9923f0864d78a2f3f2087f3aa6ea"
+        }
+      }
+    }
+  }
+}

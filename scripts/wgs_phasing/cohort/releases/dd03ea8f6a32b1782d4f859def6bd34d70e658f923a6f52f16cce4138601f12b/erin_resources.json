@@ -1,0 +1,38 @@
+{
+  "assets": {
+    "erin_mat": [
+      {
+        "name": "mPanPan1.mat.cur.20231122.fasta.gz",
+        "url": "https://genomeark.s3.amazonaws.com/species/Pan_paniscus/mPanPan1/assembly_curated/mPanPan1.mat.cur.20231122.fasta.gz",
+        "bytes": null
+      },
+      {
+        "name": "mPanPan1mat_to_mPanPan1_v2.0.wfmash_v0.13.0.bigChain.bb",
+        "url": "https://genomeark.s3.amazonaws.com/species/Pan_paniscus/mPanPan1/assembly_curated/comparative/mPanPan1mat_to_mPanPan1_v2.0.wfmash_v0.13.0.bigChain.bb",
+        "bytes": null
+      },
+      {
+        "name": "mPanPan1mat_to_mPanPan1_v2.0.wfmash_v0.13.0.bigChain.link.bb",
+        "url": "https://genomeark.s3.amazonaws.com/species/Pan_paniscus/mPanPan1/assembly_curated/comparative/mPanPan1mat_to_mPanPan1_v2.0.wfmash_v0.13.0.bigChain.link.bb",
+        "bytes": null
+      }
+    ],
+    "erin_pat": [
+      {
+        "name": "mPanPan1.pat.cur.20231122.fasta.gz",
+        "url": "https://genomeark.s3.amazonaws.com/species/Pan_paniscus/mPanPan1/assembly_curated/mPanPan1.pat.cur.20231122.fasta.gz",
+        "bytes": null
+      },
+      {
+        "name": "mPanPan1pat_to_mPanPan1_v2.0.wfmash_v0.13.0.bigChain.bb",
+        "url": "https://genomeark.s3.amazonaws.com/species/Pan_paniscus/mPanPan1/assembly_curated/comparative/mPanPan1pat_to_mPanPan1_v2.0.wfmash_v0.13.0.bigChain.bb",
+        "bytes": null
+      },
+      {
+        "name": "mPanPan1pat_to_mPanPan1_v2.0.wfmash_v0.13.0.bigChain.link.bb",
+        "url": "https://genomeark.s3.amazonaws.com/species/Pan_paniscus/mPanPan1/assembly_curated/comparative/mPanPan1pat_to_mPanPan1_v2.0.wfmash_v0.13.0.bigChain.link.bb",
+        "bytes": null
+      }
+    ]
+  }
+}

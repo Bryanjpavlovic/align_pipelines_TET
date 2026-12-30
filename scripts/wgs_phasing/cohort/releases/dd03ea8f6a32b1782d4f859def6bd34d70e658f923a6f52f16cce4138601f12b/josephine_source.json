@@ -1,0 +1,43 @@
+{
+  "canonical": "/mnt/beegfs/genomes_annotations/Tet_panel_Phasing/resources/assemblies/JOS3C1/qualified_r10",
+  "legacy": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/Session01/runs/r10/jobs/context_JOS3C1/outputs",
+  "products": {
+    "qualified_bundle.json": {
+      "bytes": 67204,
+      "mtime_ns": 1795920661000000000,
+      "sha256": "64457464ed01534430e2aad186b1c540b37f19af23c05e9de013a21ce88a5e17"
+    },
+    "qualified.vcf.gz": {
+      "bytes": 80760044,
+      "mtime_ns": 1795920658000000000,
+      "sha256": null
+    },
+    "genotype_callable.bed.gz": {
+      "bytes": 379031,
+      "mtime_ns": 1795915890000000000,
+      "sha256": "cc2a0172ee40106f5eaf7e9985b163878daf24b8622d534b509a0ea517e3eb9b"
+    },
+    "supported_phase.bed.gz": {
+      "bytes": 868862,
+      "mtime_ns": 1795920660000000000,
+      "sha256": "f7a26a89b5d3fb20eaf6d530b9ced17070f58a7843b8b1e88208b4cef4f5fd98"
+    },
+    "qualified.vcf.gz.csi": {
+      "bytes": 1332523,
+      "mtime_ns": 1795920660000000000,
+      "sha256": "91be4aa6947dfd38e27345730e38bf9cfac94aceed83de095ff4770514e87ec5"
+    },
+    "genotype_callable.bed.gz.csi": {
+      "bytes": 16086,
+      "mtime_ns": 1795915890000000000,
+      "sha256": "4e83b3099ed8b4fcc2e445091138ec4a32c09613658e516332b681412de9671f"
+    },
+    "supported_phase.bed.gz.csi": {
+      "bytes": 12483,
+      "mtime_ns": 1795920660000000000,
+      "sha256": "624872efa00640174769dc086794217d3c84ecd50db7a5cc7d54a9035d0f7266"
+    }
+  },
+  "assembly": "GCA_028885655.2",
+  "donor": "JOS3C1"
+}

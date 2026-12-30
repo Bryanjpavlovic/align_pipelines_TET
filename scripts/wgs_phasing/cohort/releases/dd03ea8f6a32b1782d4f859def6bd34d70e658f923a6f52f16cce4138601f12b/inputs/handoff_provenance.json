@@ -1,0 +1,46 @@
+{
+  "schema": "cohort_production_handoff_provenance_v1",
+  "review_date": "2026-12-03",
+  "handoffs": [
+    {
+      "filename": "wgs_phasing_continuation_20261129_session01_handoff.zip",
+      "bytes": 4187721,
+      "sha256": "d5b49c42b1143a2d4c95f38b6555b1132a09150b1f6c4e96990d2a7e2ca33b3f"
+    },
+    {
+      "filename": "continuation_20261129_wgs_phasing_finalization_session02_handoff.zip",
+      "bytes": 627778,
+      "sha256": "c2c615ca6eaea903f0c5c0a6bd214963347df667c69c74b83370749632630574"
+    },
+    {
+      "filename": "wgs_native_phase_20261129_session03_handoff.zip",
+      "bytes": 9907913,
+      "sha256": "75396c32f13bdcaae2f6bc9eab540e4ff1dfb76b0d85934f0c5e1091e76e6ea7"
+    },
+    {
+      "filename": "wgs_phasing_finalization_session04_handoff.zip",
+      "bytes": 6666269,
+      "sha256": "c9af90269e4bf32c4308194eaca92c123930b74da67a11435540c7a020e4f45d"
+    }
+  ],
+  "production_policy": {
+    "assembly_default": "off",
+    "C8861_panel": "western_kevin_coverage_oriented_tradeoff",
+    "other_chimp_panel": "western_with_verified_self_alias_exclusion",
+    "native_composition": "physical_read_links_last",
+    "new_pooled_data": "new_donor_version_and_new_calls",
+    "Chinobo_reference": "user_approved_shared_bonobo_reference_with_CongoA4B",
+    "extra_calibration_rounds": false
+  },
+  "scope": {
+    "target_donors": 28,
+    "auxiliary_relatives": 13,
+    "project_pairs": 132,
+    "reused_project_pairs": 12,
+    "project_mapping_tasks": 120,
+    "delivered_BAMs": 72,
+    "held_external_WGS_sources": 3,
+    "unassigned_project_pairs": 4
+  },
+  "local_verification": "Real small BAM/VCF/reference/Beagle integration; mocked DeepVariant orchestration and Slurm boundaries; no cluster execution."
+}

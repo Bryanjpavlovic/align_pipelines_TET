@@ -1,0 +1,472 @@
+{
+  "assembly_report_url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/029/289/425/GCA_029289425.2_NHGRI_mPanPan1-v2.0_pri/GCA_029289425.2_NHGRI_mPanPan1-v2.0_pri_assembly_report.txt",
+  "assembly_report_sha256": "0af76632bdb61eb2e452375d663fd63f79312136043fc64d06babb4b3e696a49",
+  "mt_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_001644.1&rettype=fasta&retmode=text",
+  "mt_sequence_sha256": "ec687eb19fbc357293c86ef019711dfa7dfeabece6953f930cf3d57cb9713b75",
+  "mt_length": 16563,
+  "mt_file_sha256": "77a392f86be73172f5a2dd49c83faf5f79e9c167a05c465435504efc2ee61522",
+  "mt_header": ">NC_001644.1 Pan paniscus mitochondrion, complete genome",
+  "assembly": "GCA_029289425.2",
+  "assembly_name": "NHGRI_mPanPan1-v2.0_pri",
+  "par_coordinate_convention": "0-based half-open",
+  "par_intervals": {
+    "CM055495.2": [
+      [
+        66616,
+        2524164
+      ],
+      [
+        156404477,
+        156498516
+      ]
+    ],
+    "CM055496.2": [
+      [
+        26803,
+        122941
+      ],
+      [
+        44400654,
+        46917586
+      ]
+    ]
+  },
+  "par_named_intervals": [
+    {
+      "contig": "CM055495.2",
+      "source_name": "chrX_mat_hsaX",
+      "name": "PAR1",
+      "start0": 66616,
+      "end0": 2524164,
+      "strand": "+"
+    },
+    {
+      "contig": "CM055495.2",
+      "source_name": "chrX_mat_hsaX",
+      "name": "PAR2",
+      "start0": 156404477,
+      "end0": 156498516,
+      "strand": "+"
+    },
+    {
+      "contig": "CM055496.2",
+      "source_name": "chrY_pat_hsaY",
+      "name": "PAR2",
+      "start0": 26803,
+      "end0": 122941,
+      "strand": "-"
+    },
+    {
+      "contig": "CM055496.2",
+      "source_name": "chrY_pat_hsaY",
+      "name": "PAR1",
+      "start0": 44400654,
+      "end0": 46917586,
+      "strand": "-"
+    }
+  ],
+  "annotation_sources": {
+    "mPanPan1_v2.0.GenomeFeature_v1.0.bb": {
+      "url": "https://genomeark.s3.amazonaws.com/species/Pan_paniscus/mPanPan1/assembly_curated/pattern/mPanPan1_v2.0.GenomeFeature_v1.0.bb",
+      "sha256": "99469ab2e414d8cf2c06b0078ecce61dc5d2c14e2bd5bd7ee83c0915bfc03a09",
+      "bytes": 56213
+    },
+    "mPanPan1_v2.0.alias": {
+      "url": "https://raw.githubusercontent.com/marbl/T2T-Browser/main/T2Tgenomes/mPanPan1_v2.0/mPanPan1_v2.0.alias",
+      "sha256": "028a0aa7768ef367c8ea805504d58ead9cb3dc5c8101b577afa508a37a973ae3",
+      "bytes": 6680
+    },
+    "mPanPan1_v2.0.sizes": {
+      "url": "https://raw.githubusercontent.com/marbl/T2T-Browser/main/T2Tgenomes/mPanPan1_v2.0/mPanPan1_v2.0.sizes",
+      "sha256": "c3c8afda58b1ba5770e393ea95fe6afe30c5a2f42a7bb096520c3324fa481812",
+      "bytes": 2171
+    }
+  },
+  "par_source_track": "https://raw.githubusercontent.com/marbl/T2T-Browser/main/T2Tgenomes/mPanPan1_v2.0/asm.trackDb.txt",
+  "par_methods": "https://raw.githubusercontent.com/marbl/T2T-Browser/main/T2Tgenomes/html/genomeFeature.html",
+  "par_qualification": "Published mPanPan1_v2.0 source chromosome names match the assembly report sequence names; MARBL alias table explicitly maps both to their GenBank primary .2 accessions; source sizes agree with assembly report. Runtime still must validate supplied FASTA sequence identity against qualified local sequence registry.",
+  "sex_chromosome_alias_rows": [
+    "chrX_mat_hsaX\tmPanPan1#M#chrX_mat_hsaX\tCM054507.2\tX\tCM055495.2\tNC_073272.2\tchrX\thsaX",
+    "chrY_pat_hsaY\tmPanPan1#P#chrY_pat_hsaY\tCM054483.2\tY\tCM055496.2\tNC_073273.2\tchrY\thsaY"
+  ],
+  "par_bed_rows": [
+    "chrX_mat_hsaX\t66616\t2524164\tPAR1\t100\t+\t66616\t2524164\t151,203,153",
+    "chrX_mat_hsaX\t156404477\t156498516\tPAR2\t100\t+\t156404477\t156498516\t151,203,153",
+    "chrY_pat_hsaY\t26803\t122941\tPAR2\t100\t-\t26803\t122941\t151,203,153",
+    "chrY_pat_hsaY\t44400654\t46917586\tPAR1\t100\t-\t44400654\t46917586\t151,203,153"
+  ],
+  "assembly_sequences": [
+    {
+      "sequence_name": "chr1_pat_hsa1",
+      "role": "assembled-molecule",
+      "molecule": "1",
+      "location_type": "Chromosome",
+      "genbank": "CM055472.2",
+      "relationship": "=",
+      "refseq": "NC_073249.2",
+      "unit": "Primary Assembly",
+      "length": 227705052,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr2_mat_hsa3",
+      "role": "assembled-molecule",
+      "molecule": "2",
+      "location_type": "Chromosome",
+      "genbank": "CM068944.1",
+      "relationship": "=",
+      "refseq": "NC_085926.1",
+      "unit": "Primary Assembly",
+      "length": 196431891,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr3_pat_hsa4",
+      "role": "assembled-molecule",
+      "molecule": "3",
+      "location_type": "Chromosome",
+      "genbank": "CM055475.2",
+      "relationship": "=",
+      "refseq": "NC_073252.2",
+      "unit": "Primary Assembly",
+      "length": 188614375,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr4_mat_hsa5",
+      "role": "assembled-molecule",
+      "molecule": "4",
+      "location_type": "Chromosome",
+      "genbank": "CM055476.2",
+      "relationship": "=",
+      "refseq": "NC_073253.2",
+      "unit": "Primary Assembly",
+      "length": 176551333,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr5_pat_hsa6",
+      "role": "assembled-molecule",
+      "molecule": "5",
+      "location_type": "Chromosome",
+      "genbank": "CM055477.2",
+      "relationship": "=",
+      "refseq": "NC_073254.2",
+      "unit": "Primary Assembly",
+      "length": 191151712,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr6_mat_hsa7",
+      "role": "assembled-molecule",
+      "molecule": "6",
+      "location_type": "Chromosome",
+      "genbank": "CM055478.2",
+      "relationship": "=",
+      "refseq": "NC_073255.2",
+      "unit": "Primary Assembly",
+      "length": 196309857,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr7_pat_hsa8",
+      "role": "assembled-molecule",
+      "molecule": "7",
+      "location_type": "Chromosome",
+      "genbank": "CM055479.2",
+      "relationship": "=",
+      "refseq": "NC_073256.2",
+      "unit": "Primary Assembly",
+      "length": 162793952,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr8_mat_hsa10",
+      "role": "assembled-molecule",
+      "molecule": "8",
+      "location_type": "Chromosome",
+      "genbank": "CM055480.2",
+      "relationship": "=",
+      "refseq": "NC_073257.2",
+      "unit": "Primary Assembly",
+      "length": 147028407,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr9_pat_hsa11",
+      "role": "assembled-molecule",
+      "molecule": "9",
+      "location_type": "Chromosome",
+      "genbank": "CM055481.2",
+      "relationship": "=",
+      "refseq": "NC_073258.2",
+      "unit": "Primary Assembly",
+      "length": 135750398,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr10_mat_hsa12",
+      "role": "assembled-molecule",
+      "molecule": "10",
+      "location_type": "Chromosome",
+      "genbank": "CM055482.2",
+      "relationship": "=",
+      "refseq": "NC_073259.2",
+      "unit": "Primary Assembly",
+      "length": 141815175,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr11_mat_hsa9",
+      "role": "assembled-molecule",
+      "molecule": "11",
+      "location_type": "Chromosome",
+      "genbank": "CM055483.2",
+      "relationship": "=",
+      "refseq": "NC_073260.2",
+      "unit": "Primary Assembly",
+      "length": 124758961,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr12_mat_hsa2a",
+      "role": "assembled-molecule",
+      "molecule": "12",
+      "location_type": "Chromosome",
+      "genbank": "CM055484.2",
+      "relationship": "=",
+      "refseq": "NC_073261.2",
+      "unit": "Primary Assembly",
+      "length": 126551469,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr13_mat_hsa2b",
+      "role": "assembled-molecule",
+      "molecule": "13",
+      "location_type": "Chromosome",
+      "genbank": "CM055485.2",
+      "relationship": "=",
+      "refseq": "NC_073262.2",
+      "unit": "Primary Assembly",
+      "length": 144872268,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr14_pat_hsa13",
+      "role": "assembled-molecule",
+      "molecule": "14",
+      "location_type": "Chromosome",
+      "genbank": "CM055486.2",
+      "relationship": "=",
+      "refseq": "NC_073263.2",
+      "unit": "Primary Assembly",
+      "length": 116126430,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr15_mat_hsa14",
+      "role": "assembled-molecule",
+      "molecule": "15",
+      "location_type": "Chromosome",
+      "genbank": "CM055487.2",
+      "relationship": "=",
+      "refseq": "NC_073264.2",
+      "unit": "Primary Assembly",
+      "length": 108452746,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr16_pat_hsa15",
+      "role": "assembled-molecule",
+      "molecule": "16",
+      "location_type": "Chromosome",
+      "genbank": "CM055488.2",
+      "relationship": "=",
+      "refseq": "NC_073265.2",
+      "unit": "Primary Assembly",
+      "length": 91859929,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr17_mat_hsa18",
+      "role": "assembled-molecule",
+      "molecule": "17",
+      "location_type": "Chromosome",
+      "genbank": "CM055489.2",
+      "relationship": "=",
+      "refseq": "NC_073266.2",
+      "unit": "Primary Assembly",
+      "length": 98270466,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr18_pat_hsa16",
+      "role": "assembled-molecule",
+      "molecule": "18",
+      "location_type": "Chromosome",
+      "genbank": "CM055490.2",
+      "relationship": "=",
+      "refseq": "NC_073267.2",
+      "unit": "Primary Assembly",
+      "length": 100427192,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr19_pat_hsa17",
+      "role": "assembled-molecule",
+      "molecule": "19",
+      "location_type": "Chromosome",
+      "genbank": "CM055491.2",
+      "relationship": "=",
+      "refseq": "NC_073268.2",
+      "unit": "Primary Assembly",
+      "length": 100792412,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr20_pat_hsa19",
+      "role": "assembled-molecule",
+      "molecule": "20",
+      "location_type": "Chromosome",
+      "genbank": "CM055492.2",
+      "relationship": "=",
+      "refseq": "NC_073269.2",
+      "unit": "Primary Assembly",
+      "length": 70721293,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr21_mat_hsa20",
+      "role": "assembled-molecule",
+      "molecule": "21",
+      "location_type": "Chromosome",
+      "genbank": "CM055493.2",
+      "relationship": "=",
+      "refseq": "NC_073270.2",
+      "unit": "Primary Assembly",
+      "length": 76791327,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr22_pat_hsa21",
+      "role": "assembled-molecule",
+      "molecule": "22",
+      "location_type": "Chromosome",
+      "genbank": "CM055494.2",
+      "relationship": "=",
+      "refseq": "NC_073271.2",
+      "unit": "Primary Assembly",
+      "length": 48483276,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr23_pat_hsa22",
+      "role": "assembled-molecule",
+      "molecule": "23",
+      "location_type": "Chromosome",
+      "genbank": "CM068945.1",
+      "relationship": "=",
+      "refseq": "NC_085927.1",
+      "unit": "Primary Assembly",
+      "length": 65052380,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chrX_mat_hsaX",
+      "role": "assembled-molecule",
+      "molecule": "X",
+      "location_type": "Chromosome",
+      "genbank": "CM055495.2",
+      "relationship": "=",
+      "refseq": "NC_073272.2",
+      "unit": "Primary Assembly",
+      "length": 160241051,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chrY_pat_hsaY",
+      "role": "assembled-molecule",
+      "molecule": "Y",
+      "location_type": "Chromosome",
+      "genbank": "CM055496.2",
+      "relationship": "=",
+      "refseq": "NC_073273.2",
+      "unit": "Primary Assembly",
+      "length": 46954669,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr1522_pat_hsa1421_random_utig4-145",
+      "role": "unplaced-scaffold",
+      "molecule": "na",
+      "location_type": "na",
+      "genbank": "JARIFH020000026.1",
+      "relationship": "=",
+      "refseq": "NW_026946709.1",
+      "unit": "Primary Assembly",
+      "length": 93210,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr1522_pat_hsa1421_random_utig4-147",
+      "role": "unplaced-scaffold",
+      "molecule": "na",
+      "location_type": "na",
+      "genbank": "JARIFH020000027.1",
+      "relationship": "=",
+      "refseq": "NW_026946710.1",
+      "unit": "Primary Assembly",
+      "length": 56087,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr1522_pat_hsa1421_random_utig4-839",
+      "role": "unplaced-scaffold",
+      "molecule": "na",
+      "location_type": "na",
+      "genbank": "JARIFH020000028.1",
+      "relationship": "=",
+      "refseq": "NW_026946711.1",
+      "unit": "Primary Assembly",
+      "length": 50461,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr1522_pat_hsa1421_random_utig4-95",
+      "role": "unplaced-scaffold",
+      "molecule": "na",
+      "location_type": "na",
+      "genbank": "JARIFH020000029.1",
+      "relationship": "=",
+      "refseq": "NW_026946712.1",
+      "unit": "Primary Assembly",
+      "length": 25162,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "chr1522_pat_hsa1421_random_utig4-325",
+      "role": "unplaced-scaffold",
+      "molecule": "na",
+      "location_type": "na",
+      "genbank": "JARIFH020000030.1",
+      "relationship": "=",
+      "refseq": "NW_026946713.1",
+      "unit": "Primary Assembly",
+      "length": 155767,
+      "ucsc": "na"
+    },
+    {
+      "sequence_name": "MT",
+      "role": "assembled-molecule",
+      "molecule": "MT",
+      "location_type": "Mitochondrion",
+      "genbank": "na",
+      "relationship": "<>",
+      "refseq": "NC_001644.1",
+      "unit": "non-nuclear",
+      "length": 16563,
+      "ucsc": "na"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "schema": "bonobo_analysis_reference_config_v1",
+  "species": "bonobo",
+  "assembly": "GCA_029289425.2",
+  "assembly_name": "NHGRI_mPanPan1-v2.0_pri",
+  "coordinate_convention": "0-based half-open",
+  "source_fasta": "/mnt/beegfs/genomes_annotations/ancestral_genomes/Anc1_geno_graph/Phase007_Pangenome_Graph_Build/round1_closeout_20260911_v1/graph_inputs/extant_from_cat_hal/GCA_029289425.2.fa",
+  "source_fasta_bytes": 3285450229,
+  "source_fai_sha256": "fd0b215695ec8effbd49821c8254548fc505f38753b1a32debaf88c4af6a2ce3",
+  "source_lengths": {
+    "CM055472.2": 227705052,
+    "CM068944.1": 196431891,
+    "CM055475.2": 188614375,
+    "CM055476.2": 176551333,
+    "CM055477.2": 191151712,
+    "CM055478.2": 196309857,
+    "CM055479.2": 162793952,
+    "CM055480.2": 147028407,
+    "CM055481.2": 135750398,
+    "CM055482.2": 141815175,
+    "CM055483.2": 124758961,
+    "CM055484.2": 126551469,
+    "CM055485.2": 144872268,
+    "CM055486.2": 116126430,
+    "CM055487.2": 108452746,
+    "CM055488.2": 91859929,
+    "CM055489.2": 98270466,
+    "CM055490.2": 100427192,
+    "CM055491.2": 100792412,
+    "CM055492.2": 70721293,
+    "CM055493.2": 76791327,
+    "CM055494.2": 48483276,
+    "CM068945.1": 65052380,
+    "CM055495.2": 160241051,
+    "CM055496.2": 46954669,
+    "JARIFH020000026.1": 93210,
+    "JARIFH020000027.1": 56087,
+    "JARIFH020000028.1": 50461,
+    "JARIFH020000029.1": 25162,
+    "JARIFH020000030.1": 155767
+  },
+  "nuclear_lengths": {
+    "CM055472.2": 227705052,
+    "CM068944.1": 196431891,
+    "CM055475.2": 188614375,
+    "CM055476.2": 176551333,
+    "CM055477.2": 191151712,
+    "CM055478.2": 196309857,
+    "CM055479.2": 162793952,
+    "CM055480.2": 147028407,
+    "CM055481.2": 135750398,
+    "CM055482.2": 141815175,
+    "CM055483.2": 124758961,
+    "CM055484.2": 126551469,
+    "CM055485.2": 144872268,
+    "CM055486.2": 116126430,
+    "CM055487.2": 108452746,
+    "CM055488.2": 91859929,
+    "CM055489.2": 98270466,
+    "CM055490.2": 100427192,
+    "CM055491.2": 100792412,
+    "CM055492.2": 70721293,
+    "CM055493.2": 76791327,
+    "CM055494.2": 48483276,
+    "CM068945.1": 65052380,
+    "CM055495.2": 160241051,
+    "CM055496.2": 46954669
+  },
+  "autosomes": [
+    "CM055472.2",
+    "CM068944.1",
+    "CM055475.2",
+    "CM055476.2",
+    "CM055477.2",
+    "CM055478.2",
+    "CM055479.2",
+    "CM055480.2",
+    "CM055481.2",
+    "CM055482.2",
+    "CM055483.2",
+    "CM055484.2",
+    "CM055485.2",
+    "CM055486.2",
+    "CM055487.2",
+    "CM055488.2",
+    "CM055489.2",
+    "CM055490.2",
+    "CM055491.2",
+    "CM055492.2",
+    "CM055493.2",
+    "CM055494.2",
+    "CM068945.1"
+  ],
+  "x_contig": "CM055495.2",
+  "y_contig": "CM055496.2",
+  "mt_contig": "chrM",
+  "unplaced_contigs": [
+    "JARIFH020000026.1",
+    "JARIFH020000027.1",
+    "JARIFH020000028.1",
+    "JARIFH020000029.1",
+    "JARIFH020000030.1"
+  ],
+  "source_aliases": {
+    "CM055472.2": "chr1_pat_hsa1",
+    "CM068944.1": "chr2_mat_hsa3",
+    "CM055475.2": "chr3_pat_hsa4",
+    "CM055476.2": "chr4_mat_hsa5",
+    "CM055477.2": "chr5_pat_hsa6",
+    "CM055478.2": "chr6_mat_hsa7",
+    "CM055479.2": "chr7_pat_hsa8",
+    "CM055480.2": "chr8_mat_hsa10",
+    "CM055481.2": "chr9_pat_hsa11",
+    "CM055482.2": "chr10_mat_hsa12",
+    "CM055483.2": "chr11_mat_hsa9",
+    "CM055484.2": "chr12_mat_hsa2a",
+    "CM055485.2": "chr13_mat_hsa2b",
+    "CM055486.2": "chr14_pat_hsa13",
+    "CM055487.2": "chr15_mat_hsa14",
+    "CM055488.2": "chr16_pat_hsa15",
+    "CM055489.2": "chr17_mat_hsa18",
+    "CM055490.2": "chr18_pat_hsa16",
+    "CM055491.2": "chr19_pat_hsa17",
+    "CM055492.2": "chr20_pat_hsa19",
+    "CM055493.2": "chr21_mat_hsa20",
+    "CM055494.2": "chr22_pat_hsa21",
+    "CM068945.1": "chr23_pat_hsa22",
+    "CM055495.2": "chrX_mat_hsaX",
+    "CM055496.2": "chrY_pat_hsaY",
+    "JARIFH020000026.1": "chr1522_pat_hsa1421_random_utig4-145",
+    "JARIFH020000027.1": "chr1522_pat_hsa1421_random_utig4-147",
+    "JARIFH020000028.1": "chr1522_pat_hsa1421_random_utig4-839",
+    "JARIFH020000029.1": "chr1522_pat_hsa1421_random_utig4-95",
+    "JARIFH020000030.1": "chr1522_pat_hsa1421_random_utig4-325"
+  },
+  "par_intervals": {
+    "CM055495.2": [
+      [
+        66616,
+        2524164
+      ],
+      [
+        156404477,
+        156498516
+      ]
+    ],
+    "CM055496.2": [
+      [
+        26803,
+        122941
+      ],
+      [
+        44400654,
+        46917586
+      ]
+    ]
+  },
+  "par_status": "qualified",
+  "sex_chromosome_hold_reason": null,
+  "source_metadata": {
+    "assembly": "GCA_029289425.2",
+    "file": "GCA_029289425.2.sequence_reports.json",
+    "retrieved_utc": "2026-11-02",
+    "sequence_reports": 30,
+    "sha256": "95a7893ef0c330bd9168d4598adfac9b9e0d5e0df06fbf7d24a3c982540cec3d",
+    "url": "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/accession/GCA_029289425.2/sequence_reports"
+  },
+  "assembly_report": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/029/289/425/GCA_029289425.2_NHGRI_mPanPan1-v2.0_pri/GCA_029289425.2_NHGRI_mPanPan1-v2.0_pri_assembly_report.txt",
+    "file": "bonobo_reference_assets/assembly_report.txt",
+    "sha256": "0af76632bdb61eb2e452375d663fd63f79312136043fc64d06babb4b3e696a49"
+  },
+  "mitochondrial_reference": {
+    "accession": "NC_001644.1",
+    "length": 16563,
+    "output_contig": "chrM",
+    "file": "bonobo_reference_assets/NC_001644.1.fa",
+    "policy": "Append the exact bonobo RefSeq mitochondrial sequence; this is separate from the graph nuclear coordinate system.",
+    "sha256": "77a392f86be73172f5a2dd49c83faf5f79e9c167a05c465435504efc2ee61522",
+    "sequence_sha256": "ec687eb19fbc357293c86ef019711dfa7dfeabece6953f930cf3d57cb9713b75",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_001644.1&rettype=fasta&retmode=text"
+  },
+  "qualification_scope": "Exact assembly report and pinned local source path, size, mtime and FAI; literal names/lengths; published v2 PARs and accession aliases. Runtime records full source sequence digests. No claim of independent whole-genome sequence revalidation.",
+  "hybrid_use": "User authorized the same bonobo native reference for female F1 Chinobo and reported male bonobo father CongoA4B. F1 mapping/calling uses this shared coordinate frame and does not imply pure bonobo ancestry.",
+  "source_fasta_mtime_ns": 1790405030000000000,
+  "par_qualification": {
+    "file": "bonobo_reference_assets/metadata.json",
+    "sha256": "ebfb9364ba899c07353df52350ea126c7bf48378b9fc6d25cb57fcbcfe43f7ac",
+    "method": "Published v2 intervals on named chromosomes; primary .2 accessions explicitly mapped by consortium alias table; exact source registry and literal sequence dictionary checked at runtime.",
+    "assets": {
+      "mPanPan1_v2.0.GenomeFeature_v1.0.bb": {
+        "file": "bonobo_reference_assets/mPanPan1_v2.0.GenomeFeature_v1.0.bb",
+        "sha256": "99469ab2e414d8cf2c06b0078ecce61dc5d2c14e2bd5bd7ee83c0915bfc03a09"
+      },
+      "mPanPan1_v2.0.GenomeFeature_v1.0.bed": {
+        "file": "bonobo_reference_assets/mPanPan1_v2.0.GenomeFeature_v1.0.bed",
+        "sha256": "214cefcedbc0083d1b2e400579ae958b7d8b29f612424efc7ca423960217b138"
+      },
+      "mPanPan1_v2.0.alias": {
+        "file": "bonobo_reference_assets/mPanPan1_v2.0.alias",
+        "sha256": "028a0aa7768ef367c8ea805504d58ead9cb3dc5c8101b577afa508a37a973ae3"
+      },
+      "mPanPan1_v2.0.sizes": {
+        "file": "bonobo_reference_assets/mPanPan1_v2.0.sizes",
+        "sha256": "c3c8afda58b1ba5770e393ea95fe6afe30c5a2f42a7bb096520c3324fa481812"
+      }
+    }
+  }
+}

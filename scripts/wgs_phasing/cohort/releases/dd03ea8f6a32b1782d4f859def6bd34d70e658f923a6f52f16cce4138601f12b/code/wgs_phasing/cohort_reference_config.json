@@ -1,0 +1,257 @@
+{
+  "schema": "cohort_reference_config_v1",
+  "coordinate_convention": "0-based half-open",
+  "human": {
+    "assembly": "CHM13v2.0_maskedY_rCRS",
+    "x_contig": "chrX",
+    "y_contig": "chrY",
+    "mt_contig": "chrM",
+    "autosomes": [
+      "chr1",
+      "chr2",
+      "chr3",
+      "chr4",
+      "chr5",
+      "chr6",
+      "chr7",
+      "chr8",
+      "chr9",
+      "chr10",
+      "chr11",
+      "chr12",
+      "chr13",
+      "chr14",
+      "chr15",
+      "chr16",
+      "chr17",
+      "chr18",
+      "chr19",
+      "chr20",
+      "chr21",
+      "chr22"
+    ],
+    "nuclear_lengths": {
+      "chr1": 248387328,
+      "chr2": 242696752,
+      "chr3": 201105948,
+      "chr4": 193574945,
+      "chr5": 182045439,
+      "chr6": 172126628,
+      "chr7": 160567428,
+      "chr8": 146259331,
+      "chr9": 150617247,
+      "chr10": 134758134,
+      "chr11": 135127769,
+      "chr12": 133324548,
+      "chr13": 113566686,
+      "chr14": 101161492,
+      "chr15": 99753195,
+      "chr16": 96330374,
+      "chr17": 84276897,
+      "chr18": 80542538,
+      "chr19": 61707364,
+      "chr20": 66210255,
+      "chr21": 45090682,
+      "chr22": 51324926,
+      "chrX": 154259566,
+      "chrY": 62460029
+    },
+    "par_intervals": {
+      "chrX": [
+        [
+          0,
+          2394410
+        ],
+        [
+          153925834,
+          154259566
+        ]
+      ],
+      "chrY": [
+        [
+          0,
+          2458320
+        ],
+        [
+          62122809,
+          62460029
+        ]
+      ]
+    },
+    "analysis_url": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/analysis_set/chm13v2.0_maskedY_rCRS.fa.gz",
+    "analysis_compressed_md5": "b17cd2bdd8eb5544e195d6a8882e417b",
+    "par_bed_url": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/analysis_set/chm13v2.0_PAR.bed",
+    "par_bed_sha256": "9ba7f1ed5dfd88107356ff71965655a40f1d29ead912e7fc926c3f14d54300b3",
+    "documentation_url": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/analysis_set/README.txt",
+    "mt_accession": "NC_012920.1",
+    "mt_length": 16569
+  },
+  "chimp": {
+    "assembly": "GCA_028858775.2",
+    "assembly_name": "NHGRI_mPanTro3-v2.0_pri",
+    "x_contig": "CM054457.2",
+    "y_contig": "CM054458.2",
+    "mt_contig": "chrM",
+    "autosomes": [
+      "CM054434.2",
+      "CM054437.2",
+      "CM054438.2",
+      "CM054439.2",
+      "CM054440.2",
+      "CM054441.2",
+      "CM054442.2",
+      "CM054443.2",
+      "CM054444.2",
+      "CM054445.2",
+      "CM054446.2",
+      "CM054447.2",
+      "CM054448.2",
+      "CM054449.2",
+      "CM054450.2",
+      "CM054451.2",
+      "CM054452.2",
+      "CM054453.2",
+      "CM054454.2",
+      "CM054455.2",
+      "CM054456.2",
+      "CM068905.1",
+      "CM068906.1"
+    ],
+    "nuclear_lengths": {
+      "CM054434.2": 231299448,
+      "CM054437.2": 191670129,
+      "CM054438.2": 178964043,
+      "CM054439.2": 183320697,
+      "CM054440.2": 174648847,
+      "CM054441.2": 155691389,
+      "CM054442.2": 146288486,
+      "CM054443.2": 136991367,
+      "CM054444.2": 140160335,
+      "CM054445.2": 118863153,
+      "CM054446.2": 122853238,
+      "CM054447.2": 144476839,
+      "CM054448.2": 120149342,
+      "CM054449.2": 104701121,
+      "CM054450.2": 93846347,
+      "CM054451.2": 90695042,
+      "CM054452.2": 94528409,
+      "CM054453.2": 99595324,
+      "CM054454.2": 68087067,
+      "CM054455.2": 78115444,
+      "CM054456.2": 51350302,
+      "CM054457.2": 153896354,
+      "CM054458.2": 36447294,
+      "CM068905.1": 201579334,
+      "CM068906.1": 59520411
+    },
+    "assembly_report_url": "https://hgdownload.soe.ucsc.edu/hubs/GCA/028/858/775/GCA_028858775.2/GCA_028858775.2_assembly_report.txt",
+    "par_intervals": {
+      "CM054457.2": [
+        [
+          695967,
+          3170188
+        ]
+      ],
+      "CM054458.2": [
+        [
+          33476384,
+          35967700
+        ]
+      ]
+    },
+    "par_annotation_url": "https://cgl.gi.ucsc.edu/data/T2T-primates-chrXY/hub/GCF_028858775.1/seqclasses.bb",
+    "par_annotation_sha256": "82fcdb96b1b6577068133620b2380a79dcb9fdebfe459fc08d50f51dad0e78c0",
+    "par_publication": "https://doi.org/10.1038/s41586-024-07473-2",
+    "par_source_coordinates": {
+      "NC_072421.1": [
+        [
+          695954,
+          3166326
+        ]
+      ],
+      "NC_072422.1": [
+        [
+          479593,
+          2969625
+        ]
+      ]
+    },
+    "mt_accession": "NC_001643.1",
+    "mt_length": 16554,
+    "mt_sequence_sha256": "279209d8e2d601416586d2baa0c29a6fa066217c9cb0922bb8a3abff377c3000",
+    "mt_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=NC_001643.1&rettype=fasta&retmode=text",
+    "par_qualification": [
+      {
+        "target_contig": "CM054457.2",
+        "source_accession": "CM054457.1",
+        "source_par": [
+          695954,
+          3166326
+        ],
+        "target_par": [
+          695967,
+          3170188
+        ],
+        "strand": "+",
+        "guard_flank": 5000,
+        "source_context_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&rettype=fasta&retmode=text&id=CM054457.1&seq_start=690955&seq_stop=3171326",
+        "source_context_length": 2480372,
+        "source_context_sequence_sha256": "caadc5e9965bb2949ee29aa5c1faf730bc285b852009be5156aa5cd5d86fb684",
+        "target_context_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&rettype=fasta&retmode=text&id=CM054457.2&seq_start=690968&seq_stop=3175188",
+        "target_context_length": 2484221,
+        "target_context_sequence_sha256": "41f6c64a50619936f3369ef01a12962040362df25bfb808f6780cfc80795ae44",
+        "development_alignment": {
+          "tool": "minimap2 2.28-r1209",
+          "arguments": "-x asm5 -c --eqx --secondary=yes",
+          "query_union_coverage": 0.9965835769795821,
+          "weighted_alignment_identity": 0.9975228946422295,
+          "primary_mapq": 60,
+          "all_primary_segments_same_expected_strand": true,
+          "interpretation": "V1 annotation boundaries transfer via exact 10kb guards; v2 PAR plus flanks is pinned by complete sequence digest. Interior indels are not assumed to share a constant offset."
+        }
+      },
+      {
+        "target_contig": "CM054458.2",
+        "source_accession": "CM054458.1",
+        "source_par": [
+          479593,
+          2969625
+        ],
+        "target_par": [
+          33476384,
+          35967700
+        ],
+        "strand": "-",
+        "guard_flank": 5000,
+        "source_context_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&rettype=fasta&retmode=text&id=CM054458.1&seq_start=474594&seq_stop=2974625",
+        "source_context_length": 2500032,
+        "source_context_sequence_sha256": "c810d8629e44055b31c594dd19edc6c8a7953b83560dd22b4e131c589d9fb4af",
+        "target_context_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&rettype=fasta&retmode=text&id=CM054458.2&seq_start=33471385&seq_stop=35972700",
+        "target_context_length": 2501316,
+        "target_context_sequence_sha256": "a6dfc4bd24300f0426d52f210545b685f9dfd3cbffb838779f8cd85958e598ff",
+        "development_alignment": {
+          "tool": "minimap2 2.28-r1209",
+          "arguments": "-x asm5 -c --eqx --secondary=yes",
+          "query_union_coverage": 0.9911637131044723,
+          "weighted_alignment_identity": 0.9984613498337935,
+          "primary_mapq": 60,
+          "all_primary_segments_same_expected_strand": true,
+          "interpretation": "V1 annotation boundaries transfer via exact 10kb guards; v2 PAR plus flanks is pinned by complete sequence digest. Interior indels are not assumed to share a constant offset."
+        }
+      }
+    ],
+    "sex_chromosome_sequence_sha256": {
+      "CM054457.2": "5b87ca26bfa544acaa7263998284ec081da858047433d5accbb5b2483d7ac62e",
+      "CM054458.2": "ffebed33fe35893f6589a08da2a7ec649473a11bc0fa9d7b0c00a54beb51cbbe"
+    },
+    "v1_assembly_report_url": "https://hgdownload.soe.ucsc.edu/hubs/GCF/028/858/775/GCF_028858775.1/GCF_028858775.1_assembly_report.txt",
+    "v1_refseq_genbank_sequence_equivalence": {
+      "NC_072421.1": "CM054457.1",
+      "NC_072422.1": "CM054458.1"
+    },
+    "sex_chromosome_sequence_source_urls": {
+      "CM054457.2": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=CM054457.2&rettype=fasta&retmode=text",
+      "CM054458.2": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=CM054458.2&rettype=fasta&retmode=text"
+    }
+  }
+}

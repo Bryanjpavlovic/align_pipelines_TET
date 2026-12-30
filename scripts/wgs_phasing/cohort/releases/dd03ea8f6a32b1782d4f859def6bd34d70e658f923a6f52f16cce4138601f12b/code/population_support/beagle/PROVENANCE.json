@@ -1,0 +1,22 @@
+{
+  "version": "5.5",
+  "release": "27Feb25.75f",
+  "official_page": "https://faculty.washington.edu/browning/beagle/beagle.html",
+  "jar_url": "https://faculty.washington.edu/browning/beagle/beagle.27Feb25.75f.jar",
+  "source_url": "https://faculty.washington.edu/browning/beagle/beagle.250227.zip",
+  "java_runtime": "8 or newer (upstream requirement); tested OpenJDK21.0.13",
+  "official_jar_sha256": "7319f4af9638be05c18dcc1bfb8fb41a58a09293507ebf0d54617d0e40df5a70",
+  "source_sha256": "12521996021dbd79f8140e8adbb91c3f73bec51fd795a6594525bbe9fd486d23",
+  "source_build_validation": {
+    "compiler": "Eclipse ECJ3.38.0, source8 target8, on OpenJDK21.0.13",
+    "source_files": 135,
+    "source_modifications": false,
+    "phasing_records_compared": 1320,
+    "reference_samples": 10,
+    "target_samples": 1,
+    "official_vs_rebuilt_variant_records": "identical with seed42 and nthreads1",
+    "accuracy_test": false,
+    "repeat_build_sha256": "b6f33b498dca61d8f406187fb342c963c94e41654f99dd5917319b25b8ff14b8",
+    "two_independent_builds_same_sha256": true
+  }
+}

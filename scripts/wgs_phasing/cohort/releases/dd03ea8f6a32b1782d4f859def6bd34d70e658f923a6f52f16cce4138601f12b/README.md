@@ -1,0 +1,9 @@
+# Donor WGS phasing
+
+Each session archive includes a login-node `session.py` command. Use `launch`, `status` and `harvest` for that session. `discover` inspects historical production state. The four session handoffs give the exact commands. `run_session.py` schedules species-specific jobs and uses `run_cohort.py` as a shared collection of planning and worker functions.
+
+The install step stages the reviewed release under `scripts/wgs_phasing/cohort/releases/` in `/home/b/align_pipelines_TET` and verifies a matching runtime under `/mnt/beegfs/genomes_annotations/Tet_panel_Phasing/deployments/wgs_phasing/`. Compute-node jobs use the BeeGFS copy. The existing WGS implementation uses Python and Slurm. A developer changing a release should publish a new version so that active jobs retain their frozen implementation.
+
+The session IDs are 01 human, 02 chimp, 03 bonobo plus Chinobo, and 04 orangutan. Each has its own controller, task graph, scheduler budget, output directory, reports and harvest. The default physical Slurm partition is `foreground_b`. Partition and budget settings can be specified when creating the arm state. Required upstream products determine which same-arm dependants can run. The December input ledger covers 28 targets and 13 chimp relatives and preserves source exclusions, biological donor aliases and physical-library duplicate handling. Individual BAM coverage is measured after aggregation.
+
+`inventory`, `promote` and `organize` apply across the project. See `inventory/resources.tsv` and `inventory/directories.tsv` on BeeGFS for the observed disposition, canonical location and any reason a directory remained in place. Source locations in the historic ledger document the original run. Changed paths for newly scheduled inputs come from verified promotions. Keep compatibility links used by earlier receipts.

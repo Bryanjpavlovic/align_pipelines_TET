@@ -1,0 +1,474 @@
+{
+  "assembly": "GCA_029289425.2",
+  "donors": {
+    "yoo": {
+      "Bono": "Bono",
+      "Catherine": "Catherine",
+      "Chipita": "Chipita",
+      "Desmond": "Desmond",
+      "Dzeeta": "Dzeeta",
+      "Hermien": "Hermien",
+      "Hortense": "Hortense",
+      "Kombote": "Kombote",
+      "Kosana": "Kosana",
+      "Kumbuka": "Kumbuka",
+      "LB502": "LB502",
+      "Natalie": "Natalie",
+      "Salonga": "Salonga"
+    },
+    "panpan": {
+      "AG05253_1": "AG05253",
+      "PR00249": "PR00249",
+      "PR00251": "Erin",
+      "PR00366": "Panbanisha",
+      "PR00445": "PR00445",
+      "SAMN01920504_LB502_paniscus": "LB502",
+      "SAMN01920505_Hortense_paniscus": "Hortense",
+      "SAMN01920506_Kosana_paniscus": "Kosana",
+      "SAMN01920507_Dzeeta_paniscus": "Dzeeta",
+      "SAMN01920508_Hermien_paniscus": "Hermien",
+      "SAMN01920509_Desmond_paniscus": "Desmond",
+      "SAMN01920510_Catherine_paniscus": "Catherine",
+      "SAMN01920511_Kombote_paniscus": "Kombote",
+      "SAMN01920512_Chipita_paniscus": "Chipita",
+      "SAMN01920513_Bono_paniscus": "Bono",
+      "SAMN01920514_Natalie_paniscus": "Natalie",
+      "SAMN01920515_Salonga_paniscus": "Salonga",
+      "SAMN01920516_paniscus_Kumbuka": "Kumbuka"
+    },
+    "aarhus": {
+      "SAMN01920504": "LB502",
+      "SAMN01920505": "Hortense",
+      "SAMN01920506": "Kosana",
+      "SAMN01920507": "Dzeeta",
+      "SAMN01920508": "Hermien",
+      "SAMN01920509": "Desmond",
+      "SAMN01920510": "Catherine",
+      "SAMN01920511": "Kombote",
+      "SAMN01920512": "Chipita",
+      "SAMN01920513": "Bono",
+      "SAMN01920514": "Natalie",
+      "SAMN01920515": "Salonga",
+      "SAMN01920516": "Kumbuka",
+      "SAMN13935689": "Erin",
+      "SAMN35877942": "Loretta",
+      "SAMN35877943": "Vernon",
+      "SAMN11123633": "Mhudiblu"
+    }
+  },
+  "assets": {
+    "yoo": [
+      {
+        "name": "mPanPan1_v2.0.pri.bonobo.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+        "url": "https://genomeark.s3.amazonaws.com/species/Pan_paniscus/mPanPan1/assembly_curated/variants/mPanPan1_v2.0.pri.bonobo.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+        "bytes": 116812274
+      },
+      {
+        "name": "mPanPan1_v2.0.pri.bonobo.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi",
+        "url": "https://genomeark.s3.amazonaws.com/species/Pan_paniscus/mPanPan1/assembly_curated/variants/mPanPan1_v2.0.pri.bonobo.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi",
+        "bytes": 1718874
+      },
+      {
+        "name": "mPanPan1_v2.0.accessibility_mask.bb",
+        "url": "https://genomeark.s3.amazonaws.com/species/Pan_paniscus/mPanPan1/assembly_curated/variants/mPanPan1_v2.0.accessibility_mask.bb",
+        "bytes": 129704135
+      }
+    ],
+    "aarhus_0": [
+      {
+        "name": "Pan_paniscus_ssp_batch_0_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_0_fploidy_2_mploidy_2.bcf",
+        "bytes": 231375356
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_0_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_0_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 141672
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_0_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_0_fploidy_2_mploidy_2.bed",
+        "bytes": 1677115
+      }
+    ],
+    "aarhus_10": [
+      {
+        "name": "Pan_paniscus_ssp_batch_10_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_10_fploidy_2_mploidy_2.bcf",
+        "bytes": 131438960
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_10_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_10_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 73493
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_10_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_10_fploidy_2_mploidy_2.bed",
+        "bytes": 845612
+      }
+    ],
+    "aarhus_11": [
+      {
+        "name": "Pan_paniscus_ssp_batch_11_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_11_fploidy_2_mploidy_2.bcf",
+        "bytes": 153284421
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_11_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_11_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 76882
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_11_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_11_fploidy_2_mploidy_2.bed",
+        "bytes": 943113
+      }
+    ],
+    "aarhus_12": [
+      {
+        "name": "Pan_paniscus_ssp_batch_12_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_12_fploidy_2_mploidy_2.bcf",
+        "bytes": 140503942
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_12_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_12_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 83843
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_12_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_12_fploidy_2_mploidy_2.bed",
+        "bytes": 767482
+      }
+    ],
+    "aarhus_13": [
+      {
+        "name": "Pan_paniscus_ssp_batch_13_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_13_fploidy_2_mploidy_2.bcf",
+        "bytes": 109586196
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_13_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_13_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 64398
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_13_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_13_fploidy_2_mploidy_2.bed",
+        "bytes": 551351
+      }
+    ],
+    "aarhus_14": [
+      {
+        "name": "Pan_paniscus_ssp_batch_14_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_14_fploidy_2_mploidy_2.bcf",
+        "bytes": 102814727
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_14_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_14_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 58956
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_14_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_14_fploidy_2_mploidy_2.bed",
+        "bytes": 670049
+      }
+    ],
+    "aarhus_15": [
+      {
+        "name": "Pan_paniscus_ssp_batch_15_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_15_fploidy_2_mploidy_2.bcf",
+        "bytes": 100378973
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_15_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_15_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 54378
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_15_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_15_fploidy_2_mploidy_2.bed",
+        "bytes": 675225
+      }
+    ],
+    "aarhus_16": [
+      {
+        "name": "Pan_paniscus_ssp_batch_16_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_16_fploidy_2_mploidy_2.bcf",
+        "bytes": 83092137
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_16_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_16_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 48090
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_16_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_16_fploidy_2_mploidy_2.bed",
+        "bytes": 387524
+      }
+    ],
+    "aarhus_17": [
+      {
+        "name": "Pan_paniscus_ssp_batch_17_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_17_fploidy_2_mploidy_2.bcf",
+        "bytes": 93427769
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_17_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_17_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 53672
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_17_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_17_fploidy_2_mploidy_2.bed",
+        "bytes": 950597
+      }
+    ],
+    "aarhus_18": [
+      {
+        "name": "Pan_paniscus_ssp_batch_18_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_18_fploidy_2_mploidy_2.bcf",
+        "bytes": 95223927
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_18_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_18_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 56235
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_18_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_18_fploidy_2_mploidy_2.bed",
+        "bytes": 1197015
+      }
+    ],
+    "aarhus_19": [
+      {
+        "name": "Pan_paniscus_ssp_batch_19_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_19_fploidy_2_mploidy_2.bcf",
+        "bytes": 71014298
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_19_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_19_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 37709
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_19_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_19_fploidy_2_mploidy_2.bed",
+        "bytes": 1026951
+      }
+    ],
+    "aarhus_1": [
+      {
+        "name": "Pan_paniscus_ssp_batch_1_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_1_fploidy_2_mploidy_2.bcf",
+        "bytes": 206849114
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_1_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_1_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 124129
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_1_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_1_fploidy_2_mploidy_2.bed",
+        "bytes": 988613
+      }
+    ],
+    "aarhus_20": [
+      {
+        "name": "Pan_paniscus_ssp_batch_20_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_20_fploidy_2_mploidy_2.bcf",
+        "bytes": 84094927
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_20_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_20_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 42712
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_20_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_20_fploidy_2_mploidy_2.bed",
+        "bytes": 603317
+      }
+    ],
+    "aarhus_21": [
+      {
+        "name": "Pan_paniscus_ssp_batch_21_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_21_fploidy_2_mploidy_2.bcf",
+        "bytes": 46600732
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_21_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_21_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 23541
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_21_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_21_fploidy_2_mploidy_2.bed",
+        "bytes": 305120
+      }
+    ],
+    "aarhus_22": [
+      {
+        "name": "Pan_paniscus_ssp_batch_22_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_22_fploidy_2_mploidy_2.bcf",
+        "bytes": 47879495
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_22_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_22_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 26319
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_22_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_22_fploidy_2_mploidy_2.bed",
+        "bytes": 671587
+      }
+    ],
+    "aarhus_2": [
+      {
+        "name": "Pan_paniscus_ssp_batch_2_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_2_fploidy_2_mploidy_2.bcf",
+        "bytes": 208390893
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_2_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_2_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 119360
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_2_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_2_fploidy_2_mploidy_2.bed",
+        "bytes": 826603
+      }
+    ],
+    "aarhus_3": [
+      {
+        "name": "Pan_paniscus_ssp_batch_3_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_3_fploidy_2_mploidy_2.bcf",
+        "bytes": 187753623
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_3_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_3_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 111513
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_3_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_3_fploidy_2_mploidy_2.bed",
+        "bytes": 890017
+      }
+    ],
+    "aarhus_4": [
+      {
+        "name": "Pan_paniscus_ssp_batch_4_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_4_fploidy_2_mploidy_2.bcf",
+        "bytes": 204047900
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_4_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_4_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 113773
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_4_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_4_fploidy_2_mploidy_2.bed",
+        "bytes": 1131785
+      }
+    ],
+    "aarhus_5": [
+      {
+        "name": "Pan_paniscus_ssp_batch_5_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_5_fploidy_2_mploidy_2.bcf",
+        "bytes": 178375237
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_5_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_5_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 104041
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_5_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_5_fploidy_2_mploidy_2.bed",
+        "bytes": 1291594
+      }
+    ],
+    "aarhus_6": [
+      {
+        "name": "Pan_paniscus_ssp_batch_6_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_6_fploidy_2_mploidy_2.bcf",
+        "bytes": 160478195
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_6_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_6_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 93060
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_6_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_6_fploidy_2_mploidy_2.bed",
+        "bytes": 884087
+      }
+    ],
+    "aarhus_7": [
+      {
+        "name": "Pan_paniscus_ssp_batch_7_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_7_fploidy_2_mploidy_2.bcf",
+        "bytes": 157672317
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_7_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_7_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 88267
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_7_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_7_fploidy_2_mploidy_2.bed",
+        "bytes": 1007074
+      }
+    ],
+    "aarhus_8": [
+      {
+        "name": "Pan_paniscus_ssp_batch_8_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_8_fploidy_2_mploidy_2.bcf",
+        "bytes": 143582879
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_8_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_8_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 83201
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_8_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_8_fploidy_2_mploidy_2.bed",
+        "bytes": 875204
+      }
+    ],
+    "aarhus_9": [
+      {
+        "name": "Pan_paniscus_ssp_batch_9_fploidy_2_mploidy_2.bcf",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_9_fploidy_2_mploidy_2.bcf",
+        "bytes": 143864072
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_9_fploidy_2_mploidy_2.bcf.csi",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bcf/Pan_paniscus_ssp_batch_9_fploidy_2_mploidy_2.bcf.csi",
+        "bytes": 84323
+      },
+      {
+        "name": "Pan_paniscus_ssp_batch_9_fploidy_2_mploidy_2.bed",
+        "url": "https://anon.erda.au.dk/share_redirect/dHSKRdc6rZ/data/Pan_paniscus/bed/Pan_paniscus_ssp_batch_9_fploidy_2_mploidy_2.bed",
+        "bytes": 890758
+      }
+    ]
+  },
+  "panpan_candidates": [
+    "/mnt/beegfs/genomes_annotations/Sudmant_Primate_Variation/short_long_panpa_read_mapped2mPanPan1_wholegenome.BIALLELIC_SNPS.sorted.filtered.vcf.gz",
+    "/mnt/beegfs/home/b/WGS_Phasing_Finalization/Session02/runs/r07/jobs/bonobo_snp/checkpoints/source.vcf.gz"
+  ],
+  "provenance": "Bonobo_Phasing_Resources.md, December 4. Inputs are deduplicated by the supplied donor crosswalk."
+}

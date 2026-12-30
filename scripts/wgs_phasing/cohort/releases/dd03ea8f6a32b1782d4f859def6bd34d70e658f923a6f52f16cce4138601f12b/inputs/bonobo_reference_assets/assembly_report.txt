@@ -1,0 +1,64 @@
+# Assembly name:  NHGRI_mPanPan1-v2.0_pri
+# Organism name:  Pan paniscus (pygmy chimpanzee)
+# Sex:  male
+# Taxid:          9597
+# BioSample:      SAMN13935689
+# BioProject:     PRJNA942951
+# Submitter:      National Human Genome Research Institute, National Institutes of Health
+# Date:           2024-01-08
+# Assembly type:  haploid
+# Release type:   major
+# Assembly level: Chromosome
+# Genome representation: full
+# WGS project:    JARIFH02
+# Assembly method: Verkko v. 1.4
+# Expected final version: no
+# Genome coverage: 55.0x
+# Sequencing technology: PacBio Sequel; Oxford Nanopore PromethION
+# RefSeq category: Reference Genome
+# GenBank assembly accession: GCA_029289425.2
+# RefSeq assembly accession: GCF_029289425.2
+# RefSeq assembly and GenBank assemblies identical: no
+#
+## Assembly-Units:
+## GenBank Unit Accession	RefSeq Unit Accession	Assembly-Unit name
+## GCA_029289435.2	GCF_029289435.2	Primary Assembly
+## 	GCF_000029195.1	non-nuclear
+#
+# Ordered by chromosome/plasmid; the chromosomes/plasmids are followed by
+# unlocalized scaffolds.
+# Unplaced scaffolds are listed at the end.
+# RefSeq is equal or derived from GenBank object.
+#
+# Sequence-Name	Sequence-Role	Assigned-Molecule	Assigned-Molecule-Location/Type	GenBank-Accn	Relationship	RefSeq-Accn	Assembly-Unit	Sequence-Length	UCSC-style-name
+chr1_pat_hsa1	assembled-molecule	1	Chromosome	CM055472.2	=	NC_073249.2	Primary Assembly	227705052	na
+chr2_mat_hsa3	assembled-molecule	2	Chromosome	CM068944.1	=	NC_085926.1	Primary Assembly	196431891	na
+chr3_pat_hsa4	assembled-molecule	3	Chromosome	CM055475.2	=	NC_073252.2	Primary Assembly	188614375	na
+chr4_mat_hsa5	assembled-molecule	4	Chromosome	CM055476.2	=	NC_073253.2	Primary Assembly	176551333	na
+chr5_pat_hsa6	assembled-molecule	5	Chromosome	CM055477.2	=	NC_073254.2	Primary Assembly	191151712	na
+chr6_mat_hsa7	assembled-molecule	6	Chromosome	CM055478.2	=	NC_073255.2	Primary Assembly	196309857	na
+chr7_pat_hsa8	assembled-molecule	7	Chromosome	CM055479.2	=	NC_073256.2	Primary Assembly	162793952	na
+chr8_mat_hsa10	assembled-molecule	8	Chromosome	CM055480.2	=	NC_073257.2	Primary Assembly	147028407	na
+chr9_pat_hsa11	assembled-molecule	9	Chromosome	CM055481.2	=	NC_073258.2	Primary Assembly	135750398	na
+chr10_mat_hsa12	assembled-molecule	10	Chromosome	CM055482.2	=	NC_073259.2	Primary Assembly	141815175	na
+chr11_mat_hsa9	assembled-molecule	11	Chromosome	CM055483.2	=	NC_073260.2	Primary Assembly	124758961	na
+chr12_mat_hsa2a	assembled-molecule	12	Chromosome	CM055484.2	=	NC_073261.2	Primary Assembly	126551469	na
+chr13_mat_hsa2b	assembled-molecule	13	Chromosome	CM055485.2	=	NC_073262.2	Primary Assembly	144872268	na
+chr14_pat_hsa13	assembled-molecule	14	Chromosome	CM055486.2	=	NC_073263.2	Primary Assembly	116126430	na
+chr15_mat_hsa14	assembled-molecule	15	Chromosome	CM055487.2	=	NC_073264.2	Primary Assembly	108452746	na
+chr16_pat_hsa15	assembled-molecule	16	Chromosome	CM055488.2	=	NC_073265.2	Primary Assembly	91859929	na
+chr17_mat_hsa18	assembled-molecule	17	Chromosome	CM055489.2	=	NC_073266.2	Primary Assembly	98270466	na
+chr18_pat_hsa16	assembled-molecule	18	Chromosome	CM055490.2	=	NC_073267.2	Primary Assembly	100427192	na
+chr19_pat_hsa17	assembled-molecule	19	Chromosome	CM055491.2	=	NC_073268.2	Primary Assembly	100792412	na
+chr20_pat_hsa19	assembled-molecule	20	Chromosome	CM055492.2	=	NC_073269.2	Primary Assembly	70721293	na
+chr21_mat_hsa20	assembled-molecule	21	Chromosome	CM055493.2	=	NC_073270.2	Primary Assembly	76791327	na
+chr22_pat_hsa21	assembled-molecule	22	Chromosome	CM055494.2	=	NC_073271.2	Primary Assembly	48483276	na
+chr23_pat_hsa22	assembled-molecule	23	Chromosome	CM068945.1	=	NC_085927.1	Primary Assembly	65052380	na
+chrX_mat_hsaX	assembled-molecule	X	Chromosome	CM055495.2	=	NC_073272.2	Primary Assembly	160241051	na
+chrY_pat_hsaY	assembled-molecule	Y	Chromosome	CM055496.2	=	NC_073273.2	Primary Assembly	46954669	na
+chr1522_pat_hsa1421_random_utig4-145	unplaced-scaffold	na	na	JARIFH020000026.1	=	NW_026946709.1	Primary Assembly	93210	na
+chr1522_pat_hsa1421_random_utig4-147	unplaced-scaffold	na	na	JARIFH020000027.1	=	NW_026946710.1	Primary Assembly	56087	na
+chr1522_pat_hsa1421_random_utig4-839	unplaced-scaffold	na	na	JARIFH020000028.1	=	NW_026946711.1	Primary Assembly	50461	na
+chr1522_pat_hsa1421_random_utig4-95	unplaced-scaffold	na	na	JARIFH020000029.1	=	NW_026946712.1	Primary Assembly	25162	na
+chr1522_pat_hsa1421_random_utig4-325	unplaced-scaffold	na	na	JARIFH020000030.1	=	NW_026946713.1	Primary Assembly	155767	na
+MT	assembled-molecule	MT	Mitochondrion	na	<>	NC_001644.1	non-nuclear	16563	na

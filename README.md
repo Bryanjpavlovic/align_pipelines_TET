@@ -1,12 +1,17 @@
 # align_pipelines
 
+See the [native donor panel methods and results](docs/Tet_Phase_Panel.md)
+for the 28-donor release, indexed BCF export and comparison figure.
+Both `make install-bjp-scripts` and `make install-bjp` install the phasing
+tools under `$(BJP_PREFIX)/bin/wgs_phasing/`.
+
 Nextflow workflows for single-cell RNA-seq, single-cell ATAC-seq, and genomic
 DNA alignment and variant calling without Cell Ranger.
 
 The local workflow set adds source-FASTQ provenance, collision-safe handling of
 consolidated FASTQ names, selectable RNA read geometry, and matching behavior
-across RNA, ATAC, and DNA. See [CHANGELOG.md](CHANGELOG.md) for the complete
-history relative to the supplied original repository copies.
+across RNA, ATAC, and DNA. See [CHANGELOG.md](CHANGELOG.md) for the mapping
+history and the linked donor panel document for phasing changes.
 
 ## Pipeline layout
 
@@ -31,17 +36,17 @@ module load miniforge/3 nextflow/latest htslib/1.20 samtools/1.20 align_pipeline
 PIPELINE_DIR="${ALIGN_PIPELINES_HOME:-/nvme/software/packages/align_pipelines/bjp}"
 ```
 
-The deployment directory must contain the compiled helper programs
-`atac_fq_preprocess`, `split_read_files`, `vcf_depth_filter`, and
-`bin/rna_bam_evidence` in addition to
-the scripts listed above. Install the Python mapping control layer under
-`$PIPELINE_DIR/bin/mapping`; it is part of this repository and is no longer
-installed by CellBouncer.
+The full install places five programs under `$PIPELINE_DIR/bin/` including
+`atac_fq_preprocess`, `atac_bam_qc`, `split_read_files`, `vcf_depth_filter` and
+`rna_bam_evidence`. Both install targets put the Python mapping scripts in
+`$PIPELINE_DIR/bin/mapping/` and the parameter templates in
+`$PIPELINE_DIR/examples/`.
 
 For a standalone source build, install the bioinformatics tools used by the
 workflows, make the `htswrapper` dependency available at
-`dependencies/htswrapper`, and run `make`. Existing helpers use C++11; the RNA
-evidence profiler target uses C++17 and links directly against htslib and zlib.
+`dependencies/htswrapper`, and run `make`. The RNA evidence profiler uses
+C++17 and links directly against htslib and zlib. The other four programs
+use C++11.
 The package-scoped deployment target is:
 
 ```bash
@@ -382,8 +387,8 @@ cache removal before deleting anything.
 
 ## ATAC preprocessing safety
 
-`atac_fq_preprocess` writes R1 and R2 with their original basenames beneath
-`--output_dir`. The program refuses an output directory that would resolve an
-output to any input FASTQ, preventing gzip write mode from truncating a source
-file.
+By default, `atac_fq_preprocess` writes R1 and R2 with their original basenames
+beneath `--output_dir`. With `--num_chunks N`, it writes accepted pairs directly
+to N matched chunks in round-robin order. It rejects output paths that
+would overwrite an input FASTQ.
 

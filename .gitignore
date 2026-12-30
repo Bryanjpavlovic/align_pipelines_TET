@@ -1,3 +1,9 @@
 atac_fq_preprocess
 split_read_files
 vcf_depth_filter
+/atac_bam_qc
+/rna_bam_evidence
+/build/
+__pycache__/
+*.py[cod]
+/nextflow.config.wgs_cohort.before_markdup64

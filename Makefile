@@ -17,11 +17,6 @@ BC_LENX2 = 32
 KX2 = 16
 DEPS = lib/libhtswrapper.a
 DEPS2 = -lz -lhts -lpthread
-HTSWRAPPER_PATCH = patches/htswrapper_local_fixes.patch
-HTSWRAPPER_PATCH_INPUT := $(wildcard $(HTSWRAPPER_PATCH))
-HTSWRAPPER_LICENSES = licenses/robin_hood.LICENSE licenses/edlib.LICENSE
-HTSWRAPPER_BUILD_DIR = build/htswrapper_cluster
-HTSWRAPPER_PATCH_STAMP = $(HTSWRAPPER_BUILD_DIR)/.local_patch_applied
 HTSWRAPPER_SOURCE_FILES := $(shell find dependencies/htswrapper -type f -not -path '*/.git*' -not -path '*/build/*' -not -path '*/lib/*' 2>/dev/null)
 
 BJP_PREFIX ?= /nvme/software/packages/align_pipelines/bjp
@@ -103,25 +98,17 @@ install-bjp-scripts: $(MAPPING_SCRIPTS) $(WGS_PHASING_SCRIPTS) $(WGS_COHORT_FILE
 test-rna-bam-evidence: rna_bam_evidence
 	RNA_BAM_EVIDENCE_BIN=$(CURDIR)/rna_bam_evidence python3 -m unittest discover -s tests/rna_bam_evidence -v
 
-$(HTSWRAPPER_PATCH_STAMP): $(HTSWRAPPER_SOURCE_FILES) $(HTSWRAPPER_PATCH_INPUT) $(HTSWRAPPER_LICENSES)
-	rm -rf -- "$(HTSWRAPPER_BUILD_DIR)"
-	mkdir -p "$(HTSWRAPPER_BUILD_DIR)"
-	cp -a dependencies/htswrapper/. "$(HTSWRAPPER_BUILD_DIR)/"
-	rm -rf -- "$(HTSWRAPPER_BUILD_DIR)/.git" "$(HTSWRAPPER_BUILD_DIR)/build" "$(HTSWRAPPER_BUILD_DIR)/lib"
-	mkdir -p "$(HTSWRAPPER_BUILD_DIR)/build" "$(HTSWRAPPER_BUILD_DIR)/lib"
-	if [[ -s "$(CURDIR)/$(HTSWRAPPER_PATCH)" ]]; then patch --forward --batch -d "$(HTSWRAPPER_BUILD_DIR)" -p1 < "$(CURDIR)/$(HTSWRAPPER_PATCH)"; fi
-	# Some htswrapper checkouts omit the two notices required by its install target.
-	@test -s "$(HTSWRAPPER_BUILD_DIR)/src/robin_hood/LICENSE" || cp licenses/robin_hood.LICENSE "$(HTSWRAPPER_BUILD_DIR)/src/robin_hood/LICENSE"
-	@test -s "$(HTSWRAPPER_BUILD_DIR)/src/edlib/LICENSE" || cp licenses/edlib.LICENSE "$(HTSWRAPPER_BUILD_DIR)/src/edlib/LICENSE"
-	touch "$@"
-
-lib/libhtswrapper.a: $(HTSWRAPPER_PATCH_STAMP)
-	$(MAKE) -C "$(HTSWRAPPER_BUILD_DIR)" PREFIX="$(CURDIR)" IFLAGS="-I$(HTSLIB_INCLUDE) -I$(CURDIR)/include" LFLAGS="-L$(HTSLIB_LIB) $(HTSLIB_RPATH_FLAG) -L$(CURDIR)/lib"
-	$(MAKE) -C "$(HTSWRAPPER_BUILD_DIR)" install PREFIX="$(CURDIR)"
+lib/libhtswrapper.a: $(HTSWRAPPER_SOURCE_FILES) Makefile
+	$(MAKE) -C dependencies/htswrapper install PREFIX="$(CURDIR)" \
+	    BINDIR="$(CURDIR)/build/htswrapper" \
+	    BC_LENX2=$(BC_LENX2) KX2=$(KX2) \
+	    IFLAGS="-I$(HTSLIB_INCLUDE) -I$(CURDIR)/include" \
+	    LFLAGS="-L$(HTSLIB_LIB) $(HTSLIB_RPATH_FLAG) -L$(CURDIR)/lib"
 
 clean: clean_deps
 	rm -f $(BINARIES)
 	rm -f lib/libhtswrapper.a
 
 clean_deps:
-	rm -rf -- "$(HTSWRAPPER_BUILD_DIR)"
+	$(MAKE) -C dependencies/htswrapper clean BINDIR="$(CURDIR)/build/htswrapper"
+	rm -rf -- "build/htswrapper_cluster"

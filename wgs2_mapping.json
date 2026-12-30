@@ -1,0 +1,73 @@
+{
+  "sample_id": "WGS_2",
+  "sample_context": "Independent human male sample, unrelated to the tetraploid experiment; presumed normal karyotype, not measured",
+  "adapter_well": "B9",
+  "umi_mode": "none",
+  "output_directory": "/mnt/beegfs/home/b/WGS2_PhasePilot/no_umi",
+  "reference_url": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/analysis_set/chm13v2.0_maskedY_rCRS.fa.gz",
+  "dna_ref": null,
+  "splitter": "/nvme/software/packages/align_pipelines/bjp/bin/split_read_files",
+  "num_chunks": 8,
+  "threads": 16,
+  "memgb": 48,
+  "queue": "foreground_b",
+  "time_limit": "7d",
+  "max_forks": 4,
+  "qc_mapq": 20,
+  "qc_baseq": 20,
+  "lanes": [
+    {
+      "id": "BPAP08_L005",
+      "r1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_2_S2_L005_R1_001.fastq.gz",
+      "r2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_2_S2_L005_R2_001.fastq.gz",
+      "rg_id": "LH00132.119.225KLHLT3.L005.WGS_2",
+      "rg_pu": "LH00132.119.225KLHLT3.L005",
+      "rg_lb": "WGS_2.single_NEB_library"
+    },
+    {
+      "id": "BPAP08_L006",
+      "r1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_2_S2_L006_R1_001.fastq.gz",
+      "r2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_2_S2_L006_R2_001.fastq.gz",
+      "rg_id": "LH00132.119.225KLHLT3.L006.WGS_2",
+      "rg_pu": "LH00132.119.225KLHLT3.L006",
+      "rg_lb": "WGS_2.single_NEB_library"
+    },
+    {
+      "id": "BPAP08_L007",
+      "r1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_2_S2_L007_R1_001.fastq.gz",
+      "r2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_2_S2_L007_R2_001.fastq.gz",
+      "rg_id": "LH00132.119.225KLHLT3.L007.WGS_2",
+      "rg_pu": "LH00132.119.225KLHLT3.L007",
+      "rg_lb": "WGS_2.single_NEB_library"
+    },
+    {
+      "id": "BPAP08_L008",
+      "r1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_2_S2_L008_R1_001.fastq.gz",
+      "r2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_2_S2_L008_R2_001.fastq.gz",
+      "rg_id": "LH00132.119.225KLHLT3.L008.WGS_2",
+      "rg_pu": "LH00132.119.225KLHLT3.L008",
+      "rg_lb": "WGS_2.single_NEB_library"
+    },
+    {
+      "id": "RMAP07_L003",
+      "r1": "/mnt/beegfs/reads/GenomeSequencing/RMAP07_RM12218/WGS_2_S30_L003_R1_001.fastq.gz",
+      "r2": "/mnt/beegfs/reads/GenomeSequencing/RMAP07_RM12218/WGS_2_S30_L003_R2_001.fastq.gz",
+      "rg_id": "LH00416.226.22TTCFLT3.L003.WGS_2",
+      "rg_pu": "LH00416.226.22TTCFLT3.L003",
+      "rg_lb": "WGS_2.single_NEB_library"
+    }
+  ],
+  "sex": "male",
+  "analysis_module": "phasing/1.0",
+  "deepvariant_root": "/nvme/software/packages/deepvariant/1.10.0",
+  "call_threads": 8,
+  "call_memgb": 48,
+  "phase_threads": 4,
+  "phase_memgb": 24,
+  "qc_threads": 8,
+  "qc_memgb": 32,
+  "resource_threads": 8,
+  "resource_memgb": 64,
+  "aux_min_gq": 20,
+  "aux_min_mac": 5
+}

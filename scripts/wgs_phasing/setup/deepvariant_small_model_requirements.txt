@@ -1,0 +1,9 @@
+# Install AFTER deepvariant_runtime_requirements.txt, matching upstream r1.10's
+# order: TensorFlow first, then the JAX backend selected in small_model/inference.py.
+# Upstream pins JAX 0.4.35. Its ml-dtypes>=0.4 requirement conflicts with TF2.16.1's
+# package metadata (~=0.3.1). Do not silently alter the small-model backend/version.
+# ml-dtypes 0.4.1 is the selected 0.4 maintenance release; validate actual official
+# WGS SavedModel + JAX small-model execution and allow ONLY this metadata conflict.
+jax==0.4.35
+jaxlib==0.4.35
+ml-dtypes==0.4.1

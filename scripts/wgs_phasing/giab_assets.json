@@ -1,0 +1,51 @@
+{
+  "schema": "giab_hg002_chm13_assets_v1",
+  "sample": "HG002",
+  "benchmark_version": "GIAB_v5.0q",
+  "reference_assembly": "CHM13v2.0",
+  "evaluated_contigs": "chr1-22",
+  "verified_utc": "2026-11-18",
+  "read_description": "NIST precisionFDA Truth Challenge V2 HG002 NovaSeq PCR-free approximately 35x paired 151bp reads",
+  "read_metadata_url": "https://data.nist.gov/od/id/mds2-2336",
+  "truth_checksum_url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/v5.0q/checksum.md5",
+  "truth_instructions_url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/v5.0q/NIST_HG002_v5.0q_variant-benchmarksets_README.md",
+  "truth_reference_url": "https://giab-data.s3.amazonaws.com/giab-test-data/CHM13v2.0/reference/chm13v2.0_maskedY_toupper.fa.gz",
+  "training_overlap": "DeepVariant 1.10 WGS training includes HG002. Upstream states chr20-22 excluded from training, but separate small-model and tuning exclusion was not established. Report chr20-22 separately without asserting independent held-out accuracy. This benchmark does not establish H20961 or C8861 donor accuracy.",
+  "training_document_url": "https://github.com/google/deepvariant/blob/r1.10/docs/deepvariant-details-training-data.md",
+  "autosome_lengths": {
+    "chr1": 248387328, "chr2": 242696752, "chr3": 201105948,
+    "chr4": 193574945, "chr5": 182045439, "chr6": 172126628,
+    "chr7": 160567428, "chr8": 146259331, "chr9": 150617247,
+    "chr10": 134758134, "chr11": 135127769, "chr12": 133324548,
+    "chr13": 113566686, "chr14": 101161492, "chr15": 99753195,
+    "chr16": 96330374, "chr17": 84276897, "chr18": 80542538,
+    "chr19": 61707364, "chr20": 66210255, "chr21": 45090682,
+    "chr22": 51324926
+  },
+  "assets": {
+    "R1": {
+      "name": "HG002_NovaSeq_R1_001.fastq.gz",
+      "url": "https://nist-midas.s3.amazonaws.com/pdrsrv/mds2-2336/input_fastqs/HG002.novaseq.pcr-free.35x.R1.fastq.gz",
+      "size": 29911262422,
+      "checksum": {"algorithm": "sha256", "value": "0b8578457bd4f0a0503b5f3cbafff58da84ea32cc07c7caa3c553f152ac0686e"}
+    },
+    "R2": {
+      "name": "HG002_NovaSeq_R2_001.fastq.gz",
+      "url": "https://nist-midas.s3.amazonaws.com/pdrsrv/mds2-2336/input_fastqs/HG002.novaseq.pcr-free.35x.R2.fastq.gz",
+      "size": 31043207981,
+      "checksum": {"algorithm": "sha256", "value": "726b987b13e05c245d373a2dc6cad64b6104bd756e6ed60e6b9052b72e0965c0"}
+    },
+    "truth": {
+      "name": "HG002_CHM13v2.0_v5.0q_smvar.vcf.gz",
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/v5.0q/HG002_CHM13v2.0_v5.0q_smvar.vcf.gz",
+      "size": 41976133,
+      "checksum": {"algorithm": "md5", "value": "0c8011ca31092b2bba0c6d583f0275d3"}
+    },
+    "bed": {
+      "name": "HG002_CHM13v2.0_v5.0q_smvar.benchmark.bed",
+      "url": "https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/AshkenazimTrio/HG002_NA24385_son/v5.0q/HG002_CHM13v2.0_v5.0q_smvar.benchmark.bed",
+      "size": 602036,
+      "checksum": {"algorithm": "md5", "value": "bd87a42f92e01b2042eee9909534746f"}
+    }
+  }
+}

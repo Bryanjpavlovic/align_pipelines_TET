@@ -1,0 +1,144 @@
+// Use with nextflow -C: this file replaces the legacy Conda-activating config.
+params {
+    sample_id = null
+    output_directory = null
+    dna_ref = null
+    reference_url = null
+    rg_metadata = null
+    lanes = []
+    num_chunks = 8
+    threads = 16
+    memgb = 48
+    queue = 'foreground_b'
+    time_limit = '7d'
+    max_forks = 4
+    splitter = '/nvme/software/packages/align_pipelines/bjp/bin/split_read_files'
+    qc_mapq = 20
+    qc_baseq = 20
+    analysis_enabled = false
+    input_bam = null
+    input_bai = null
+    panel_bcf = null
+    sex = 'male'
+    analysis_module = 'phasing/1.0'
+    deepvariant_root = '/nvme/software/packages/deepvariant/1.10.0'
+    call_threads = 8
+    call_memgb = 48
+    phase_threads = 4
+    phase_memgb = 24
+    aux_min_gq = 20
+    aux_min_mac = 5
+    qc_threads = 8
+    qc_memgb = 32
+    resource_threads = 8
+    resource_memgb = 64
+}
+
+cleanup = false
+conda.enabled = false
+process {
+    executor = 'slurm'
+    queue = { params.queue }
+    shell = ['/bin/bash', '-e', '-o', 'pipefail']
+    stageInMode = 'symlink'
+
+    withName: /WGS2_.*/ {
+        time = { params.time_limit }
+        maxForks = params.max_forks as int
+        errorStrategy = 'terminate'
+        maxRetries = 0
+        cpus = 1
+        memory = '4 GB'
+        beforeScript = '''
+            module purge
+            module load htslib/1.20 samtools/1.20
+            module list 2>&1
+            samtools --version
+            mkdir -p "$PWD/tmp"
+            export TMPDIR="$PWD/tmp"
+        '''
+    }
+    withName: 'WGS2_SPLIT' {
+        beforeScript = '''
+            module purge
+            module load miniforge/3 nextflow/latest htslib/1.20 align_pipelines/bjp
+            module list 2>&1
+            mkdir -p "$PWD/tmp"
+            export TMPDIR="$PWD/tmp"
+        '''
+    }
+    withName: 'WGS2_INDEX' {
+        cpus = { Math.min(8, params.threads as int) }
+        memory = { params.memgb + ' GB' }
+        publishDir = [path: { params.output_directory + '/reference' }, mode: 'copy', pattern: '*.mm2']
+        beforeScript = '''
+            module purge
+            module load minimap2/2.28
+            module list 2>&1
+            minimap2 --version
+            mkdir -p "$PWD/tmp"
+            export TMPDIR="$PWD/tmp"
+        '''
+    }
+    withName: 'WGS2_ALIGN' {
+        cpus = { params.threads as int }
+        memory = { params.memgb + ' GB' }
+        beforeScript = '''
+            module purge
+            module load htslib/1.20 samtools/1.20 minimap2/2.28
+            module list 2>&1
+            samtools --version
+            minimap2 --version
+            mkdir -p "$PWD/tmp"
+            export TMPDIR="$PWD/tmp"
+        '''
+    }
+    withName: 'WGS2_MERGE' {
+        cpus = { Math.min(4, params.threads as int) }
+        memory = '16 GB'
+    }
+    withName: 'WGS2_MARKDUP' {
+        cpus = { Math.min(4, params.threads as int) }
+        memory = '16 GB'
+    }
+    withName: 'WGS2_QC' {
+        cpus = { Math.min(4, params.threads as int) }
+        memory = '8 GB'
+    }
+    withName: /WGS2_(PANEL|MAPS|QC_ASSETS|CALL_EXAMPLES|CALL_INFERENCE|CALL_POSTPROCESS|CALL_GATHER|MITOCHONDRIA|PHASE|PHASE_GATHER|HAPLOTAG|SAMPLE_QC|SUMMARY)/ {
+        beforeScript = { """
+            module purge
+            module load miniforge/3 ${params.analysis_module}
+            module list 2>&1
+            mkdir -p "\$PWD/tmp/cache"
+            export TMPDIR="\$PWD/tmp"
+            export TMP="\$TMPDIR"
+            export TEMP="\$TMPDIR"
+            export XDG_CACHE_HOME="\$TMPDIR/cache"
+            export OMP_NUM_THREADS=1
+            export OPENBLAS_NUM_THREADS=1
+            export MKL_NUM_THREADS=1
+            export NUMEXPR_NUM_THREADS=1
+        """ }
+    }
+    withName: 'WGS2_QC_ASSETS' {
+        cpus = { params.resource_threads as int }
+        memory = { params.resource_memgb + ' GB' }
+    }
+    withName: /WGS2_CALL_(EXAMPLES|INFERENCE|POSTPROCESS)/ {
+        cpus = { params.call_threads as int }
+        memory = { params.call_memgb + ' GB' }
+    }
+    withName: /WGS2_(CALL_GATHER|MITOCHONDRIA|PHASE_GATHER|HAPLOTAG)/ {
+        cpus = 4
+        memory = '16 GB'
+    }
+    withName: 'WGS2_PHASE' {
+        cpus = { params.phase_threads as int }
+        memory = { params.phase_memgb + ' GB' }
+    }
+    withName: 'WGS2_SAMPLE_QC' {
+        cpus = { params.qc_threads as int }
+        memory = { params.qc_memgb + ' GB' }
+    }
+}

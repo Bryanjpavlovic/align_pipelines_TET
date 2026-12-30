@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ATAC-seq QC Statistics Collection - V4
+ATAC-seq QC Statistics Collection - V5
 
 Collects QC metrics from ATAC-seq BAM and fragment files with proper filtering:
 - Uses RNA-seq filtered barcodes as the valid cell list
@@ -23,6 +23,11 @@ import json
 import subprocess
 import gzip
 import argparse
+import hashlib
+import shutil
+import shlex
+import tempfile
+import time
 from pathlib import Path
 from collections import defaultdict
 import numpy as np
@@ -31,9 +36,10 @@ import numpy as np
 # CONFIGURATION
 # ============================================================================
 
-ATAC_BASE_PATH = "/mnt/beegfs/tetmultiome_atac/mapping_output"
-RNA_BASE_PATH = "/mnt/beegfs/tetmultiome_rna_mapped/mapping_output"
-STATS_DIR = "/mnt/beegfs/tetmultiome_atac/mapping_output/atac_qc_stats"
+ATAC_BASE_PATH = "/mnt/beegfs/tetraploid_multiome_cis_trans/ATAC/mapping_output"
+RNA_BASE_PATH = "/mnt/beegfs/tetraploid_multiome_cis_trans/3P/mapping_output"
+STATS_DIR = "/mnt/beegfs/tetraploid_multiome_cis_trans/ATAC/qc/atac_qc_stats"
+QC_SCHEMA_VERSION = 5
 SCRIPT_PATH = str(Path(__file__).resolve())
 
 MITO_CHROM = "chrM"
@@ -53,7 +59,7 @@ SBATCH_TEMPLATE = """#!/bin/bash
 #SBATCH --time=6:00:00
 #SBATCH --cpus-per-task={cpus}
 #SBATCH --mem={mem}
-#SBATCH --partition=compute
+#SBATCH --partition={partition}
 #SBATCH --nodes=1
 #SBATCH --exclude=squirtle
 {exclusive}
@@ -64,15 +70,7 @@ echo "Started at: $(date)"
 echo "Running on: $(hostname)"
 echo "=========================================="
 
-RAMDISK=/dev/shm/atac_qc_${{SLURM_JOB_ID}}
-mkdir -p ${{RAMDISK}}
-
-cleanup() {{
-    echo "Cleaning up RAM disk..."
-    rm -rf ${{RAMDISK}}
-    echo "Finished at: $(date)"
-}}
-trap cleanup EXIT
+set -euo pipefail
 
 module purge
 module load miniforge/3
@@ -84,26 +82,20 @@ ATAC_DIR="{atac_base}/{atac_lib_name}"
 RNA_DIR="{rna_base}/{rna_lib_name}"
 
 BAM_ORIG="${{ATAC_DIR}}/atac.bam"
-BAI_ORIG="${{ATAC_DIR}}/atac.bam.bai"
 FRAG_ORIG="${{ATAC_DIR}}/atac_fragments.tsv.gz"
 BARCODES_ORIG="${{RNA_DIR}}/filtered/barcodes.tsv.gz"
 
-echo "Checking input files..."
 for f in "$BAM_ORIG" "$FRAG_ORIG" "$BARCODES_ORIG"; do
     if [ ! -f "$f" ]; then
-        echo "ERROR: File not found: $f"
+        echo "ERROR: File not found: $f" >&2
         exit 1
     fi
 done
 
-echo "Copying files to RAM disk..."
-time cp $BAM_ORIG ${{RAMDISK}}/atac.bam
-[ -f "$BAI_ORIG" ] && cp $BAI_ORIG ${{RAMDISK}}/atac.bam.bai
-time cp $FRAG_ORIG ${{RAMDISK}}/atac_fragments.tsv.gz
-cp $BARCODES_ORIG ${{RAMDISK}}/barcodes.tsv.gz
-
-echo "Running QC collection..."
-python3 {script_path} --run --library {lib_num} --ramdisk ${{RAMDISK}} --threads $SLURM_CPUS_PER_TASK
+echo "Running QC directly from the source files..."
+python3 "{script_path}" --run --library {lib_num} --threads "$SLURM_CPUS_PER_TASK" \
+    --bam "$BAM_ORIG" --fragments "$FRAG_ORIG" --barcodes "$BARCODES_ORIG" \
+    --stats-dir "{stats_dir}" {extra_args}
 
 echo "COMPLETED: Library {lib_num}"
 """
@@ -156,11 +148,98 @@ def load_rna_barcodes(barcode_file):
     return barcodes
 
 
+def resolve_bam_qc_helper(helper=None):
+    prefix = Path(__file__).resolve().parents[2]
+    candidates = [Path(helper)] if helper else [prefix / 'bin' / 'atac_bam_qc', prefix / 'atac_bam_qc']
+    if not helper:
+        found = shutil.which('atac_bam_qc')
+        if found:
+            candidates.append(Path(found))
+    for candidate in candidates:
+        if candidate.is_file() and os.access(candidate, os.X_OK):
+            return candidate.resolve()
+    raise FileNotFoundError('atac_bam_qc is not installed; build/install the ATAC helpers or set --bam-qc-helper')
+
+
+def _file_sha256(path, decompressed=False):
+    digest = hashlib.sha256()
+    opener = gzip.open if decompressed and str(path).endswith('.gz') else open
+    with opener(path, 'rb') as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _file_identity(path):
+    path = Path(path).resolve()
+    try:
+        info = path.stat()
+    except FileNotFoundError:
+        return {'path': str(path), 'exists': False}
+    return {'path': str(path), 'size': info.st_size, 'mtime_ns': info.st_mtime_ns,
+            'ctime_ns': info.st_ctime_ns}
+
+
+def build_qc_identity(bam_path, frag_path, barcode_path, *, raw_input_provenance=None,
+                      bam_qc_helper=None):
+    """Fingerprint original sources and small implementation/roster files, not BAM contents."""
+    helper = resolve_bam_qc_helper(bam_qc_helper)
+    identity = {
+        'schema': QC_SCHEMA_VERSION,
+        'bam': _file_identity(bam_path),
+        'fragments': _file_identity(frag_path),
+        'rna_barcodes': {'path': str(Path(barcode_path).resolve()),
+                         'content_sha256': _file_sha256(barcode_path, decompressed=True)},
+        'collector_sha256': _file_sha256(__file__),
+        'native_helper': {'path': str(helper), 'sha256': _file_sha256(helper), 'protocol': 1},
+        'fragment_sample_target': FRAG_SIZE_SAMPLE_TARGET,
+        'mitochondrial_contig': MITO_CHROM,
+    }
+    if raw_input_provenance is not None:
+        identity['raw_input_provenance'] = raw_input_provenance
+    return identity
+
+
+def qc_outputs_current(stats_path, per_cell_path, expected_identity):
+    try:
+        with open(stats_path) as handle:
+            stats = json.load(handle)
+        return (stats.get('qc_schema_version') == QC_SCHEMA_VERSION
+                and stats.get('qc_identity') == expected_identity
+                and Path(per_cell_path).is_file()
+                and stats.get('per_cell_table') == _file_identity(per_cell_path))
+    except (OSError, ValueError):
+        return False
+
+
+def write_per_cell_table(path, lib_num, valid_barcodes, counts):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    columns = ('primary_read_ends', 'nonmito_primary_read_ends', 'assigned_pairs',
+               'nonmito_assigned_pairs', 'unique_fragments', 'nonmito_unique_fragments')
+    barcodes = set(valid_barcodes)
+    for values in counts.values():
+        barcodes.update(values)
+    temporary = path.with_name(path.name + f'.tmp.{os.getpid()}')
+    try:
+        with gzip.open(temporary, 'wt') as handle:
+            handle.write('library_number\tbarcode\trna_called\t' + '\t'.join(columns) + '\n')
+            for barcode in sorted(barcodes):
+                values = (str(counts.get(column, {}).get(barcode, 0)) for column in columns)
+                handle.write(f'{lib_num}\t{barcode}\t{int(barcode in valid_barcodes)}\t'
+                             + '\t'.join(values) + '\n')
+        os.replace(temporary, path)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
+    return _file_identity(path)
+
+
 # ============================================================================
 # BAM ANALYSIS
 # ============================================================================
 
-def analyze_bam(bam_path, valid_barcodes, threads=4):
+def analyze_bam(bam_path, valid_barcodes, threads=4, *, barcode_counts=None, bam_qc_helper=None):
     print(f"  Analyzing BAM file...")
     print(f"    Valid barcodes from RNA: {len(valid_barcodes):,}")
     
@@ -169,78 +248,44 @@ def analyze_bam(bam_path, valid_barcodes, threads=4):
     barcode_pairs_all = defaultdict(int)
     barcode_pairs_no_mito = defaultdict(int)
     
-    total_reads = 0
-    mapped_reads = 0
-    duplicate_reads = 0
-    mito_reads = 0
-    total_read_pairs = 0
-    mapped_read_pairs = 0
-    mito_read_pairs = 0
-    nonprimary_alignments = 0
-    
-    cmd = ['samtools', 'view', '-@', str(threads), str(bam_path)]
-    # Leave stderr attached to the job log; an unread stderr pipe can block.
+    cmd = [str(resolve_bam_qc_helper(bam_qc_helper)), '--bam', str(bam_path),
+           '--threads', str(threads)]
     process = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True)
-    
-    for i, line in enumerate(process.stdout):
-        if i % 10000000 == 0 and i > 0:
-            print(f"      Processed {i:,} reads...")
-        
-        fields = line.strip().split('\t')
-        if len(fields) < 11:
-            continue
-        
-        flag = int(fields[1])
-        if flag & (256 | 2048):
-            nonprimary_alignments += 1
-            continue
-        total_reads += 1
-        chrom = fields[2]
-        
-        if not (flag & 4):
-            mapped_reads += 1
-        if flag & 1024:
-            duplicate_reads += 1
-        
-        is_mito = not (flag & 4) and chrom == MITO_CHROM
-        if is_mito:
-            mito_reads += 1
-        
-        cb = None
-        for field in fields[11:]:
-            if field.startswith('CB:Z:'):
-                cb = field[5:]
-                break
-        
-        if cb:
-            barcode_reads_all[cb] += 1
-            if not is_mito:
-                barcode_reads_no_mito[cb] += 1
+    totals = None
+    try:
+        if process.stdout.readline().rstrip('\n') != 'ATAC_BAM_QC\t1':
+            raise RuntimeError('Unexpected atac_bam_qc output protocol')
+        for line in process.stdout:
+            fields = line.rstrip('\n').split('\t')
+            if fields[0] == 'totals' and len(fields) == 9 and totals is None:
+                totals = [int(value) for value in fields[1:]]
+            elif fields[0] == 'barcode' and len(fields) == 6:
+                bc = fields[1]
+                values = [int(value) for value in fields[2:]]
+                for counts, value in zip((barcode_reads_all, barcode_reads_no_mito,
+                                           barcode_pairs_all, barcode_pairs_no_mito), values):
+                    # Zero entries must not change the all-barcode populations.
+                    if value:
+                        counts[bc] = value
+            else:
+                raise RuntimeError('Malformed atac_bam_qc summary row')
+        returncode = process.wait()
+    except BaseException:
+        process.kill()
+        process.wait()
+        raise
+    finally:
+        process.stdout.close()
+    if returncode != 0 or totals is None:
+        raise RuntimeError(f'atac_bam_qc failed for {bam_path} (exit {returncode})')
+    (total_reads, mapped_reads, duplicate_reads, mito_reads, total_read_pairs,
+     mapped_read_pairs, mito_read_pairs, nonprimary_alignments) = totals
 
-        # Primary read 1 represents one assigned input pair, including pairs
-        # with unmapped mates. Sequencing depth includes duplicate-marked pairs.
-        if (flag & 1) and (flag & 64):
-            total_read_pairs += 1
-            if not (flag & 4) or not (flag & 8):
-                mapped_read_pairs += 1
-            mate_chrom = chrom if fields[6] == '=' else fields[6]
-            pair_is_mito = is_mito or (not (flag & 8) and mate_chrom == MITO_CHROM)
-            if pair_is_mito:
-                mito_read_pairs += 1
-            if cb:
-                barcode_pairs_all[cb] += 1
-                if not pair_is_mito:
-                    barcode_pairs_no_mito[cb] += 1
-    
-    returncode = process.wait()
-    if returncode != 0:
-        raise RuntimeError(f"samtools view failed for {bam_path} (exit {returncode})")
-    
     print(f"    Total reads: {total_reads:,}")
     print(f"    Mapped reads: {mapped_reads:,}")
     
     stats = {
-        'qc_schema_version': 4,
+        'qc_schema_version': QC_SCHEMA_VERSION,
         'read_count_unit': 'primary_read_ends_in_barcode_assigned_BAM_including_duplicates_and_unmapped',
         'read_pair_count_unit': 'primary_read1_records_in_barcode_assigned_BAM_including_duplicates_and_unmapped',
         'mapped_read_pair_definition': 'at_least_one_mapped_mate',
@@ -295,6 +340,11 @@ def analyze_bam(bam_path, valid_barcodes, threads=4):
         stats[f'{slice_name}_mean_read_pairs_per_cell'] = float(np.mean(pair_counts)) if pair_counts else 0
         stats[f'{slice_name}_frac_read_pairs'] = (sum(pair_counts) / total_read_pairs * 100) if total_read_pairs else 0
     
+    if barcode_counts is not None:
+        barcode_counts.update(primary_read_ends=barcode_reads_all,
+                              nonmito_primary_read_ends=barcode_reads_no_mito,
+                              assigned_pairs=barcode_pairs_all,
+                              nonmito_assigned_pairs=barcode_pairs_no_mito)
     return stats
 
 
@@ -302,7 +352,7 @@ def analyze_bam(bam_path, valid_barcodes, threads=4):
 # FRAGMENT FILE ANALYSIS - FIXED SAMPLING
 # ============================================================================
 
-def analyze_fragments(frag_path, valid_barcodes):
+def analyze_fragments(frag_path, valid_barcodes, *, barcode_counts=None):
     """
     Analyze fragment file with proper sampling for all slices.
     
@@ -427,6 +477,9 @@ def analyze_fragments(frag_path, valid_barcodes):
     
     stats['frag_size_bins'] = np.arange(0, 1001, 5)[:-1].tolist()
     
+    if barcode_counts is not None:
+        barcode_counts.update(unique_fragments=bc_frags_all,
+                              nonmito_unique_fragments=bc_frags_no_mito)
     return stats
 
 
@@ -434,38 +487,51 @@ def analyze_fragments(frag_path, valid_barcodes):
 # MAIN COLLECTION
 # ============================================================================
 
-def collect_library_stats(lib_num, ramdisk, threads=4):
+def collect_library_stats(lib_num, ramdisk=None, threads=4, *, bam_path=None, frag_path=None,
+                          barcode_path=None, per_cell_path=None, raw_input_provenance=None,
+                          bam_qc_helper=None):
     print(f"\n{'='*60}")
     print(f"Collecting stats for Library {lib_num}")
     print(f"{'='*60}")
     
-    ramdisk = Path(ramdisk)
-    bam_path = ramdisk / "atac.bam"
-    frag_path = ramdisk / "atac_fragments.tsv.gz"
-    barcode_path = ramdisk / "barcodes.tsv.gz"
-    
+    started = time.perf_counter()
+    phases = {}
+    counts = {}
     atac_name, rna_name = get_lib_names(lib_num)
-    
+    input_dir = Path(ramdisk) if ramdisk is not None else Path(ATAC_BASE_PATH) / atac_name
+    bam_path = Path(bam_path) if bam_path is not None else input_dir / 'atac.bam'
+    frag_path = Path(frag_path) if frag_path is not None else input_dir / 'atac_fragments.tsv.gz'
+    barcode_path = Path(barcode_path) if barcode_path is not None else (
+        input_dir / 'barcodes.tsv.gz' if ramdisk is not None else
+        Path(RNA_BASE_PATH) / rna_name / 'filtered' / 'barcodes.tsv.gz')
+
     stats = {
-        'qc_schema_version': 4,
+        'qc_schema_version': QC_SCHEMA_VERSION,
         'library_number': lib_num,
         'atac_library': atac_name,
         'rna_library': rna_name,
     }
     
     print(f"\nLoading RNA-seq filtered barcodes...")
+    phase_start = time.perf_counter()
     valid_barcodes = load_rna_barcodes(barcode_path)
+    phases['rna_barcodes'] = time.perf_counter() - phase_start
     stats['rna_filtered_cells'] = len(valid_barcodes)
     print(f"  Loaded {len(valid_barcodes):,} valid barcodes")
     
     if bam_path.exists():
         print(f"\nBAM Analysis:")
-        bam_stats = analyze_bam(bam_path, valid_barcodes, threads)
+        phase_start = time.perf_counter()
+        bam_stats = analyze_bam(bam_path, valid_barcodes, threads, barcode_counts=counts,
+                                bam_qc_helper=bam_qc_helper)
+        phases['bam'] = time.perf_counter() - phase_start
         stats.update(bam_stats)
     
     if frag_path.exists():
         print(f"\nFragment Analysis:")
-        frag_stats = analyze_fragments(frag_path, valid_barcodes)
+        phase_start = time.perf_counter()
+        frag_stats = analyze_fragments(frag_path, valid_barcodes, barcode_counts=counts)
+        phases['fragments'] = time.perf_counter() - phase_start
         stats.update(frag_stats)
         # Compatibility alias for a fragment-only collection. In valid-cell
         # slices the population is the RNA roster, including zero-count cells.
@@ -473,6 +539,25 @@ def collect_library_stats(lib_num, ramdisk, threads=4):
             stats.setdefault(f'{slice_name}_num_cells', len(valid_barcodes) if slice_name.startswith('valid_')
                              else stats[f'{slice_name}_num_cells_with_frags'])
     
+    if per_cell_path is not None:
+        phase_start = time.perf_counter()
+        stats['per_cell_table'] = write_per_cell_table(per_cell_path, lib_num, valid_barcodes, counts)
+        phases['per_cell_export'] = time.perf_counter() - phase_start
+    if raw_input_provenance is not None:
+        stats['raw_input_provenance'] = raw_input_provenance
+    phases['total_collection'] = time.perf_counter() - started
+    stats['phase_wall_seconds'] = phases
+    rates = {}
+    if phases.get('bam', 0) > 0:
+        rates['bam_alignment_records'] = (stats['total_reads'] + stats['nonprimary_alignments']) / phases['bam']
+    if phases.get('fragments', 0) > 0:
+        rates['fragment_rows'] = stats['total_fragments'] / phases['fragments']
+    stats['phase_records_per_second'] = rates
+    for phase, seconds in phases.items():
+        print(f'  {phase}: {seconds:.3f} seconds')
+    for phase, rate in rates.items():
+        print(f'  {phase}: {rate:,.1f} records/second')
+
     # Summary
     prefix = 'valid_bc_no_mito'
     print(f"\n{'='*60}")
@@ -491,14 +576,64 @@ def collect_library_stats(lib_num, ramdisk, threads=4):
     return stats
 
 
-def save_stats(stats, lib_num):
-    stats_dir = Path(STATS_DIR)
+def save_stats(stats, lib_num, stats_dir=None):
+    stats_dir = Path(stats_dir) if stats_dir is not None else Path(STATS_DIR)
     stats_dir.mkdir(parents=True, exist_ok=True)
     output_file = stats_dir / f"library_{lib_num}_stats.json"
-    with open(output_file, 'w') as f:
-        json.dump(stats, f, indent=2)
+    temporary = output_file.with_name(output_file.name + f'.tmp.{os.getpid()}')
+    try:
+        with open(temporary, 'w') as handle:
+            json.dump(stats, handle, indent=2)
+            handle.write('\n')
+        os.replace(temporary, output_file)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
     print(f"\nSaved stats to: {output_file}")
     return output_file
+
+
+def collect_library_outputs(lib_num, bam_path, frag_path, barcode_path, stats_dir, threads=4,
+                            *, work_dir=None, copy_inputs=False, raw_input_provenance=None,
+                            bam_qc_helper=None, force=False):
+    original = [Path(path).resolve() for path in (bam_path, frag_path, barcode_path)]
+    stats_dir = Path(stats_dir)
+    stats_path = stats_dir / f'library_{lib_num}_stats.json'
+    per_cell_path = stats_dir / f'library_{lib_num}_per_cell.tsv.gz'
+    identity = build_qc_identity(*original, raw_input_provenance=raw_input_provenance,
+                                 bam_qc_helper=bam_qc_helper)
+    if not force and qc_outputs_current(stats_path, per_cell_path, identity):
+        print(f'Library {lib_num}: QC JSON and per-cell table match current inputs; reusing')
+        with open(stats_path) as handle:
+            return json.load(handle)
+
+    def collect(paths):
+        return collect_library_stats(lib_num, threads=threads, bam_path=paths[0], frag_path=paths[1],
+                                     barcode_path=paths[2], per_cell_path=per_cell_path,
+                                     raw_input_provenance=raw_input_provenance,
+                                     bam_qc_helper=bam_qc_helper)
+
+    if copy_inputs:
+        if work_dir is None:
+            raise ValueError('copy_inputs requires an explicit work_dir on BeeGFS or RAM')
+        Path(work_dir).mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix=f'library_{lib_num}_', dir=work_dir) as directory:
+            names = ('atac.bam', 'atac_fragments.tsv' + ('.gz' if str(original[1]).endswith('.gz') else ''),
+                     'barcodes.tsv' + ('.gz' if str(original[2]).endswith('.gz') else ''))
+            staged = [Path(directory) / name for name in names]
+            for source, target in zip(original, staged):
+                if source.exists():
+                    shutil.copy2(source, target)
+            stats = collect(staged)
+    else:
+        stats = collect(original)
+    if identity != build_qc_identity(*original, raw_input_provenance=raw_input_provenance,
+                                      bam_qc_helper=bam_qc_helper):
+        raise RuntimeError('QC inputs or implementation changed during collection; results were not committed')
+    stats['qc_identity'] = identity
+    # Commit JSON last; it records the identity of the completed per-cell table.
+    save_stats(stats, lib_num, stats_dir)
+    return stats
 
 
 # ============================================================================
@@ -508,27 +643,25 @@ def save_stats(stats, lib_num):
 # Libraries that need more time/resources
 SLOW_LIBRARIES = {1, 2, 3, 4, 30, 32, 38}
 
-def generate_sbatch_script(lib_num, test_mode=False):
+def safe_partition(value):
+    if not re.fullmatch(r'[A-Za-z0-9_.-]+(?:,[A-Za-z0-9_.-]+)*', value):
+        raise argparse.ArgumentTypeError('partition must be a name or comma-separated names')
+    return value
+
+
+def generate_sbatch_script(lib_num, test_mode=False, *, bam_qc_helper=None, force=False,
+                           raw_input_provenance=None, partition='compute'):
+    partition = safe_partition(partition)
     atac_name, rna_name = get_lib_names(lib_num)
     
     is_slow = lib_num in SLOW_LIBRARIES
     
-    if test_mode:
-        cpus = 96
-        mem = "500G"
-        time = "4:00:00"
-        exclusive = "#SBATCH --exclusive"
-    elif is_slow:
-        cpus = 24
-        mem = "300G"
-        time = "12:00:00"
-        exclusive = ""
-    else:
-        cpus = 16
-        mem = "250G"
-        time = "6:00:00"
-        exclusive = ""
-    
+    cpus = 4
+    # Preserve the existing memory ceilings until full-library native QC is measured.
+    mem = "500G" if test_mode else ("300G" if is_slow else "250G")
+    time = "4:00:00" if test_mode else ("12:00:00" if is_slow else "6:00:00")
+    exclusive = ""
+
     logs_dir = Path(STATS_DIR) / "logs"
     logs_dir.mkdir(parents=True, exist_ok=True)
     sbatch_dir = Path(STATS_DIR) / "sbatch"
@@ -541,7 +674,11 @@ def generate_sbatch_script(lib_num, test_mode=False):
         lib_num=lib_num, atac_lib_name=atac_name, rna_lib_name=rna_name,
         atac_base=ATAC_BASE_PATH, rna_base=RNA_BASE_PATH,
         stats_dir=STATS_DIR, script_path=SCRIPT_PATH,
-        cpus=cpus, mem=mem, exclusive=exclusive
+        cpus=cpus, mem=mem, exclusive=exclusive, partition=partition,
+        extra_args=' '.join((['--bam-qc-helper', shlex.quote(str(bam_qc_helper))] if bam_qc_helper else [])
+                            + (['--force'] if force else [])
+                            + (['--raw-input-provenance', shlex.quote(str(raw_input_provenance))]
+                               if raw_input_provenance else []))
     )
     
     script_path = sbatch_dir / f"collect_qc_lib{lib_num}.sbatch"
@@ -556,17 +693,32 @@ def generate_sbatch_script(lib_num, test_mode=False):
 # ============================================================================
 
 def main():
-    parser = argparse.ArgumentParser(description='ATAC-seq QC Statistics Collection V4')
+    global STATS_DIR
+    parser = argparse.ArgumentParser(description='ATAC-seq QC Statistics Collection V5')
     parser.add_argument('--generate-test-sbatch', action='store_true')
     parser.add_argument('--generate-all-sbatch', action='store_true')
     parser.add_argument('--library', type=int)
     parser.add_argument('--submit', action='store_true')
+    parser.add_argument('--partition', type=safe_partition, default='compute',
+                        help='Partition(s) for generated QC jobs, comma-separated (default: compute)')
     parser.add_argument('--list-libraries', action='store_true')
     parser.add_argument('--run', action='store_true', help=argparse.SUPPRESS)
     parser.add_argument('--ramdisk', type=str, help=argparse.SUPPRESS)
-    parser.add_argument('--threads', type=int, default=4, help=argparse.SUPPRESS)
+    parser.add_argument('--threads', type=int, default=4, help='Total native BAM QC thread budget')
+    parser.add_argument('--bam', type=Path)
+    parser.add_argument('--fragments', type=Path)
+    parser.add_argument('--barcodes', type=Path)
+    parser.add_argument('--stats-dir', type=Path, default=Path(STATS_DIR))
+    parser.add_argument('--bam-qc-helper', type=Path)
+    parser.add_argument('--raw-input-provenance', type=Path, help='Optional JSON describing the raw source inputs')
+    parser.add_argument('--force', action='store_true', help='Recollect even when both QC outputs match inputs')
     
     args = parser.parse_args()
+    STATS_DIR = str(args.stats_dir)
+    provenance = None
+    if args.raw_input_provenance:
+        with open(args.raw_input_provenance) as handle:
+            provenance = json.load(handle)
     
     if args.list_libraries:
         print(f"\nLibraries:\n")
@@ -580,19 +732,27 @@ def main():
         return
     
     if args.run:
-        if args.library is None or not args.ramdisk:
-            print("ERROR: --run requires --library and --ramdisk")
-            sys.exit(1)
-        stats = collect_library_stats(args.library, args.ramdisk, args.threads)
-        save_stats(stats, args.library)
+        if args.library is None:
+            parser.error('--run requires --library')
+        atac_name, rna_name = get_lib_names(args.library)
+        directory = Path(args.ramdisk) if args.ramdisk else Path(ATAC_BASE_PATH) / atac_name
+        bam = args.bam or directory / 'atac.bam'
+        fragments = args.fragments or directory / 'atac_fragments.tsv.gz'
+        barcodes = args.barcodes or (directory / 'barcodes.tsv.gz' if args.ramdisk else
+                    Path(RNA_BASE_PATH) / rna_name / 'filtered' / 'barcodes.tsv.gz')
+        collect_library_outputs(args.library, bam, fragments, barcodes, args.stats_dir, args.threads,
+                                bam_qc_helper=args.bam_qc_helper, raw_input_provenance=provenance,
+                                force=args.force)
         return
-    
+
     if args.generate_test_sbatch:
         lib_num = args.library if args.library else get_smallest_library()[0]
         if lib_num is None:
             print("ERROR: No libraries found")
             sys.exit(1)
-        script, is_slow = generate_sbatch_script(lib_num, test_mode=True)
+        script, is_slow = generate_sbatch_script(lib_num, test_mode=True, bam_qc_helper=args.bam_qc_helper,
+                                                 force=args.force, raw_input_provenance=args.raw_input_provenance,
+                                                 partition=args.partition)
         print(f"Generated: {script}")
         if args.submit:
             result = subprocess.run(['sbatch', str(script)], capture_output=True, text=True)
@@ -602,24 +762,28 @@ def main():
     if args.generate_all_sbatch:
         lib_nums = get_all_library_numbers()
         print(f"\nGenerating sbatch scripts for {len(lib_nums)} libraries...")
-        print(f"Slow libraries (24 cores, 12hr): {sorted(SLOW_LIBRARIES)}")
+        print(f"Libraries using a 12-hour wall limit: {sorted(SLOW_LIBRARIES)}")
         
         normal_scripts = []
         slow_scripts = []
         
         for lib_num in lib_nums:
-            stats_file = Path(STATS_DIR) / f"library_{lib_num}_stats.json"
-            if stats_file.exists():
-                with open(stats_file) as handle:
-                    existing_stats = json.load(handle)
-                if existing_stats.get('qc_schema_version', 0) >= 4:
-                    print(f"  Skipping Library {lib_num} (QC schema v4 or newer already done)")
-                    continue
-                print(f"  Recollecting Library {lib_num} (legacy QC schema)")
-            script, is_slow = generate_sbatch_script(lib_num, test_mode=False)
+            atac_name, rna_name = get_lib_names(lib_num)
+            identity = build_qc_identity(Path(ATAC_BASE_PATH) / atac_name / 'atac.bam',
+                                         Path(ATAC_BASE_PATH) / atac_name / 'atac_fragments.tsv.gz',
+                                         Path(RNA_BASE_PATH) / rna_name / 'filtered' / 'barcodes.tsv.gz',
+                                         bam_qc_helper=args.bam_qc_helper, raw_input_provenance=provenance)
+            if not args.force and qc_outputs_current(
+                    Path(STATS_DIR) / f'library_{lib_num}_stats.json',
+                    Path(STATS_DIR) / f'library_{lib_num}_per_cell.tsv.gz', identity):
+                print(f'  Skipping Library {lib_num} (QC outputs match current inputs)')
+                continue
+            script, is_slow = generate_sbatch_script(lib_num, test_mode=False, bam_qc_helper=args.bam_qc_helper,
+                                                     force=args.force, raw_input_provenance=args.raw_input_provenance,
+                                                     partition=args.partition)
             if is_slow:
                 slow_scripts.append(script)
-                print(f"  Generated: {script.name} [SLOW - 24 cores, 12hr]")
+                print(f"  Generated: {script.name} [12-hour limit]")
             else:
                 normal_scripts.append(script)
                 print(f"  Generated: {script.name}")

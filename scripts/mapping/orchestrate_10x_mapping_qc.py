@@ -94,6 +94,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -101,7 +102,7 @@ from pathlib import Path
 from typing import Iterable, Sequence
 
 
-RELEASE = "2026-09-26-v28-mixed-atac-layouts"
+RELEASE = "2026-11-05-v39-lazy-splicing-layout"
 
 DEFAULT_RNA_SPLICING_PYTHON = "/nvme/software/envs/genomics-base/bin/python"
 
@@ -147,7 +148,7 @@ DEFAULT_ATAC_FIGURE_BASE = (
     "/mnt/beegfs/tetraploid_multiome_cis_trans/ATAC/figures"
 )
 
-ALL_STAGES = ("trim", "map", "qc", "plot", "validate")
+ALL_STAGES = ("trim", "map", "qc", "plot", "validate", "splicing")
 DEFAULT_BAM_EVIDENCE_HASH_SEED = 1469598103934665603
 RNA_BAM_EVIDENCE_STARSOLO_FEATURE = "GeneFull_Ex50pAS"
 RNA_BAM_EVIDENCE_STARSOLO_UMI_FILTERING = "MultiGeneUMI_CR"
@@ -274,7 +275,8 @@ def parse_stages(raw: Sequence[str]) -> set[str]:
         values.extend(part.strip().lower() for part in item.split(","))
     values = [value for value in values if value]
     if "all" in values:
-        return set(ALL_STAGES)
+        # Preserve the historical default; existing-BAM splicing is explicit.
+        return set(ALL_STAGES) - {"splicing"}
     bad = sorted(set(values) - set(ALL_STAGES))
     if bad:
         raise OrchestratorError(
@@ -305,6 +307,12 @@ def safe_nodelist(value: str) -> str:
             "--nodelist cannot include squirtle because the mapping workflows "
             "explicitly exclude that node"
         )
+    return value
+
+
+def safe_partition(value: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+(?:,[A-Za-z0-9_.-]+)*", value):
+        raise argparse.ArgumentTypeError("partition must be a name or comma-separated names")
     return value
 
 
@@ -648,6 +656,34 @@ def discover(
     return result, failures, warnings
 
 
+def discover_rna_splicing_bams(
+    root: Path, selected: Sequence[int] | None, prefix: str, include_raw: bool,
+) -> tuple[Discovery, list[str], list[str]]:
+    """Resolve existing library directories without revisiting FASTQs or BAMs."""
+    result = Discovery()
+    failures: list[str] = []
+    if not root.is_dir():
+        return result, [f"RNA splicing BAM root was not found: {root}"], []
+    numbers = sorted(set(selected)) if selected else sorted(
+        int(path.name[len(prefix):]) for path in root.iterdir()
+        if path.is_dir() and re.fullmatch(rf"{re.escape(prefix)}[1-9][0-9]*", path.name)
+    )
+    if not numbers:
+        failures.append(f"No RNA libraries found for splicing below {root}")
+    names = [f"{prefix}{number}" for number in numbers]
+    required = ["gex.bam", "filtered/barcodes.tsv.gz"]
+    if include_raw:
+        required.append("raw/barcodes.tsv.gz")
+    for name in names:
+        for relative in required:
+            path = root / name / relative
+            if not path.is_file() or path.stat().st_size == 0:
+                failures.append(f"Missing RNA splicing input: {path}")
+    result.libraries["rna3"] = names
+    result.library_numbers["rna3"] = numbers
+    return result, failures, []
+
+
 def resource_failures(
     inputs: Inputs, stages: set[str], resources: Resources, args: argparse.Namespace
 ) -> list[str]:
@@ -745,7 +781,7 @@ def resource_failures(
 
     if args.rna_splicing:
         require_file("RNA splicing runner", resources.rna_splicing_runner)
-        require_path("RNA splicing annotation", args.rna_splicing_gtf)
+        require_path("original STAR annotation index", args.rna_ref, directory=True)
         if args.rna_splicing_python:
             require_path("RNA splicing Python interpreter", args.rna_splicing_python)
             if not os.access(args.rna_splicing_python, os.X_OK):
@@ -896,8 +932,17 @@ def config_payload(
             {
                 "nodelist": args.nodelist,
                 "array_max_concurrent": args.array_max_concurrent,
+                **({
+                    "atac_controller_hours": args.atac_controller_hours,
+                    "atac_worker_hours": args.atac_worker_hours,
+                    "atac_partition": args.atac_partition,
+                    "atac_markdup_mem_gb": args.atac_markdup_mem_gb,
+                    "atac_markdup_max_mem_gb": args.atac_markdup_max_mem_gb,
+                    **({"atac_recovery_plan": str(args.atac_recovery_plan)}
+                       if args.atac_recovery_plan is not None else {}),
+                } if inputs.atac else {}),
             }
-            if args.nodelist is not None or args.array_max_concurrent is not None
+            if inputs.atac or args.nodelist is not None or args.array_max_concurrent is not None
             else None
         ),
         "reporting": {
@@ -905,6 +950,8 @@ def config_payload(
             "rna_splicing_gtf": args.rna_splicing_gtf,
             "rna_splicing_raw": args.rna_splicing_raw,
             "rna_splicing_python": args.rna_splicing_python,
+            "rna_splicing_star": args.rna_splicing_star,
+            "rna_splicing_time": args.rna_splicing_time,
             "rna3_figure_root": args.rna3_figure_root,
             "rna5_figure_root": args.rna5_figure_root,
             "atac_figure_root": args.atac_figure_root,
@@ -984,7 +1031,17 @@ def prepare_run_directory(
     requested_resubmits: Sequence[str] | None,
 ) -> None:
     config_path = run_dir / "control" / "run_config.json"
-    if run_dir.exists() and not resume:
+    # A standalone splicing collection can already contain archived pilots or
+    # completed library products. Its first production plan still starts here.
+    collection_exists = (
+        run_dir.is_dir()
+        and payload.get("stages") == ["splicing"]
+        and not config_path.exists()
+        and all(path.is_dir() and not path.is_symlink() and path.name in
+                {"Pilot_runs", "splicing_output", "verification"}
+                for path in run_dir.iterdir())
+    )
+    if run_dir.exists() and not resume and not collection_exists:
         raise OrchestratorError(
             f"run directory already exists: {run_dir}\n"
             "Choose a new --run-name, or pass --resume to continue this exact run."
@@ -1047,7 +1104,7 @@ def prepare_run_directory(
             )
             atomic_json(config_path, stored)
     else:
-        run_dir.mkdir(parents=True, exist_ok=False)
+        run_dir.mkdir(parents=True, exist_ok=collection_exists)
         stored = dict(payload)
         stored["configuration_hash"] = payload_hash(scientific_config(payload))
         stored["runtime_hash"] = payload_hash(runtime_config(payload))
@@ -1056,17 +1113,20 @@ def prepare_run_directory(
         stored["production_promotion"] = "disabled"
         atomic_json(config_path, stored)
 
-    for relative in (
-        "control/generation_logs",
-        "control/slurm",
-        "logs",
-        "rna3",
-        "rna5",
-        "atac",
-        "qc",
-        "validation",
-    ):
-        (run_dir / relative).mkdir(parents=True, exist_ok=True)
+    # Writers create their own parents. Do not scaffold unused assays/stages.
+
+
+def standalone_splicing_output_root(run_dir: Path, resume: bool) -> Path:
+    """Keep unmigrated older runs resumable; new runs use the flat layout."""
+    config = run_dir / "control" / "run_config.json"
+    if resume and config.is_file():
+        stored = json.loads(config.read_text(encoding="utf-8"))
+        layout = stored.get("existing_rna_splicing", {}).get("output_layout")
+        if layout is None:
+            return run_dir / "rna3" / "mapping_output"
+        if layout != "splicing_output":
+            raise OrchestratorError(f"Unsupported stored splicing output layout: {layout}")
+    return run_dir / "splicing_output"
 
 
 def run_generator(command: Sequence[str], log_path: Path) -> None:
@@ -1147,10 +1207,8 @@ def normalize_rna_mapping_script(path: Path, marker: Path) -> None:
     atomic_text(path, text, mode=0o755)
 
 
-def normalize_atac_mapping_script(path: Path, marker: Path) -> None:
+def normalize_atac_mapping_script(path: Path, marker: Path, validation_dir: Path) -> None:
     text = path.read_text(encoding="utf-8")
-    text = text.replace("#SBATCH --time=576:00:00", "#SBATCH --time=7-00:00:00")
-    text = text.replace("time = '576 h'", "time = '168 h'")
     for required in (
         "align_pipelines/bjp",
         "rg_metadata.tsv",
@@ -1162,7 +1220,22 @@ def normalize_atac_mapping_script(path: Path, marker: Path) -> None:
             raise OrchestratorError(
                 f"generated ATAC mapping script lacks {required!r}: {path}"
             )
-    text = add_success_guard(text, marker, "ATAC mapping")
+    # Always let Nextflow -resume verify cached tasks and repair publication.
+    # A previous controller success marker cannot prove its outputs still exist.
+    start = "set -euo pipefail\n"
+    text = required_replace(
+        text,
+        start,
+        start + f"\nSUCCESS_MARKER={q(marker)}\n"
+        + f'rm -f -- "$SUCCESS_MARKER" {q(validation_dir / "RUN_COMPLETE.ok")} '
+        + f'{q(validation_dir / "WORK_CLEANUP_READY.ok")}\n',
+        "ATAC mapping completion reset",
+    )
+    success = '    echo "SUCCESS: Pipeline completed at $(date)"'
+    text = required_replace(
+        text, success, '    date -Is > "$SUCCESS_MARKER"\n' + success,
+        "ATAC mapping completion marker",
+    )
     atomic_text(path, text, mode=0o755)
 
 
@@ -1175,7 +1248,9 @@ def sbatch_text(
     memory: str,
     walltime: str = "7-00:00:00",
     array: str | None = None,
+    partition: str = "compute",
 ) -> str:
+    partition = safe_partition(partition)
     directives = [
         "#!/bin/bash",
         f"#SBATCH --job-name={job_name}",
@@ -1183,7 +1258,7 @@ def sbatch_text(
         f"#SBATCH --output={log_root}/{job_name}_%j.out",
         f"#SBATCH --error={log_root}/{job_name}_%A_%a.err" if array else
         f"#SBATCH --error={log_root}/{job_name}_%j.err",
-        "#SBATCH --partition=compute",
+        f"#SBATCH --partition={partition}",
         "#SBATCH --ntasks=1",
         f"#SBATCH --cpus-per-task={cpus}",
         f"#SBATCH --mem={memory}",
@@ -1450,13 +1525,25 @@ def generate_atac_mapping_job(
         str(resources.atac_workflow),
         "--memgb",
         str(args.atac_mem_gb),
+        "--markdup-memgb",
+        str(args.atac_markdup_mem_gb),
+        "--markdup-max-memgb",
+        str(args.atac_markdup_max_mem_gb),
         "--threads",
         str(args.atac_threads),
         "--num-chunks",
         str(args.atac_chunks),
+        "--controller-hours",
+        str(args.atac_controller_hours),
+        "--worker-hours",
+        str(args.atac_worker_hours),
+        "--partition",
+        args.atac_partition,
         "--lib-prefix",
         args.atac_lib_prefix,
     ]
+    if args.atac_recovery_plan is not None:
+        command.extend(["--recovery-plan", str(args.atac_recovery_plan)])
     if args.libraries:
         command.extend(["--libraries", *[str(value) for value in args.libraries]])
     run_generator(
@@ -1466,7 +1553,8 @@ def generate_atac_mapping_job(
     if not script.is_file():
         raise OrchestratorError(f"ATAC driver did not generate expected script: {script}")
     normalize_atac_mapping_script(
-        script, root / "mapping_project" / "MAPPING_COMPLETE.ok"
+        script, root / "mapping_project" / "MAPPING_COMPLETE.ok",
+        run_dir / "validation",
     )
     return JobSpec(label="atac_map", script=script)
 
@@ -2544,9 +2632,13 @@ def generate_rna_splicing_job(
     args: argparse.Namespace,
     resources: Resources,
     dependencies: Sequence[str],
+    *,
+    mapping_root: Path | None = None,
+    output_root: Path | None = None,
 ) -> JobSpec:
     """Count spliced/unspliced molecules from each completed RNA BAM."""
     assert resources.rna_splicing_runner is not None
+    destination = output_root if output_root is not None else root / "mapping_output"
     library_list = run_dir / "control" / f"{label}_splicing_libraries.txt"
     atomic_text(library_list, "".join(f"{library}\n" for library in libraries))
     job_label = f"{label}_splicing"
@@ -2556,7 +2648,7 @@ def generate_rna_splicing_job(
     if python != DEFAULT_RNA_SPLICING_PYTHON:
         # An explicitly selected interpreter supplies its own packages.
         python_setup = "module load miniforge/3\nunset PYTHONPATH"
-    raw_option = (' --raw-barcodes "$LIBRARY_DIR/raw/barcodes.tsv.gz"'
+    raw_option = (' --raw-barcodes "$INPUT_LIBRARY_DIR/raw/barcodes.tsv.gz"'
                   if args.rna_splicing_raw else "")
     output_checks = "\n".join(
         f'test -s "$LIBRARY_DIR/{name}"'
@@ -2565,23 +2657,26 @@ def generate_rna_splicing_job(
     body = f"""module purge
 module load htslib/1.20 samtools/1.20
 {python_setup}
+module load star/bjp
 module list 2>&1
 command -v samtools >/dev/null
 command -v sed >/dev/null
+command -v {q(args.rna_splicing_star)} >/dev/null
 command -v {q(python)} >/dev/null
-{q(python)} -c 'import numpy, pandas, scipy, anndata, pysam, velocyto, threadpoolctl'
+{q(python)} -c 'import numpy, pandas, scipy, anndata, pysam, threadpoolctl'
 LIBRARY=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" {q(library_list)})
-LIBRARY_DIR={q(root / 'mapping_output')}/"$LIBRARY"
+LIBRARY_DIR={q(destination)}/"$LIBRARY"
+INPUT_LIBRARY_DIR={q(mapping_root if mapping_root is not None else root / 'mapping_output')}/"$LIBRARY"
 {q(python)} {q(resources.rna_splicing_runner)} \\
-    --bam "$LIBRARY_DIR/gex.bam" \\
-    --gtf {q(args.rna_splicing_gtf)} \\
-    --barcodes "$LIBRARY_DIR/filtered/barcodes.tsv.gz" \\
+    --bam "$INPUT_LIBRARY_DIR/gex.bam" \\
+    --genome-dir {q(args.rna_ref)} \\
+    --star {q(args.rna_splicing_star)} \\
+    --barcodes "$INPUT_LIBRARY_DIR/filtered/barcodes.tsv.gz" \\
     --output-dir "$LIBRARY_DIR/splicing" \\
     --matrix-output-dir "$LIBRARY_DIR" \\
     --sample-id "$LIBRARY" \\
     --strand forward \\
-    --threads "$SLURM_CPUS_PER_TASK" \\
-    --sort-memory-mb 2048{raw_option}
+    --threads "$SLURM_CPUS_PER_TASK"{raw_option}
 {output_checks}
 """
     write_sbatch(
@@ -2592,6 +2687,7 @@ LIBRARY_DIR={q(root / 'mapping_output')}/"$LIBRARY"
             body,
             cpus=args.rna_threads,
             memory=f"{args.rna_mem_gb}G",
+            walltime=args.rna_splicing_time,
             array=f"0-{len(libraries) - 1}%{args.array_max_concurrent or 2}",
         ),
     )
@@ -2612,16 +2708,7 @@ def generate_atac_qc_job(
     assert resources.atac_collector is not None
     stats = run_dir / "qc" / "atac" / "stats"
     script = run_dir / "control" / "slurm" / "collect_atac_qc.sbatch"
-    copy_or_link = (
-        'cp "$BAM" "$TASK_TMP/atac.bam"\n'
-        'cp "$FRAG" "$TASK_TMP/atac_fragments.tsv.gz"\n'
-        'cp "$BARCODES" "$TASK_TMP/barcodes.tsv.gz"'
-        if args.atac_qc_copy_inputs
-        else
-        'ln -s "$BAM" "$TASK_TMP/atac.bam"\n'
-        'ln -s "$FRAG" "$TASK_TMP/atac_fragments.tsv.gz"\n'
-        'ln -s "$BARCODES" "$TASK_TMP/barcodes.tsv.gz"'
-    )
+    copy_option = " --_copy-inputs" if args.atac_qc_copy_inputs else ""
     library_array = " ".join(str(value) for value in libraries)
     body = f"""module purge
 module load miniforge/3 genomics-base/latest
@@ -2633,10 +2720,6 @@ LIB="${{LIBRARIES[$SLURM_ARRAY_TASK_ID]}}"
 ATAC_PREFIX={q(args.atac_lib_prefix)}
 RNA_PREFIX={q(args.rna3_lib_prefix)}
 OUT={q(stats)}/library_${{LIB}}_stats.json
-if [[ -s "$OUT" ]]; then
-    echo "SKIP: ATAC QC library $LIB already completed"
-    exit 0
-fi
 ATAC_DIR={q(atac_base)}/${{ATAC_PREFIX}}${{LIB}}
 RNA_DIR={q(rna_base)}/${{RNA_PREFIX}}${{LIB}}
 BAM="$ATAC_DIR/atac.bam"
@@ -2648,18 +2731,21 @@ for INPUT in "$BAM" "$FRAG" "$BARCODES"; do
         exit 1
     fi
 done
-TASK_TMP="${{SLURM_TMPDIR:-/tmp}}/tet_atac_qc_${{SLURM_JOB_ID}}_${{SLURM_ARRAY_TASK_ID}}"
+TASK_TMP={q(run_dir / 'work' / 'atac_qc')}/${{SLURM_JOB_ID}}_${{SLURM_ARRAY_TASK_ID}}
 mkdir -p "$TASK_TMP"
 cleanup() {{ rm -rf -- "$TASK_TMP"; }}
 trap cleanup EXIT
-{copy_or_link}
 python3 {q(Path(__file__).resolve())} --_run-atac-qc \\
     --_collector {q(resources.atac_collector)} \\
     --_library "$LIB" \\
+    --_bam "$BAM" \\
+    --_fragments "$FRAG" \\
+    --_barcodes "$BARCODES" \\
     --_ramdisk "$TASK_TMP" \\
     --_stats-dir {q(stats)} \\
-    --_threads "$SLURM_CPUS_PER_TASK"
+    --_threads "$SLURM_CPUS_PER_TASK"{copy_option}
 test -s "$OUT"
+test -s {q(stats)}/library_${{LIB}}_per_cell.tsv.gz
 """
     write_sbatch(
         script,
@@ -2670,6 +2756,7 @@ test -s "$OUT"
             cpus=args.atac_qc_cpus,
             memory=args.atac_qc_memory,
             array=f"0-{len(libraries) - 1}",
+            partition=args.atac_partition,
         ),
     )
     return JobSpec(
@@ -2682,22 +2769,20 @@ def generate_atac_plot_job(
     figure_root: Path,
     resources: Resources,
     dependencies: Sequence[str],
+    partition: str = "compute",
 ) -> JobSpec:
     assert resources.atac_plotter is not None
     stats = run_dir / "qc" / "atac" / "stats"
     out = figure_root / "mapping_QC"
-    marker = out / "ATAC_PLOTS_COMPLETE.ok"
     script = run_dir / "control" / "slurm" / "plot_atac_qc.sbatch"
-    body = f"""if [[ -s {q(marker)} ]]; then
-    echo "SKIP: ATAC plots already completed"
-    exit 0
-fi
-module purge
+    body = f"""module purge
 module load miniforge/3 genomics-base/latest
 export MPLBACKEND=Agg
 mkdir -p {q(out)}
-python3 {q(resources.atac_plotter)} --stats-dir {q(stats)} --output-dir {q(out)}
-date -Is > {q(marker)}
+python3 {q(Path(__file__).resolve())} --_run-atac-plot \\
+    --_plotter {q(resources.atac_plotter)} \\
+    --_stats-dir {q(stats)} \\
+    --_plot-dir {q(out)}
 """
     write_sbatch(
         script,
@@ -2708,6 +2793,7 @@ date -Is > {q(marker)}
             cpus=4,
             memory="24G",
             walltime="1-00:00:00",
+            partition=partition,
         ),
     )
     return JobSpec(
@@ -2975,12 +3061,13 @@ def validation_checks(
         )
         if "qc" in stages:
             for number in discovery.library_numbers.get("atac", []):
-                checks.append(
+                checks.extend(
                     (
                         "atac_qc",
                         str(number),
-                        str(run_dir / "qc" / "atac" / "stats" / f"library_{number}_stats.json"),
+                        str(run_dir / "qc" / "atac" / "stats" / f"library_{number}_{suffix}"),
                     )
+                    for suffix in ("stats.json", "per_cell.tsv.gz")
                 )
     return checks
 
@@ -3032,7 +3119,10 @@ def generate_validation_job(
     cleanup_manifest = run_dir / "validation" / "work_cleanup_targets.tsv"
     cleanup_marker = run_dir / "validation" / "WORK_CLEANUP_READY.ok"
     script = run_dir / "control" / "slurm" / "validate_run.sbatch"
-    body = f"""module purge
+    atac_reset = (
+        f"rm -f -- {q(marker)} {q(cleanup_marker)}\n" if inputs.atac else ""
+    )
+    body = f"""{atac_reset}module purge
 module load htslib/1.20
 module load samtools/1.20
 mkdir -p {q(run_dir / 'validation')}
@@ -3051,7 +3141,7 @@ while IFS=$'\\t' read -r MODALITY LIBRARY PATH_VALUE; do
         FAIL=1
         continue
     fi
-    if [[ "$PATH_VALUE" == *.bam ]] && ! samtools view -H "$PATH_VALUE" | grep -q '^@RG'; then
+    if [[ "$PATH_VALUE" == *.bam ]] && ! samtools view -H "$PATH_VALUE" | grep '^@RG' >/dev/null; then
         printf '%s\\t%s\\tBAM_RG_HEADER_MISSING\\t%s\\n' "$MODALITY" "$LIBRARY" "$PATH_VALUE" >> "$TMP"
         FAIL=1
         continue
@@ -3091,6 +3181,18 @@ echo "Manual work cleanup is safe: {cleanup_marker}"
 
 
 def submit_job(script: Path, dependency_ids: Sequence[str]) -> str:
+    # Slurm opens stdout/stderr before running the shell. Only create these
+    # directories when a job is actually being submitted, including drivers
+    # that use their own log subdirectories.
+    text = script.read_text(encoding="utf-8")
+    chdir = re.search(r"^#SBATCH\s+--chdir(?:=|\s+)(.+)$", text, re.MULTILINE)
+    base = Path(shlex.split(chdir.group(1))[0]) if chdir else Path.cwd()
+    for match in re.finditer(
+        r"^#SBATCH\s+(?:--(?:output|error)(?:=|\s+)|-[oe]\s+)(.+)$",
+        text, re.MULTILINE,
+    ):
+        log = Path(shlex.split(match.group(1))[0])
+        (log if log.is_absolute() else base / log).parent.mkdir(parents=True, exist_ok=True)
     command = ["sbatch", "--parsable"]
     if dependency_ids:
         command.extend(["--dependency", "afterok:" + ":".join(dependency_ids)])
@@ -3280,6 +3382,7 @@ def print_plan(
     max_cores: int | None,
     nodelist: str | None,
     array_max_concurrent: int | None,
+    stages: set[str] | None = None,
 ) -> None:
     print("\n" + "=" * 72)
     print("10X TRIMMING / MAPPING / QC PLAN")
@@ -3302,11 +3405,14 @@ def print_plan(
         print("after inspecting the generated scripts.")
     else:
         print("\nMonitor with: squeue -u $USER")
-    print(f"Validation marker: {run_dir / 'validation' / 'RUN_COMPLETE.ok'}")
-    print(
-        "Work-cleanup marker: "
-        f"{run_dir / 'validation' / 'WORK_CLEANUP_READY.ok'}"
-    )
+    if any(job.label == "validate" for job in jobs):
+        print(f"Validation marker: {run_dir / 'validation' / 'RUN_COMPLETE.ok'}")
+        print(
+            "Work-cleanup marker: "
+            f"{run_dir / 'validation' / 'WORK_CLEANUP_READY.ok'}"
+        )
+    elif stages == {"splicing"}:
+        print(f"Splicing products: {standalone_splicing_output_root(run_dir, True)}")
 
 
 def restore_prior_job_ids(
@@ -3346,6 +3452,7 @@ def restore_prior_job_ids(
         protected = (
             label.startswith("rna3_bam_evidence")
             or label == "rna3_star_diagnostics"
+            or label == "atac_map"
         )
         if not prior_id or not protected:
             continue
@@ -3360,6 +3467,8 @@ def restore_prior_job_ids(
                 f"cannot resubmit {label} while prior job {prior_id} is "
                 f"active: {','.join(active)}"
             )
+        if label == "atac_map":
+            continue
         if not states or unknown_states:
             detail = "no state" if not states else ",".join(unknown_states)
             raise OrchestratorError(
@@ -3434,16 +3543,67 @@ def run_atac_qc_worker(args: argparse.Namespace) -> None:
         raise OrchestratorError(f"could not import ATAC QC collector: {collector}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    stats = module.collect_library_stats(args._library, args._ramdisk, args._threads)
-    stats_dir = Path(args._stats_dir)
-    stats_dir.mkdir(parents=True, exist_ok=True)
-    destination = stats_dir / f"library_{args._library}_stats.json"
-    temp = destination.with_name(f".{destination.name}.tmp.{os.getpid()}")
-    with temp.open("w", encoding="utf-8") as handle:
-        json.dump(stats, handle, indent=2)
-        handle.write("\n")
-    os.replace(temp, destination)
-    print(f"Saved stats atomically to {destination}")
+    module.collect_library_outputs(
+        args._library, Path(args._bam).resolve(), Path(args._fragments).resolve(),
+        Path(args._barcodes).resolve(), Path(args._stats_dir), args._threads,
+        work_dir=Path(args._ramdisk), copy_inputs=args._copy_inputs,
+    )
+
+
+def run_atac_plot_worker(args: argparse.Namespace) -> None:
+    """Reuse plots only for the same compact QC inputs and plotter contents."""
+    plotter = Path(args._plotter).resolve()
+    stats_dir = Path(args._stats_dir).resolve()
+    output_dir = Path(args._plot_dir).resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    marker = output_dir / "ATAC_PLOTS_COMPLETE.ok"
+    names = (
+        "atac_qc_dashboard.png", "atac_analysis.png", "atac_sequencing_depth.png",
+        "atac_qc_boxplots.png", "atac_fragment_distribution.png", "atac_qc_summary.tsv",
+    )
+    stats_files = sorted(stats_dir.glob("*_stats.json"))
+    if not stats_files:
+        raise OrchestratorError(f"no ATAC QC statistics found in {stats_dir}")
+    identity = {
+        "plotter_sha256": file_sha256(plotter),
+        "stats_sha256": {path.name: file_sha256(path) for path in stats_files},
+    }
+
+    def output_identity(path: Path) -> list[int]:
+        stat = path.stat()
+        return [stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns]
+
+    try:
+        saved = json.loads(marker.read_text())
+    except (OSError, ValueError):
+        saved = {}
+    if (isinstance(saved, dict) and saved.get("inputs") == identity
+            and isinstance(saved.get("outputs"), dict)
+            and set(saved["outputs"]) == set(names)
+            and all((output_dir / name).is_file()
+                    and output_identity(output_dir / name) == expected
+                    for name, expected in saved["outputs"].items())):
+        print("SKIP: ATAC plots match current statistics and plotter")
+        return
+
+    marker.unlink(missing_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".atac_plots.", dir=output_dir) as temporary:
+        staged = Path(temporary)
+        subprocess.run(
+            [sys.executable, str(plotter), "--stats-dir", str(stats_dir),
+             "--output-dir", str(staged)], check=True,
+        )
+        missing = [name for name in names
+                   if not (staged / name).is_file() or not (staged / name).stat().st_size]
+        if missing:
+            raise OrchestratorError("ATAC plotter did not produce nonempty outputs: "
+                                    + ", ".join(missing))
+        for name in names:
+            os.replace(staged / name, output_dir / name)
+    atomic_json(marker, {
+        "inputs": identity,
+        "outputs": {name: output_identity(output_dir / name) for name in names},
+    })
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -3518,7 +3678,8 @@ def build_parser() -> argparse.ArgumentParser:
         nargs="+",
         default=["all"],
         metavar="STAGE",
-        help="all, or any of: trim map qc plot validate (comma-separated also accepted)",
+        help=("all, or any of: trim map qc plot validate; splicing selects only "
+              "existing-BAM RNA splicing and is used by itself"),
     )
     parser.add_argument("--submit", action="store_true", help="Submit generated jobs to SLURM")
     parser.add_argument(
@@ -3549,7 +3710,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--atac-whitelist", default=DEFAULT_ATAC_WHITELIST)
     parser.add_argument(
         "--rna-splicing", action="store_true",
-        help="Count spliced/unspliced RNA molecules from the BAMs after mapping",
+        help="Count spliced/unspliced 3' RNA molecules using the native STAR BAM fork",
+    )
+    parser.add_argument(
+        "--rna-splicing-bam-root", default=None,
+        help=("Existing RNA mapping_output for --stages splicing; defaults to "
+              f"{DEFAULT_PRODUCTION_RNA}. No FASTQ inputs are needed."),
     )
     parser.add_argument(
         "--rna-splicing-raw", action="store_true",
@@ -3557,7 +3723,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--rna-splicing-gtf", default=None,
-        help="Absolute path to the GTF matching the RNA mapping reference",
+        help="Deprecated provenance field; native splicing uses indexed annotation from --rna-ref",
+    )
+    parser.add_argument(
+        "--rna-splicing-star", default="STAR",
+        help="Path to the STAR 2.7.11b fork implementing --runMode soloFromBAM",
+    )
+    parser.add_argument(
+        "--rna-splicing-time", default="7-00:00:00",
+        help="Slurm time limit for splicing jobs (default: seven days)",
     )
     parser.add_argument(
         "--rna-splicing-python", default=None,
@@ -3778,8 +3952,33 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument("--atac-mem-gb", default="100")
+    parser.add_argument(
+        "--atac-markdup-mem-gb", type=int, default=250,
+        help="Minimum ATAC duplicate-marking memory in GiB; each BAM starts at twice its size, rounded up to 25 GiB (default: 250)",
+    )
+    parser.add_argument(
+        "--atac-markdup-max-mem-gb", type=int, default=1000,
+        help="Maximum ATAC duplicate-marking memory in GiB, including up to two exit-137 retries (default: 1000)",
+    )
     parser.add_argument("--atac-threads", type=int, default=8)
     parser.add_argument("--atac-chunks", type=int, default=4)
+    parser.add_argument(
+        "--atac-partition", type=safe_partition, default="compute",
+        help=("Partition(s) for ATAC workers and QC, comma-separated; "
+              "the Nextflow controller stays on compute (default: compute)"),
+    )
+    parser.add_argument(
+        "--atac-controller-hours", type=int, default=576,
+        help="ATAC Nextflow controller walltime in hours (default: 576)",
+    )
+    parser.add_argument(
+        "--atac-worker-hours", type=int, default=168,
+        help="ATAC Nextflow worker walltime in hours (default: 168)",
+    )
+    parser.add_argument(
+        "--atac-recovery-plan", type=Path, default=None,
+        help="Verified targeted-recovery plan; requires --resume and the ATAC map stage",
+    )
     parser.add_argument("--no-trim-info", action="store_true")
     parser.add_argument(
         "--empty-drop-roster",
@@ -3810,7 +4009,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--atac-qc-copy-inputs",
         action="store_true",
-        help="Copy BAM/fragments/barcodes to task-local temp instead of symlinking",
+        help="Copy QC inputs under this run's BeeGFS work directory instead of reading originals",
     )
 
     # Internal workers used only by generated sbatch scripts.
@@ -3818,8 +4017,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--_trim-root", default=None, help=argparse.SUPPRESS)
     parser.add_argument("--_report-dir", default=None, help=argparse.SUPPRESS)
     parser.add_argument("--_run-atac-qc", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--_run-atac-plot", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--_collector", default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--_plotter", default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--_plot-dir", default=None, help=argparse.SUPPRESS)
     parser.add_argument("--_library", type=int, default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--_bam", default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--_fragments", default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--_barcodes", default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--_copy-inputs", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--_ramdisk", default=None, help=argparse.SUPPRESS)
     parser.add_argument("--_stats-dir", default=None, help=argparse.SUPPRESS)
     parser.add_argument("--_threads", type=int, default=4, help=argparse.SUPPRESS)
@@ -3872,23 +4078,54 @@ def orchestrate(args: argparse.Namespace) -> int:
             raise OrchestratorError(f"{option} must be an absolute path")
         setattr(args, attribute, str(value.resolve(strict=False)))
     stages = parse_stages(args.stages)
+    standalone_splicing = "splicing" in stages
+    splicing_output_root = None
+    if standalone_splicing:
+        if stages != {"splicing"}:
+            raise OrchestratorError("--stages splicing must be used by itself")
+        if args.rna3_runs or args.rna5_runs or args.atac_runs:
+            raise OrchestratorError("--stages splicing takes existing BAMs, not raw run inputs")
+        args.rna_splicing = True
+        bam_root = Path(args.rna_splicing_bam_root or DEFAULT_PRODUCTION_RNA).expanduser()
+        if not bam_root.is_absolute():
+            raise OrchestratorError("--rna-splicing-bam-root must be an absolute path")
+        args.rna_splicing_bam_root = str(bam_root.resolve(strict=False))
+        splicing_output_root = standalone_splicing_output_root(run_dir, args.resume)
+    elif args.rna_splicing_bam_root is not None:
+        raise OrchestratorError("--rna-splicing-bam-root requires --stages splicing")
     inputs = Inputs(
         rna3=resolve_runs(args.rna3_runs, args.rna3_raw_root),
         atac=resolve_runs(args.atac_runs, args.atac_raw_root),
         rna5=resolve_runs(args.rna5_runs, args.rna5_raw_root),
     )
-    if not (inputs.rna3 or inputs.atac or inputs.rna5):
+    if not (inputs.rna3 or inputs.atac or inputs.rna5 or standalone_splicing):
         raise OrchestratorError("select at least one of --rna3-runs, --atac-runs, --rna5-runs")
+    if args.atac_recovery_plan is not None:
+        if not args.resume or not inputs.atac or "map" not in stages:
+            raise OrchestratorError(
+                "--atac-recovery-plan requires --resume and the ATAC map stage"
+            )
+        if not args.atac_recovery_plan.is_absolute():
+            raise OrchestratorError("--atac-recovery-plan must be an absolute path")
+        args.atac_recovery_plan = args.atac_recovery_plan.resolve()
+        if not args.atac_recovery_plan.is_file():
+            raise OrchestratorError(
+                f"ATAC recovery plan not found: {args.atac_recovery_plan}"
+            )
     if args.rna_splicing_raw and not args.rna_splicing:
         raise OrchestratorError("--rna-splicing-raw requires --rna-splicing")
     if args.rna_splicing:
-        if not (inputs.rna3 or inputs.rna5):
+        if not re.fullmatch(r"[0-9]+(?:-[0-9]+)?(?::[0-9]+){0,2}", args.rna_splicing_time):
+            raise OrchestratorError("--rna-splicing-time must be a Slurm time such as 7-00:00:00")
+        if inputs.rna5:
+            raise OrchestratorError("Native BAM splicing is currently validated for 3' single-cDNA BAMs only")
+        if not (inputs.rna3 or inputs.rna5 or standalone_splicing):
             raise OrchestratorError("--rna-splicing requires an RNA input")
         if args.rna_threads < 2:
             raise OrchestratorError("--rna-splicing requires --rna-threads of at least 2")
-        if not args.rna_splicing_gtf or not Path(args.rna_splicing_gtf).is_absolute():
-            raise OrchestratorError("--rna-splicing requires an absolute --rna-splicing-gtf")
-        args.rna_splicing_gtf = str(Path(args.rna_splicing_gtf).resolve())
+        if args.rna_splicing_gtf:
+            print("WARNING: --rna-splicing-gtf is provenance only; native STAR uses the indexed annotation from --rna-ref", file=sys.stderr)
+            args.rna_splicing_gtf = str(Path(args.rna_splicing_gtf).resolve())
         if args.rna_splicing_python:
             if not Path(args.rna_splicing_python).is_absolute():
                 raise OrchestratorError("--rna-splicing-python must be an absolute path")
@@ -3904,7 +4141,7 @@ def orchestrate(args: argparse.Namespace) -> int:
     if args.max_cores is not None:
         if args.max_cores < 3:
             raise OrchestratorError("--max-cores must be at least 3")
-        if not (inputs.rna3 or inputs.rna5):
+        if not (inputs.rna3 or inputs.rna5 or standalone_splicing):
             raise OrchestratorError("--max-cores currently requires an RNA input")
         if inputs.atac:
             raise OrchestratorError(
@@ -3920,6 +4157,10 @@ def orchestrate(args: argparse.Namespace) -> int:
         args.nodelist = safe_nodelist(args.nodelist)
     if args.array_max_concurrent is not None and args.array_max_concurrent < 1:
         raise OrchestratorError("--array-max-concurrent must be at least 1")
+    if args.atac_controller_hours < 1 or args.atac_worker_hours < 1:
+        raise OrchestratorError("ATAC controller and worker hours must be positive")
+    if not 1 <= args.atac_markdup_mem_gb <= args.atac_markdup_max_mem_gb:
+        raise OrchestratorError("ATAC duplicate-marking memory must satisfy 1 <= minimum <= maximum")
     if args.rna3_bam_evidence_cpus < 2:
         raise OrchestratorError("--rna3-bam-evidence-cpus must be at least 2")
     if args.rna3_bam_evidence_memory_gb < 4:
@@ -4004,15 +4245,21 @@ def orchestrate(args: argparse.Namespace) -> int:
         raise OrchestratorError("--rna3-mapping-current-label may not be empty")
 
     resources = resolve_resources(args)
-    discovery, failures, warnings = discover(
-        inputs,
-        set(args.libraries) if args.libraries else None,
-        {
-            "rna3": args.rna3_lib_prefix,
-            "rna5": args.rna5_lib_prefix,
-            "atac": args.atac_lib_prefix,
-        },
-    )
+    if standalone_splicing:
+        discovery, failures, warnings = discover_rna_splicing_bams(
+            Path(args.rna_splicing_bam_root), args.libraries,
+            args.rna3_lib_prefix, args.rna_splicing_raw,
+        )
+    else:
+        discovery, failures, warnings = discover(
+            inputs,
+            set(args.libraries) if args.libraries else None,
+            {
+                "rna3": args.rna3_lib_prefix,
+                "rna5": args.rna5_lib_prefix,
+                "atac": args.atac_lib_prefix,
+            },
+        )
     failures.extend(protected_output_failures(run_dir))
     failures.extend(resource_failures(inputs, stages, resources, args))
 
@@ -4042,6 +4289,10 @@ def orchestrate(args: argparse.Namespace) -> int:
     print_diagnosis(
         run_dir, stages, inputs, resources, discovery, failures, warnings
     )
+    if standalone_splicing:
+        print(f"  Existing RNA BAM root: {args.rna_splicing_bam_root}")
+        print(f"  Splicing output root: {splicing_output_root}")
+        print(f"  Selected RNA libraries: {len(discovery.libraries.get('rna3', []))}")
     if args.diagnose_only:
         return 1 if failures else 0
     if failures:
@@ -4054,6 +4305,20 @@ def orchestrate(args: argparse.Namespace) -> int:
     # releasing readers against different continuation records.
     _run_lock = acquire_run_lock(run_dir)
     payload = config_payload(args, inputs, resources, discovery)
+    if standalone_splicing:
+        # These define the scientific inputs for this mode, and must not be
+        # treated as warning-only reporting changes when resuming a run.
+        payload["existing_rna_splicing"] = {
+            "bam_root": args.rna_splicing_bam_root,
+            "gtf": args.rna_splicing_gtf,
+            "star_index": str(Path(args.rna_ref).resolve()),
+            "star_executable": args.rna_splicing_star,
+            "backend": "STAR_2.7.11b_native_CB_replay_raw_UR",
+            "raw_barcodes": args.rna_splicing_raw,
+            "strand": "forward",
+        }
+        if splicing_output_root == run_dir / "splicing_output":
+            payload["existing_rna_splicing"]["output_layout"] = "splicing_output"
     prepare_run_directory(run_dir, args.resume, payload, args.resubmit_jobs)
 
     jobs: list[JobSpec] = []
@@ -4141,6 +4406,13 @@ def orchestrate(args: argparse.Namespace) -> int:
 
     if args.rna_splicing:
         current_labels = {job.label for job in jobs}
+        if standalone_splicing:
+            jobs.append(generate_rna_splicing_job(
+                "rna3", discovery.libraries["rna3"], run_dir,
+                run_dir, args, resources, [],
+                mapping_root=Path(args.rna_splicing_bam_root),
+                output_root=splicing_output_root,
+            ))
         if rna3_groups:
             jobs.append(generate_rna_splicing_job(
                 "rna3", discovery.libraries["rna3"], run_dir / "rna3",
@@ -4304,7 +4576,7 @@ def orchestrate(args: argparse.Namespace) -> int:
         plot_dependencies = ["atac_qc"] if "atac_qc" in {job.label for job in jobs} else []
         jobs.append(generate_atac_plot_job(
             run_dir, Path(args.atac_figure_root), resources,
-            plot_dependencies))
+            plot_dependencies, partition=args.atac_partition))
 
     if "validate" in stages:
         current_labels = [job.label for job in jobs]
@@ -4390,6 +4662,7 @@ def orchestrate(args: argparse.Namespace) -> int:
         args.max_cores,
         args.nodelist,
         args.array_max_concurrent,
+        stages=stages,
     )
     return 0
 
@@ -4404,10 +4677,16 @@ def main() -> int:
             gather_trim_json(Path(args._trim_root), Path(args._report_dir))
             return 0
         if args._run_atac_qc:
-            required = (args._collector, args._library, args._ramdisk, args._stats_dir)
+            required = (args._collector, args._library, args._ramdisk, args._stats_dir,
+                        args._bam, args._fragments, args._barcodes)
             if any(value is None for value in required):
                 raise OrchestratorError("internal ATAC QC worker arguments are incomplete")
             run_atac_qc_worker(args)
+            return 0
+        if args._run_atac_plot:
+            if any(value is None for value in (args._plotter, args._stats_dir, args._plot_dir)):
+                raise OrchestratorError("internal ATAC plot worker arguments are incomplete")
+            run_atac_plot_worker(args)
             return 0
         return orchestrate(args)
     except OrchestratorError as exc:

@@ -12,6 +12,7 @@
 #include <regex>
 #include <string>
 #include <sys/stat.h>
+#include <vector>
 
 namespace {
 
@@ -39,12 +40,16 @@ void print_help(FILE* stream) {
         "                         supplied with -w.\n"
         "\n"
         "Other options:\n"
+        "  -n, --num_chunks N    Write N round-robin paired chunks directly,\n"
+        "                         counting only accepted barcode pairs\n"
         "  -h, --help            Display this help and exit\n"
         "\n"
         "Output naming:\n"
         "  Both gzip outputs use the forward input basename, with its terminal\n"
         "  R1 token replaced by R2 for the reverse genomic output. The .fastq\n"
-        "  or .fq extension is retained; .gz is appended for plain inputs.\n");
+        "  or .fq extension is retained; .gz is appended for plain inputs.\n"
+        "  With -n, outputs instead end in .CHUNK.fastq.gz, matching\n"
+        "  split_read_files applied to the unchunked outputs.\n");
 }
 
 int usage_error(const char* message) {
@@ -199,6 +204,7 @@ int main(int argc, char* argv[]) {
         {"output_dir", required_argument, NULL, 'o'},
         {"whitelist", required_argument, NULL, 'w'},
         {"whitelist2", required_argument, NULL, 'W'},
+        {"num_chunks", required_argument, NULL, 'n'},
         {"help", no_argument, NULL, 'h'},
         {NULL, 0, NULL, 0}
     };
@@ -209,6 +215,7 @@ int main(int argc, char* argv[]) {
     std::string output_directory;
     std::string whitelist_path;
     std::string whitelist2_path;
+    int number_of_chunks = 0;
 
     int option_index = 0;
     int option = 0;
@@ -217,7 +224,7 @@ int main(int argc, char* argv[]) {
         return 0;
     }
 
-    while ((option = getopt_long(argc, argv, "1:2:3:o:w:W:h", long_options,
+    while ((option = getopt_long(argc, argv, "1:2:3:o:w:W:n:h", long_options,
                                   &option_index)) != -1) {
         switch (option) {
             case '1': r1_path = optarg; break;
@@ -226,6 +233,17 @@ int main(int argc, char* argv[]) {
             case 'o': output_directory = optarg; break;
             case 'w': whitelist_path = optarg; break;
             case 'W': whitelist2_path = optarg; break;
+            case 'n': {
+                char* end = NULL;
+                errno = 0;
+                const long value = std::strtol(optarg, &end, 10);
+                if (errno != 0 || end == optarg || *end != '\0' ||
+                    value < 1 || value > std::numeric_limits<int>::max()) {
+                    return usage_error("--num_chunks / -n must be a positive integer");
+                }
+                number_of_chunks = static_cast<int>(value);
+                break;
+            }
             case 'h': print_help(stdout); return 0;
             default: return 1;
         }
@@ -267,13 +285,17 @@ int main(int argc, char* argv[]) {
     const std::string suffix = name_parts[2].str() + name_parts[3].str() + ".gz";
 
     const std::string separator = output_directory == "/" ? "" : "/";
-    const std::string output_paths[2] = {
-        output_directory + separator + prefix + "R1" + suffix,
-        output_directory + separator + prefix + "R2" + suffix
-    };
+    std::vector<std::string> output_paths;
+    const int output_pairs = number_of_chunks == 0 ? 1 : number_of_chunks;
+    for (int chunk = 0; chunk < output_pairs; ++chunk) {
+        const std::string output_suffix = number_of_chunks == 0 ? suffix :
+            name_parts[2].str() + "." + std::to_string(chunk + 1) + ".fastq.gz";
+        output_paths.push_back(output_directory + separator + prefix + "R1" + output_suffix);
+        output_paths.push_back(output_directory + separator + prefix + "R2" + output_suffix);
+    }
     const std::string input_paths[3] = {r1_path, r2_path, r3_path};
 
-    for (size_t output_index = 0; output_index < 2; ++output_index) {
+    for (size_t output_index = 0; output_index < output_paths.size(); ++output_index) {
         for (size_t input_index = 0; input_index < 3; ++input_index) {
             if (same_path_or_destination(output_paths[output_index], input_paths[input_index])) {
                 std::fprintf(stderr,
@@ -282,12 +304,13 @@ int main(int argc, char* argv[]) {
                 return 1;
             }
         }
-    }
-    if (same_path_or_destination(output_paths[0], output_paths[1])) {
-        std::fprintf(stderr,
-            "ERROR: R1 and R2 would use the same output path %s; input basenames must differ\n",
-            output_paths[0].c_str());
-        return 1;
+        for (size_t previous = 0; previous < output_index; ++previous) {
+            if (same_path_or_destination(output_paths[output_index], output_paths[previous])) {
+                std::fprintf(stderr, "ERROR: output paths resolve to the same file: %s and %s\n",
+                    output_paths[output_index].c_str(), output_paths[previous].c_str());
+                return 1;
+            }
+        }
     }
 
     // Initialize inputs and whitelist before opening outputs, so invalid input
@@ -300,19 +323,22 @@ int main(int argc, char* argv[]) {
     }
     scanner.trim_barcodes(true);
 
-    gzFile outputs[2] = {NULL, NULL};
-    for (size_t i = 0; i < 2; ++i) {
+    std::vector<gzFile> outputs(output_paths.size(), NULL);
+    for (size_t i = 0; i < outputs.size(); ++i) {
         outputs[i] = gzopen(output_paths[i].c_str(), "wb");
         if (outputs[i] == NULL) {
             std::fprintf(stderr, "ERROR: unable to open %s for writing: %s\n",
                 output_paths[i].c_str(), std::strerror(errno));
-            close_gzip(outputs[0], output_paths[0]);
-            close_gzip(outputs[1], output_paths[1]);
+            for (size_t opened = 0; opened < i; ++opened) {
+                close_gzip(outputs[opened], output_paths[opened]);
+            }
             return 1;
         }
+        gzbuffer(outputs[i], 1024 * 1024);
     }
 
     bool write_ok = true;
+    int chunk_index = 0;
     while (write_ok && scanner.next()) {
         const std::string barcode = bc2str(scanner.barcode);
         std::string header("@");
@@ -321,13 +347,19 @@ int main(int argc, char* argv[]) {
         header += barcode;
         header += '\n';
 
-        write_ok = write_record(outputs[0], output_paths[0], header,
+        const size_t forward = static_cast<size_t>(chunk_index) * 2;
+        write_ok = write_record(outputs[forward], output_paths[forward], header,
             scanner.read_f, static_cast<size_t>(scanner.read_f_len), scanner.read_f_qual) &&
-            write_record(outputs[1], output_paths[1], header,
+            write_record(outputs[forward + 1], output_paths[forward + 1], header,
             scanner.read_r, static_cast<size_t>(scanner.read_r_len), scanner.read_r_qual);
+        chunk_index = (chunk_index + 1) % output_pairs;
     }
 
-    const bool close_first_ok = close_gzip(outputs[0], output_paths[0]);
-    const bool close_second_ok = close_gzip(outputs[1], output_paths[1]);
-    return write_ok && close_first_ok && close_second_ok ? 0 : 1;
+    bool close_ok = true;
+    for (size_t i = 0; i < outputs.size(); ++i) {
+        if (!close_gzip(outputs[i], output_paths[i])) {
+            close_ok = false;
+        }
+    }
+    return write_ok && close_ok ? 0 : 1;
 }

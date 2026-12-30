@@ -1,0 +1,295 @@
+{
+  "assembly": "CHM13v2.0_maskedY_rCRS",
+  "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+  "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2",
+  "coordinates": "zero-based half-open",
+  "method": "Union of adjacent acen cytobands plus 500000 bp flanks; autosomes unchanged between CHM13v2.0 and maskedY rCRS analysis reference",
+  "chromosomes": {
+    "chr1": {
+      "chrom": "chr1",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 248387328,
+      "intervals": [
+        [
+          121296048,
+          126800487
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr2": {
+      "chrom": "chr2",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 242696752,
+      "intervals": [
+        [
+          91833543,
+          95173023
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr3": {
+      "chrom": "chr3",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 201105948,
+      "intervals": [
+        [
+          91238002,
+          96915026
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr4": {
+      "chrom": "chr4",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 193574945,
+      "intervals": [
+        [
+          49205154,
+          55699795
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr5": {
+      "chrom": "chr5",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 182045439,
+      "intervals": [
+        [
+          46539134,
+          50096625
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr6": {
+      "chrom": "chr6",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 172126628,
+      "intervals": [
+        [
+          57786706,
+          61558390
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr7": {
+      "chrom": "chr7",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 160567428,
+      "intervals": [
+        [
+          59914372,
+          64214499
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr8": {
+      "chrom": "chr8",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 146259331,
+      "intervals": [
+        [
+          43715832,
+          46825080
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr9": {
+      "chrom": "chr9",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 150617247,
+      "intervals": [
+        [
+          44451775,
+          48082595
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr10": {
+      "chrom": "chr10",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 134758134,
+      "intervals": [
+        [
+          39133793,
+          42164589
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr11": {
+      "chrom": "chr11",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 135127769,
+      "intervals": [
+        [
+          50535789,
+          54950838
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr12": {
+      "chrom": "chr12",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 133324548,
+      "intervals": [
+        [
+          34120838,
+          37702490
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr13": {
+      "chrom": "chr13",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 113566686,
+      "intervals": [
+        [
+          15047593,
+          17998291
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr14": {
+      "chrom": "chr14",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 101161492,
+      "intervals": [
+        [
+          9592112,
+          13208411
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr15": {
+      "chrom": "chr15",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 99753195,
+      "intervals": [
+        [
+          16178794,
+          18194466
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr16": {
+      "chrom": "chr16",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 96330374,
+      "intervals": [
+        [
+          35348286,
+          38329521
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr17": {
+      "chrom": "chr17",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 84276897,
+      "intervals": [
+        [
+          23392419,
+          27986939
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr18": {
+      "chrom": "chr18",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 80542538,
+      "intervals": [
+        [
+          15465699,
+          21433550
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr19": {
+      "chrom": "chr19",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 61707364,
+      "intervals": [
+        [
+          25317676,
+          30268171
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr20": {
+      "chrom": "chr20",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 66210255,
+      "intervals": [
+        [
+          26425852,
+          29599655
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr21": {
+      "chrom": "chr21",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 45090682,
+      "intervals": [
+        [
+          10462853,
+          11806205
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    },
+    "chr22": {
+      "chrom": "chr22",
+      "assembly": "CHM13v2.0_maskedY_rCRS",
+      "length": 51324926,
+      "intervals": [
+        [
+          12288180,
+          16211065
+        ]
+      ],
+      "source": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/annotation/chm13v2.0_cytobands_allchrs.bed",
+      "source_sha256": "09c7fa3ca3e222ebaabbecedc3086aa2543999824c0966f96b0c3f31c1126ea2"
+    }
+  }
+}

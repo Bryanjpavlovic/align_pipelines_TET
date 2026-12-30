@@ -1,0 +1,301 @@
+[
+  {
+    "donor": "C8861",
+    "chrom": "CM054434.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054434.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054434.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054434.2/attempt_9l1ixzie/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054434.2/attempt_9l1ixzie/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054434.2/attempt_8ld59t6x/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054437.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054437.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054437.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054437.2/attempt_wdzqu1g0/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054437.2/attempt_wdzqu1g0/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054437.2/attempt_se5ys0pr/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054438.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054438.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054438.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054438.2/attempt_z2wgc93u/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054438.2/attempt_z2wgc93u/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054438.2/attempt_p5g8tk2b/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054439.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054439.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054439.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054439.2/attempt_qtadg3cd/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054439.2/attempt_qtadg3cd/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054439.2/attempt_ngp3w987/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054440.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054440.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054440.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054440.2/attempt_biz6s0jd/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054440.2/attempt_biz6s0jd/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054440.2/attempt_ps6mhmtl/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054441.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054441.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054441.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054441.2/attempt_g_091teb/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054441.2/attempt_g_091teb/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054441.2/attempt_bgpj54u6/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054442.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054442.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054442.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054442.2/attempt_j57ewb4l/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054442.2/attempt_j57ewb4l/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054442.2/attempt_a9pt56v0/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054443.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054443.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054443.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054443.2/attempt_pws9eg2g/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054443.2/attempt_pws9eg2g/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054443.2/attempt_nr9kwahx/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054444.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054444.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054444.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054444.2/attempt_zz2db14k/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054444.2/attempt_zz2db14k/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054444.2/attempt_6lsxmws7/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054445.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054445.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054445.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054445.2/attempt_zisvowhk/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054445.2/attempt_zisvowhk/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054445.2/attempt_kcdrtcqt/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054446.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054446.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054446.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054446.2/attempt_rlnsjfib/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054446.2/attempt_rlnsjfib/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054446.2/attempt_dyemu4c1/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054447.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054447.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054447.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054447.2/attempt_v7vdtm17/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054447.2/attempt_v7vdtm17/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054447.2/attempt_hqhojru2/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054448.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054448.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054448.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054448.2/attempt_5ftt8_eu/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054448.2/attempt_5ftt8_eu/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054448.2/attempt_7240c64a/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054449.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054449.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054449.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054449.2/attempt_e6pe335_/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054449.2/attempt_e6pe335_/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054449.2/attempt_b3eljqso/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054450.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054450.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054450.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054450.2/attempt_o4ho1v_f/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054450.2/attempt_o4ho1v_f/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054450.2/attempt_fi7ubpkx/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054451.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054451.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054451.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054451.2/attempt_tjxog0xk/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054451.2/attempt_tjxog0xk/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054451.2/attempt_uol6xwmj/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054452.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054452.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054452.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054452.2/attempt_6kly5xy9/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054452.2/attempt_6kly5xy9/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054452.2/attempt_32uya0p0/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054453.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054453.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054453.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054453.2/attempt_6tt48d5g/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054453.2/attempt_6tt48d5g/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054453.2/attempt_ajen3xao/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054454.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054454.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054454.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054454.2/attempt_bucbfnem/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054454.2/attempt_bucbfnem/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054454.2/attempt__esu23y8/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054455.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054455.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054455.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054455.2/attempt_rlbg5ksf/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054455.2/attempt_rlbg5ksf/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054455.2/attempt_56vzjzw8/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM054456.2",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054456.2/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM054456.2/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054456.2/attempt_75cutfg4/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM054456.2/attempt_75cutfg4/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM054456.2/attempt_a0zwtqg4/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM068905.1",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM068905.1/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM068905.1/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM068905.1/attempt_epgrv9ti/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM068905.1/attempt_epgrv9ti/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM068905.1/attempt_wbqu_wj9/family/artifact.json"
+    }
+  },
+  {
+    "donor": "C8861",
+    "chrom": "CM068906.1",
+    "replay": {
+      "master": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM068906.1/hc8/direct/master.vcf.gz",
+      "gvcf": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/call/C8861/CM068906.1/hc8/confidence/reference.g.vcf.gz",
+      "reads": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM068906.1/attempt_3xd1ibc6/read/artifact.json",
+      "population": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/phase/C8861/CM068906.1/attempt_3xd1ibc6/population/artifact.json",
+      "manifest": "038a267b01639f7f97dd42ee0102fc0ed1a5f4284e1789460ac09221c3cde194",
+      "version": "production_20261203_57686cba8e",
+      "family": "/mnt/beegfs/home/b/WGS_Phasing_Finalization/gatk_autosomes_20261216/staged/aux/C8861/CM068906.1/attempt_pnkm8vpw/family/artifact.json"
+    }
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "file": "/workspace/scratch/0a07d8024739/chimp_panel_research/native/mPanTro3_v2.0.pri.western_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+  "n_samples": 11,
+  "samples": [
+    "Alice",
+    "Annie",
+    "Berta",
+    "Bosco",
+    "Cindy_verus",
+    "Clint",
+    "Jimmie",
+    "Koby",
+    "Linda",
+    "Mike",
+    "SeppToni"
+  ],
+  "counts": {
+    "records": 9501610,
+    "nonincreasing_or_duplicate_positions": 27428
+  },
+  "chromosome_record_counts": {
+    "chr10_hap1_hsa12": 454559,
+    "chr11_hap1_hsa9": 394952,
+    "chr12_hap1_hsa2a": 387246,
+    "chr13_hap1_hsa2b": 447958,
+    "chr14_hap1_hsa13": 388944,
+    "chr15_hap1_hsa14": 296295,
+    "chr16_hap1_hsa15": 315823,
+    "chr17_hap1_hsa18": 248471,
+    "chr18_hap1_hsa16": 312200,
+    "chr19_hap1_hsa17": 296480,
+    "chr1_hap1_hsa1": 689582,
+    "chr20_hap1_hsa19": 219931,
+    "chr21_hap1_hsa20": 252071,
+    "chr22_hap1_hsa21": 172220,
+    "chr23_hap1_hsa22": 167755,
+    "chr2_hap1_hsa3": 655745,
+    "chr3_hap1_hsa4": 637302,
+    "chr4_hap1_hsa5": 569644,
+    "chr5_hap1_hsa6": 586697,
+    "chr6_hap1_hsa7": 585778,
+    "chr7_hap1_hsa8": 513039,
+    "chr8_hap1_hsa10": 471067,
+    "chr9_hap1_hsa11": 437851
+  },
+  "filter_counts": {
+    "PASS": 9501610
+  },
+  "genotypes": {
+    "0|0": 63998717,
+    "0|1": 13621076,
+    "1|0": 13602134,
+    "1|1": 13295783
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "source_contig": "chr22_hap1_hsa21",
+  "graph_contig": "CM054456.2",
+  "population": "western",
+  "counts": {
+    "total": 172220,
+    "outside": 76309,
+    "outside_unique_polymorphic": 73850,
+    "inside": 95911,
+    "inside_unique_polymorphic": 94049
+  }
+}

@@ -1,0 +1,482 @@
+{
+  "schema": "wgs_pair_inputs_v1",
+  "purpose": "H20961 and C8861 input-layout qualification; not a mapping launch manifest",
+  "inventory_run": "/mnt/beegfs/home/b/WGS_Cohort/inventory/inventory_20261117T035314Z_91403e60",
+  "excluded_sample_ids": [
+    "WGS_2"
+  ],
+  "samples": [
+    {
+      "sample_id": "H20961",
+      "wgs_id": "WGS_10",
+      "species": "human",
+      "sex": "male",
+      "library_id": "20961",
+      "umi_mode": "none",
+      "long_read_inputs": null,
+      "lanes": [
+        {
+          "id": "BPAP08_230830__WGS_10_S10_L005",
+          "delivery": "BPAP08_230830",
+          "filename_prefix": "WGS_10_S10_L005",
+          "expected_bytes": {
+            "r1": 3246637555,
+            "r2": 3344242656,
+            "i1": 301339207,
+            "i2": 323031440
+          },
+          "r1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L005_R1_001.fastq.gz",
+          "r2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L005_R2_001.fastq.gz",
+          "i1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L005_I1_001.fastq.gz",
+          "i2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L005_I2_001.fastq.gz",
+          "library_id": "20961"
+        },
+        {
+          "id": "BPAP08_230830__WGS_10_S10_L006",
+          "delivery": "BPAP08_230830",
+          "filename_prefix": "WGS_10_S10_L006",
+          "expected_bytes": {
+            "r1": 3216523842,
+            "r2": 3311473233,
+            "i1": 298757108,
+            "i2": 320192248
+          },
+          "r1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L006_R1_001.fastq.gz",
+          "r2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L006_R2_001.fastq.gz",
+          "i1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L006_I1_001.fastq.gz",
+          "i2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L006_I2_001.fastq.gz",
+          "library_id": "20961"
+        },
+        {
+          "id": "BPAP08_230830__WGS_10_S10_L007",
+          "delivery": "BPAP08_230830",
+          "filename_prefix": "WGS_10_S10_L007",
+          "expected_bytes": {
+            "r1": 3448262412,
+            "r2": 3572038964,
+            "i1": 319360864,
+            "i2": 349123510
+          },
+          "r1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L007_R1_001.fastq.gz",
+          "r2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L007_R2_001.fastq.gz",
+          "i1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L007_I1_001.fastq.gz",
+          "i2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L007_I2_001.fastq.gz",
+          "library_id": "20961"
+        },
+        {
+          "id": "BPAP08_230830__WGS_10_S10_L008",
+          "delivery": "BPAP08_230830",
+          "filename_prefix": "WGS_10_S10_L008",
+          "expected_bytes": {
+            "r1": 3556699909,
+            "r2": 3703103074,
+            "i1": 328866696,
+            "i2": 364213414
+          },
+          "r1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L008_R1_001.fastq.gz",
+          "r2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L008_R2_001.fastq.gz",
+          "i1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L008_I1_001.fastq.gz",
+          "i2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_10_S10_L008_I2_001.fastq.gz",
+          "library_id": "20961"
+        },
+        {
+          "id": "RMAP07_RM12218__WGS_10_S37_L003",
+          "delivery": "RMAP07_RM12218",
+          "filename_prefix": "WGS_10_S37_L003",
+          "expected_bytes": {
+            "r1": 3982820690,
+            "r2": 3873162393,
+            "i1": 392615398,
+            "i2": 383219881
+          },
+          "r1": "/mnt/beegfs/reads/GenomeSequencing/RMAP07_RM12218/WGS_10_S37_L003_R1_001.fastq.gz",
+          "r2": "/mnt/beegfs/reads/GenomeSequencing/RMAP07_RM12218/WGS_10_S37_L003_R2_001.fastq.gz",
+          "i1": "/mnt/beegfs/reads/GenomeSequencing/RMAP07_RM12218/WGS_10_S37_L003_I1_001.fastq.gz",
+          "i2": "/mnt/beegfs/reads/GenomeSequencing/RMAP07_RM12218/WGS_10_S37_L003_I2_001.fastq.gz",
+          "library_id": "20961"
+        },
+        {
+          "id": "BP14543__WGS_10_S17_L005",
+          "delivery": "BP14543",
+          "filename_prefix": "WGS_10_S17_L005",
+          "expected_bytes": {
+            "r1": 14131328982,
+            "r2": 14291967499,
+            "i1": 1246512956,
+            "i2": 1311213720
+          },
+          "r1": "/mnt/beegfs/reads/GenomeSequencing/BP14543/WGS_10_S17_L005_R1_001.fastq.gz",
+          "r2": "/mnt/beegfs/reads/GenomeSequencing/BP14543/WGS_10_S17_L005_R2_001.fastq.gz",
+          "i1": "/mnt/beegfs/reads/GenomeSequencing/BP14543/WGS_10_S17_L005_I1_001.fastq.gz",
+          "i2": "/mnt/beegfs/reads/GenomeSequencing/BP14543/WGS_10_S17_L005_I2_001.fastq.gz",
+          "library_id": "20961"
+        }
+      ],
+      "cell_line_id": "20961B",
+      "adapter_well": "B10",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "library_grouping_basis": "User confirmed one physical library per listed source line, resequenced across deliveries",
+      "metadata_source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 12,
+        "original_fields": {
+          "WGS": "WGS10",
+          "WGS_Filename": "WGS_10",
+          "CellLineID": "20961B",
+          "VCF_ID": "H20961",
+          "Library": "20961",
+          "Adapter_ Well": "B10",
+          "spsx": "HM"
+        }
+      },
+      "umi_handling_basis": "Proceed with conventional coordinate duplicate marking; provided 151 bp R1/R2 and 8 bp I1/I2, and no RX/UR/UMI header tags in the first 10000 synchronized records of each lane. Preserve full genomic reads; do not infer or extract an undocumented inline barcode."
+    },
+    {
+      "sample_id": "C8861",
+      "wgs_id": "WGS_24",
+      "species": "chimp",
+      "sex": "male",
+      "library_id": "8861",
+      "umi_mode": "none",
+      "long_read_inputs": null,
+      "lanes": [
+        {
+          "id": "BPAP08_230830__WGS_24_S6_L005",
+          "delivery": "BPAP08_230830",
+          "filename_prefix": "WGS_24_S6_L005",
+          "expected_bytes": {
+            "r1": 2751717339,
+            "r2": 2803628953,
+            "i1": 252164074,
+            "i2": 277028232
+          },
+          "r1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L005_R1_001.fastq.gz",
+          "r2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L005_R2_001.fastq.gz",
+          "i1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L005_I1_001.fastq.gz",
+          "i2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L005_I2_001.fastq.gz",
+          "library_id": "8861"
+        },
+        {
+          "id": "BPAP08_230830__WGS_24_S6_L006",
+          "delivery": "BPAP08_230830",
+          "filename_prefix": "WGS_24_S6_L006",
+          "expected_bytes": {
+            "r1": 2732205219,
+            "r2": 2781277280,
+            "i1": 249896129,
+            "i2": 275393696
+          },
+          "r1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L006_R1_001.fastq.gz",
+          "r2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L006_R2_001.fastq.gz",
+          "i1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L006_I1_001.fastq.gz",
+          "i2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L006_I2_001.fastq.gz",
+          "library_id": "8861"
+        },
+        {
+          "id": "BPAP08_230830__WGS_24_S6_L007",
+          "delivery": "BPAP08_230830",
+          "filename_prefix": "WGS_24_S6_L007",
+          "expected_bytes": {
+            "r1": 2831597351,
+            "r2": 2898900318,
+            "i1": 258526155,
+            "i2": 288903879
+          },
+          "r1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L007_R1_001.fastq.gz",
+          "r2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L007_R2_001.fastq.gz",
+          "i1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L007_I1_001.fastq.gz",
+          "i2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L007_I2_001.fastq.gz",
+          "library_id": "8861"
+        },
+        {
+          "id": "BPAP08_230830__WGS_24_S6_L008",
+          "delivery": "BPAP08_230830",
+          "filename_prefix": "WGS_24_S6_L008",
+          "expected_bytes": {
+            "r1": 2859640492,
+            "r2": 2940725511,
+            "i1": 259231109,
+            "i2": 293964217
+          },
+          "r1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L008_R1_001.fastq.gz",
+          "r2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L008_R2_001.fastq.gz",
+          "i1": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L008_I1_001.fastq.gz",
+          "i2": "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830/WGS_24_S6_L008_I2_001.fastq.gz",
+          "library_id": "8861"
+        },
+        {
+          "id": "RMAP07_RM12218__WGS_24_S34_L003",
+          "delivery": "RMAP07_RM12218",
+          "filename_prefix": "WGS_24_S34_L003",
+          "expected_bytes": {
+            "r1": 6077455072,
+            "r2": 5888700383,
+            "i1": 524078469,
+            "i2": 557659658
+          },
+          "r1": "/mnt/beegfs/reads/GenomeSequencing/RMAP07_RM12218/WGS_24_S34_L003_R1_001.fastq.gz",
+          "r2": "/mnt/beegfs/reads/GenomeSequencing/RMAP07_RM12218/WGS_24_S34_L003_R2_001.fastq.gz",
+          "i1": "/mnt/beegfs/reads/GenomeSequencing/RMAP07_RM12218/WGS_24_S34_L003_I1_001.fastq.gz",
+          "i2": "/mnt/beegfs/reads/GenomeSequencing/RMAP07_RM12218/WGS_24_S34_L003_I2_001.fastq.gz",
+          "library_id": "8861"
+        },
+        {
+          "id": "BP14543__WGS_24_S27_L005",
+          "delivery": "BP14543",
+          "filename_prefix": "WGS_24_S27_L005",
+          "expected_bytes": {
+            "r1": 14930955514,
+            "r2": 14888994322,
+            "i1": 1301760004,
+            "i2": 1316775890
+          },
+          "r1": "/mnt/beegfs/reads/GenomeSequencing/BP14543/WGS_24_S27_L005_R1_001.fastq.gz",
+          "r2": "/mnt/beegfs/reads/GenomeSequencing/BP14543/WGS_24_S27_L005_R2_001.fastq.gz",
+          "i1": "/mnt/beegfs/reads/GenomeSequencing/BP14543/WGS_24_S27_L005_I1_001.fastq.gz",
+          "i2": "/mnt/beegfs/reads/GenomeSequencing/BP14543/WGS_24_S27_L005_I2_001.fastq.gz",
+          "library_id": "8861"
+        }
+      ],
+      "cell_line_id": "8861",
+      "adapter_well": "F9",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "library_grouping_basis": "User confirmed one physical library per listed source line, resequenced across deliveries",
+      "metadata_source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 9,
+        "original_fields": {
+          "WGS": "WGS24",
+          "WGS_Filename": "WGS_24",
+          "CellLineID": "8861",
+          "VCF_ID": "C8861",
+          "Library": "8861",
+          "Adapter_ Well": "F9",
+          "spsx": "CM"
+        }
+      },
+      "umi_handling_basis": "Proceed with conventional coordinate duplicate marking; provided 151 bp R1/R2 and 8 bp I1/I2, and no RX/UR/UMI header tags in the first 10000 synchronized records of each lane. Preserve full genomic reads; do not infer or extract an undocumented inline barcode."
+    }
+  ],
+  "reference_context": {
+    "human": {
+      "graph_fasta": "/mnt/beegfs/genomes_annotations/ancestral_genomes/Anc1_geno_graph/Phase007_Pangenome_Graph_Build/round1_closeout_20260911_v1/graph_inputs/extant_from_cat_hal/hs1.fa",
+      "analysis_fasta_status": "Prepared and sequence-qualified by cohort_reference.py before mapping; not yet executed against the cluster graph FASTA in this new run",
+      "analysis_source_url": "https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/analysis_set/chm13v2.0_maskedY_rCRS.fa.gz",
+      "reference_configuration": "scripts/wgs_phasing/cohort_reference_config.json",
+      "par_intervals": {
+        "chrX": [
+          [
+            0,
+            2394410
+          ],
+          [
+            153925834,
+            154259566
+          ]
+        ],
+        "chrY": [
+          [
+            0,
+            2458320
+          ],
+          [
+            62122809,
+            62460029
+          ]
+        ]
+      },
+      "par_coordinate_convention": "0-based half-open",
+      "mitochondrial_contig": "chrM",
+      "mitochondrial_accession": "NC_012920.1",
+      "mitochondrial_length": 16569
+    },
+    "chimp": {
+      "assembly": "GCA_028858775.2",
+      "assembly_name": "NHGRI_mPanTro3-v2.0_pri",
+      "graph_fasta": "/mnt/beegfs/genomes_annotations/ancestral_genomes/Anc1_geno_graph/Phase007_Pangenome_Graph_Build/round1_closeout_20260911_v1/graph_inputs/extant_from_cat_hal/GCA_028858775.2.fa",
+      "assembly_report_url": "https://hgdownload.soe.ucsc.edu/hubs/GCA/028/858/775/GCA_028858775.2/GCA_028858775.2_assembly_report.txt",
+      "x_contig": "CM054457.2",
+      "y_contig": "CM054458.2",
+      "mitochondrial_contig": "chrM",
+      "par_intervals": {
+        "CM054457.2": [
+          [
+            695967,
+            3170188
+          ]
+        ],
+        "CM054458.2": [
+          [
+            33476384,
+            35967700
+          ]
+        ]
+      },
+      "analysis_fasta_status": "Prepared and sequence-qualified by cohort_reference.py before mapping; not yet executed against the cluster graph FASTA in this new run",
+      "contigs": [
+        {
+          "name": "CM054434.2",
+          "length": 231299448,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054437.2",
+          "length": 191670129,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054438.2",
+          "length": 178964043,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054439.2",
+          "length": 183320697,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054440.2",
+          "length": 174648847,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054441.2",
+          "length": 155691389,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054442.2",
+          "length": 146288486,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054443.2",
+          "length": 136991367,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054444.2",
+          "length": 140160335,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054445.2",
+          "length": 118863153,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054446.2",
+          "length": 122853238,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054447.2",
+          "length": 144476839,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054448.2",
+          "length": 120149342,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054449.2",
+          "length": 104701121,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054450.2",
+          "length": 93846347,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054451.2",
+          "length": 90695042,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054452.2",
+          "length": 94528409,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054453.2",
+          "length": 99595324,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054454.2",
+          "length": 68087067,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054455.2",
+          "length": 78115444,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054456.2",
+          "length": 51350302,
+          "role": "autosome"
+        },
+        {
+          "name": "CM054457.2",
+          "length": 153896354,
+          "role": "X"
+        },
+        {
+          "name": "CM054458.2",
+          "length": 36447294,
+          "role": "Y"
+        },
+        {
+          "name": "CM068905.1",
+          "length": 201579334,
+          "role": "autosome"
+        },
+        {
+          "name": "CM068906.1",
+          "length": 59520411,
+          "role": "autosome"
+        }
+      ],
+      "reference_configuration": "scripts/wgs_phasing/cohort_reference_config.json",
+      "par_coordinate_convention": "0-based half-open",
+      "mitochondrial_accession": "NC_001643.1",
+      "mitochondrial_length": 16554
+    },
+    "hal": "/mnt/beegfs/genomes_annotations/ancestral_genomes/Anc1_geno_graph/Phase007_Pangenome_Graph_Build/round1_closeout_20260911_v1/03_graph_whole_genome_hg38_20261003_v1/cactus_output/anc1_whole_genome_hg38_20261003_v1.full.hal",
+    "ancestor_nodes": [
+      "Anc1",
+      "AncV1"
+    ]
+  },
+  "input_confirmation": {
+    "H20961": "All 24 explicit user-supplied paths match the manifest exactly; no missing or extra files."
+  },
+  "sample_combinations": [
+    {
+      "output_sample_id": "Chinobo",
+      "source_sample_ids": [
+        "Chinobo-mCherry",
+        "Chinobo-mNeon"
+      ],
+      "wgs_ids": [
+        "WGS_27",
+        "WGS_28"
+      ],
+      "physical_library_ids": [
+        "ChinoboC",
+        "Chinobo-mNeon"
+      ],
+      "policy": "Mark duplicates across repeated runs within each physical library; retain reporter and library read-group provenance; combine the libraries for final Chinobo calls and phase.",
+      "basis": "Explicit user instruction to combine the two reporter lines in the final result."
+    }
+  ]
+}

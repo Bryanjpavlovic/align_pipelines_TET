@@ -1,0 +1,31 @@
+{
+  "target": "C8861",
+  "aliases_verified_by_published_table": [
+    "C8861",
+    "NS08860"
+  ],
+  "user_line_alias": "8861",
+  "biosamples": [
+    "SAMN29543730",
+    "SAMN29543812"
+  ],
+  "sex": "male",
+  "subspecies": "Pan troglodytes verus",
+  "subspecies_code": "PTV",
+  "ancestry_evidence": "Han2025 Table S2 species label and Table S6 f3 assignment; geographic inference Northern Guinea",
+  "known_relative": {
+    "id": "NS05224",
+    "relationship": "likely first-degree",
+    "evidence": "Han2025 Table S2",
+    "policy": "Flag for pedigree-aware analysis; do not call an independent benchmark if included. Relatives are not necessarily excluded for production phasing."
+  },
+  "self_exclusion_policy": "Exclude target donor and aliases from independent reference-panel evaluation",
+  "native_panel_exact_alias_hits": [],
+  "source_paper": "https://www.nature.com/articles/s41597-025-06124-z",
+  "source_supplement": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12630759/supplementaryFiles",
+  "sources": [
+    "MOESM3 Table S2",
+    "MOESM6 Table S5",
+    "MOESM7 Table S6"
+  ]
+}

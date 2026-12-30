@@ -1,0 +1,145 @@
+// Explicit -C config: do not inherit the repository's legacy Conda settings.
+params {
+    stage = 'all'
+    output_directory = null
+    samples = []
+    references = []
+    splitter = '/nvme/software/packages/align_pipelines/bjp/bin/split_read_files'
+    rg_metadata = null
+    num_chunks = 8
+    threads = 16
+    memgb = 48
+    max_forks = 4
+    call_threads = 8
+    call_memgb = 48
+    phase_threads = 4
+    phase_memgb = 24
+    qc_threads = 8
+    qc_memgb = 32
+    resource_threads = 8
+    resource_memgb = 64
+    aux_min_gq = 20
+    aux_min_mac = 5
+    queue = 'foreground_b'
+    time_limit = '7d'
+    analysis_module = 'phasing/1.0'
+    deepvariant_root = '/nvme/software/packages/deepvariant/1.10.0'
+    panel_bcf = null
+}
+
+cleanup = false
+conda.enabled = false
+docker.enabled = false
+singularity.enabled = false
+apptainer.enabled = false
+
+process {
+    executor = 'slurm'
+    queue = { params.queue }
+    time = { params.time_limit }
+    shell = ['/bin/bash', '-e', '-o', 'pipefail']
+    stageInMode = 'symlink'
+    errorStrategy = 'terminate'
+    maxRetries = 0
+    maxForks = params.max_forks as int
+    cpus = 1
+    memory = '4 GB'
+    beforeScript = {
+        """
+        module purge
+        module load miniforge/3 ${params.analysis_module}
+        module list 2>&1
+        python -c 'import pysam'
+        mkdir -p "\$PWD/tmp/cache"
+        export TMPDIR="\$PWD/tmp"
+        export TMP="\$TMPDIR"
+        export TEMP="\$TMPDIR"
+        export XDG_CACHE_HOME="\$TMPDIR/cache"
+        export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+        """
+    }
+    withName: 'SPLIT' {
+        time = { params.time_limit }
+        cpus = 1
+        memory = '4 GB'
+        beforeScript = '''
+        module purge
+        module load miniforge/3 nextflow/latest htslib/1.20 align_pipelines/bjp
+        module list 2>&1
+        mkdir -p "$PWD/tmp"
+        export TMPDIR="$PWD/tmp" TMP="$PWD/tmp" TEMP="$PWD/tmp"
+        '''
+    }
+    withName: 'INDEX' {
+        cpus = { Math.min(8, params.threads as int) }
+        memory = { params.memgb + ' GB' }
+        beforeScript = '''
+        module purge
+        module load minimap2/2.28
+        module list 2>&1
+        minimap2 --version
+        mkdir -p "$PWD/tmp"
+        export TMPDIR="$PWD/tmp" TMP="$PWD/tmp" TEMP="$PWD/tmp"
+        '''
+    }
+    withName: 'ALIGN' {
+        time = { params.time_limit }
+        cpus = { params.threads as int }
+        memory = { params.memgb + ' GB' }
+        errorStrategy = 'terminate'
+        maxRetries = 0
+        beforeScript = '''
+        module purge
+        module load htslib/1.20 samtools/1.20 minimap2/2.28
+        module list 2>&1
+        samtools --version
+        minimap2 --version
+        mkdir -p "$PWD/tmp"
+        export TMPDIR="$PWD/tmp" TMP="$PWD/tmp" TEMP="$PWD/tmp"
+        '''
+    }
+    withName: /MERGE_LIBRARY|MARKDUP|MERGE_SAMPLE/ {
+        time = { params.time_limit }
+        cpus = 4
+        memory = '16 GB'
+        errorStrategy = 'terminate'
+        maxRetries = 0
+        beforeScript = '''
+        module purge
+        module load htslib/1.20 samtools/1.20
+        module list 2>&1
+        samtools --version
+        mkdir -p "$PWD/tmp"
+        export TMPDIR="$PWD/tmp" TMP="$PWD/tmp" TEMP="$PWD/tmp"
+        '''
+    }
+    withName: 'MARKDUP' {
+        memory = '64 GB'
+        // Publish only the final sample BAM; keep library intermediates in work.
+        publishDir = []
+    }
+    withName: 'COHORT_REFERENCE' {
+        cpus = 1
+        memory = '8 GB'
+    }
+    withName: 'HUMAN_QC_ASSETS' {
+        cpus = { params.resource_threads as int }
+        memory = { params.resource_memgb + ' GB' }
+    }
+    withName: /CALL_EXAMPLES|CALL_INFERENCE|CALL_POSTPROCESS/ {
+        cpus = { params.call_threads as int }
+        memory = { params.call_memgb + ' GB' }
+    }
+    withName: /CALL_GATHER|MITOCHONDRIA|EVIDENCE|PHASE_GATHER|HAPLOTAG_CHROM|HAPLOTAG_GATHER/ {
+        cpus = 4
+        memory = '16 GB'
+    }
+    withName: 'PHASE' {
+        cpus = { params.phase_threads as int }
+        memory = { params.phase_memgb + ' GB' }
+    }
+    withName: 'SAMPLE_QC' {
+        cpus = { params.qc_threads as int }
+        memory = { params.qc_memgb + ' GB' }
+    }
+}

@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "assembly": "GCA_028858775.2 / NHGRI_mPanTro3-v2.0_pri",
+  "source_url": "https://genomeark.s3.amazonaws.com/species/Pan_troglodytes/mPanTro3/assembly_curated/variants/mPanTro3_v2.0.accessibility_mask.bb",
+  "source_bigbed_sha256": "4093733454064f13c2d09af88eb1aae769ed6e6182af73db19a874c3f063ea33",
+  "source_bigbed_bytes": 65918714,
+  "source_bed_sha256": "5f3e6c5ea17f373493d92027a6c109858852f642d10c3cb70651a337b6c6c5b6",
+  "source_intervals": 11111791,
+  "source_covered_bases": 2289823041,
+  "coordinate_system": "BED 0-based half-open",
+  "selection": "retain variants whose POS-1 lies inside an interval",
+  "scope": "23 autosomes only; original mask also contains X and Y, omitted from this autosomal-panel resource",
+  "semantics_evidence": {
+    "description": "https://github.com/marbl/T2T-Browser/blob/603f414e9278545a1c8dcf416f3226e7a3d07e86/T2Tgenomes/html/accessibilityMask.html",
+    "track_binding": "https://github.com/marbl/T2T-Browser/blob/603f414e9278545a1c8dcf416f3226e7a3d07e86/T2Tgenomes/mPanTro3_v2.0/var.trackDb.txt",
+    "interpretation": "Official track description defines retained high-quality positions: coverage within 25% of median autosomal coverage, mapping quality >=50, and >=90% bases Q20."
+  },
+  "qualification_note": "Released mask plus variant-site integrity checks are an explicitly versioned filtering policy; this does not reproduce the supplementary-table retained counts. Western released VCF has 9,501,610 records; 6,953,405 lie inside this mask; 6,844,716 additionally have a unique record position and polymorphic phased GT. Published Table VII.29 reports 5,325,379 retained, which is not reproduced by this mask alone.",
+  "contigs": {
+    "chr10_hap1_hsa12": {
+      "file": "chr10_hap1_hsa12.bed.gz",
+      "graph_contig": "CM054444.2",
+      "length": 140160335,
+      "intervals": 528885,
+      "covered_bases": 106735942,
+      "bed_sha256": "27c992f27e7280effb2c5a04a41496387d88074a4f86b6a61368417914f4fcff",
+      "sha256": "c61712079a316cac28367527831e391392b2068004f6b6e2f3cae04867a0f1fa",
+      "bytes": 3314740
+    },
+    "chr11_hap1_hsa9": {
+      "file": "chr11_hap1_hsa9.bed.gz",
+      "graph_contig": "CM054445.2",
+      "length": 118863153,
+      "intervals": 450157,
+      "covered_bases": 89578527,
+      "bed_sha256": "caa3c39a286473ae73c845fc288013b560435e64e1f691022ba71ff0cc31caa5",
+      "sha256": "b730e14ad5e9165671d50b5b9751b86cc86e9f88ceae2b0cd8f319f4e2c842dc",
+      "bytes": 2823459
+    },
+    "chr12_hap1_hsa2a": {
+      "file": "chr12_hap1_hsa2a.bed.gz",
+      "graph_contig": "CM054446.2",
+      "length": 122853238,
+      "intervals": 414148,
+      "covered_bases": 87925503,
+      "bed_sha256": "f349c44b18a886a81888f2ed4608f15c8a668572af106fa960857ea1a7de7021",
+      "sha256": "8f37bc862fc376741302da439661559cbae18c209a221ea97f91f8ebbb5261d9",
+      "bytes": 2627717
+    },
+    "chr13_hap1_hsa2b": {
+      "file": "chr13_hap1_hsa2b.bed.gz",
+      "graph_contig": "CM054447.2",
+      "length": 144476839,
+      "intervals": 430359,
+      "covered_bases": 108618199,
+      "bed_sha256": "f72cbdd417ea22f7903e4a9ca470ecb6c6c6a340d8916eff31cae20b95817bfa",
+      "sha256": "43dcda90bc06757f2b3d469b8a27e8940fcdad9dff09425a631f30fcf844a21a",
+      "bytes": 2734719
+    },
+    "chr14_hap1_hsa13": {
+      "file": "chr14_hap1_hsa13.bed.gz",
+      "graph_contig": "CM054448.2",
+      "length": 120149342,
+      "intervals": 318885,
+      "covered_bases": 81409031,
+      "bed_sha256": "48edc7b50e74eac5b198b20adf8f72878634248b32fc0f91fc30d3c523722795",
+      "sha256": "756df1eb894a6955ef5a10331e9523d9f74980ca2b95cc93bb996298d33030bb",
+      "bytes": 2009889
+    },
+    "chr15_hap1_hsa14": {
+      "file": "chr15_hap1_hsa14.bed.gz",
+      "graph_contig": "CM054449.2",
+      "length": 104701121,
+      "intervals": 348448,
+      "covered_bases": 71084940,
+      "bed_sha256": "a5377ee223eb013f2f1e011940144255e962e261759785555a399231e4eb5e59",
+      "sha256": "4e351e7c712fb43eecb55a14bcfb717fb3eb884fdb2e721ecd39a86057948b4e",
+      "bytes": 2188798
+    },
+    "chr16_hap1_hsa15": {
+      "file": "chr16_hap1_hsa15.bed.gz",
+      "graph_contig": "CM054450.2",
+      "length": 93846347,
+      "intervals": 347296,
+      "covered_bases": 63428310,
+      "bed_sha256": "5d34dd75bd6f09de440b18436703ffe1caa8c0c517f06a2c9e9052d98b866595",
+      "sha256": "6a774d862c8f00dfa9e66302b935efb1fe4560ee7fb728958a3daed5b344a3f9",
+      "bytes": 2178823
+    },
+    "chr17_hap1_hsa18": {
+      "file": "chr17_hap1_hsa18.bed.gz",
+      "graph_contig": "CM054451.2",
+      "length": 90695042,
+      "intervals": 252222,
+      "covered_bases": 63311987,
+      "bed_sha256": "c7ced989dbe57fcb4f52ee410265bc8acd1304f7fcd7d7920a16fda54cd2490c",
+      "sha256": "f35dcf03442d302df54ba00fb1c164494ecde0e5cf7e9f58e35ad907591b9f88",
+      "bytes": 1588514
+    },
+    "chr18_hap1_hsa16": {
+      "file": "chr18_hap1_hsa16.bed.gz",
+      "graph_contig": "CM054452.2",
+      "length": 94528409,
+      "intervals": 386096,
+      "covered_bases": 56702104,
+      "bed_sha256": "585e9219e844f8ff2704b98d388ed8e4406dd96ce0b50004720a7bc74f3888cd",
+      "sha256": "2b62d0f110a889106a8b40f28df40ef3aecd582169cd688a4861d505a1f19283",
+      "bytes": 2417222
+    },
+    "chr19_hap1_hsa17": {
+      "file": "chr19_hap1_hsa17.bed.gz",
+      "graph_contig": "CM054453.2",
+      "length": 99595324,
+      "intervals": 466363,
+      "covered_bases": 55161257,
+      "bed_sha256": "2d0cd4c4e105865df29163bf6b4d1b2c851c2eca77784af4d030debb265ed454",
+      "sha256": "fe77c64233e211bb0d9eee5fce6328c868bea4832b02151adb7ff8120d1833f4",
+      "bytes": 2912174
+    },
+    "chr1_hap1_hsa1": {
+      "file": "chr1_hap1_hsa1.bed.gz",
+      "graph_contig": "CM054434.2",
+      "length": 231299448,
+      "intervals": 942363,
+      "covered_bases": 178299865,
+      "bed_sha256": "7d368708aad73a8f4875756cdcd996bb5665d442c62b2dc25fb2082604e559fa",
+      "sha256": "d54230a7c12b2d9a0d8513a32d77b61eab42919d32e46e22be617e8a456792d8",
+      "bytes": 5917803
+    },
+    "chr20_hap1_hsa19": {
+      "file": "chr20_hap1_hsa19.bed.gz",
+      "graph_contig": "CM054454.2",
+      "length": 68087067,
+      "intervals": 391559,
+      "covered_bases": 34774576,
+      "bed_sha256": "483483c57e98fd53e496f1c6d3d0b1fcf74529364378ac7a9989fa6bff734d5e",
+      "sha256": "3106fb3816990495caca54a7fc8923753a3605ce3a957a060ab519fd921df480",
+      "bytes": 2433099
+    },
+    "chr21_hap1_hsa20": {
+      "file": "chr21_hap1_hsa20.bed.gz",
+      "graph_contig": "CM054455.2",
+      "length": 78115444,
+      "intervals": 298381,
+      "covered_bases": 47846044,
+      "bed_sha256": "01d709254b776cfc1d88f01057c00cf3b2f252d6d25586740c88319c2a064865",
+      "sha256": "bc183ab49fe635c6dc6c2ff2c82883d1186b331c379e784deb44a08152cc5a4b",
+      "bytes": 1865424
+    },
+    "chr22_hap1_hsa21": {
+      "file": "chr22_hap1_hsa21.bed.gz",
+      "graph_contig": "CM054456.2",
+      "length": 51350302,
+      "intervals": 138545,
+      "covered_bases": 26834931,
+      "bed_sha256": "8685edc4ca576d39ce2a70f50ba1675311b49168f2af777e03ef35e8cb82a1b3",
+      "sha256": "bca56bff296c79539bba471f168f7be943d3547d81155830f19fd52e1cb4cd81",
+      "bytes": 871090
+    },
+    "chr23_hap1_hsa22": {
+      "file": "chr23_hap1_hsa22.bed.gz",
+      "graph_contig": "CM068906.1",
+      "length": 59520411,
+      "intervals": 230454,
+      "covered_bases": 22538160,
+      "bed_sha256": "f7ba448bec01769724df9f4d67fb84340858f20b090dec86b8f37885f13f0a0c",
+      "sha256": "2146d9b60bd3bc7b4511cc41db838b132d0486be28e7c8bb16b3c9e87092e753",
+      "bytes": 1436188
+    },
+    "chr2_hap1_hsa3": {
+      "file": "chr2_hap1_hsa3.bed.gz",
+      "graph_contig": "CM068905.1",
+      "length": 201579334,
+      "intervals": 662827,
+      "covered_bases": 165695524,
+      "bed_sha256": "d4c7d0ed23db8363af232a5316422801aef988bbb400f569b75b8d73b19ea007",
+      "sha256": "ebe3c187616b7a3df4e5d72c33c0be7a310ccdbd57d688490e06c5fa6dcdbd60",
+      "bytes": 4173919
+    },
+    "chr3_hap1_hsa4": {
+      "file": "chr3_hap1_hsa4.bed.gz",
+      "graph_contig": "CM054437.2",
+      "length": 191670129,
+      "intervals": 587221,
+      "covered_bases": 158860428,
+      "bed_sha256": "a2b86ca5b7655c79732e6f05f6e135def0adb79a8c1ff2385daa5d32d9762244",
+      "sha256": "320a202777ef9633fac19cba837bd3dddb0679d1e145776de2e50fc892011e0d",
+      "bytes": 3693465
+    },
+    "chr4_hap1_hsa5": {
+      "file": "chr4_hap1_hsa5.bed.gz",
+      "graph_contig": "CM054438.2",
+      "length": 178964043,
+      "intervals": 587362,
+      "covered_bases": 147284502,
+      "bed_sha256": "4fb6684968488373415acb465ed578878625d02a5d6c5b9e3d6bfe1cf01687f7",
+      "sha256": "2a359ce7c6860dc1c81bbf8aeb3df7989df5d8387a6ba7a0193c9e104b91991c",
+      "bytes": 3692157
+    },
+    "chr5_hap1_hsa6": {
+      "file": "chr5_hap1_hsa6.bed.gz",
+      "graph_contig": "CM054439.2",
+      "length": 183320697,
+      "intervals": 599205,
+      "covered_bases": 139296457,
+      "bed_sha256": "c2ea7c411d540520bcf6edc166870c7c3ebf247ca9ff20e5cef698896adf538f",
+      "sha256": "6a6bdfe94e1c761a07ca3256c91a01cfb29b2f1245e48cb71273c4de4c66c0e3",
+      "bytes": 3769144
+    },
+    "chr6_hap1_hsa7": {
+      "file": "chr6_hap1_hsa7.bed.gz",
+      "graph_contig": "CM054440.2",
+      "length": 174648847,
+      "intervals": 597381,
+      "covered_bases": 122935612,
+      "bed_sha256": "1c38cd4f1295ef1f145b6bde981d734ac6a2bff103492386f6b55b3a8d084579",
+      "sha256": "67e9656010e5a02c4b5fb0bf145d3cbb253d37965ca4aa6a531345259051c23c",
+      "bytes": 3761079
+    },
+    "chr7_hap1_hsa8": {
+      "file": "chr7_hap1_hsa8.bed.gz",
+      "graph_contig": "CM054441.2",
+      "length": 155691389,
+      "intervals": 486662,
+      "covered_bases": 118934539,
+      "bed_sha256": "1cfa5d57a212e2911653d4679ca0b00033cd50d52fd2c1428c9f76b26cca9097",
+      "sha256": "258f2e2fb84f62192ef971d62f6f7e1bc558baa7fb948c4c54ce1fbed64de529",
+      "bytes": 3053004
+    },
+    "chr8_hap1_hsa10": {
+      "file": "chr8_hap1_hsa10.bed.gz",
+      "graph_contig": "CM054442.2",
+      "length": 146288486,
+      "intervals": 539798,
+      "covered_bases": 106285038,
+      "bed_sha256": "8a335c6f46314e34e278d33a687da2f9bc1bc879fa7f49c8a0c7654b39558ff0",
+      "sha256": "4ceff04b424f459844feec54c356dada1c24e743939f9314dad05512d57ff419",
+      "bytes": 3399718
+    },
+    "chr9_hap1_hsa11": {
+      "file": "chr9_hap1_hsa11.bed.gz",
+      "graph_contig": "CM054443.2",
+      "length": 136991367,
+      "intervals": 518591,
+      "covered_bases": 106219785,
+      "bed_sha256": "3c2f23c04267f1f9133716b1f039c9a976e05ad8d5aaad560decc4fe02e682cf",
+      "sha256": "928f065ed8686ecb0cff316f1db40b4610b618de571dc68e299b42a17d0d8e47",
+      "bytes": 3259805
+    }
+  }
+}

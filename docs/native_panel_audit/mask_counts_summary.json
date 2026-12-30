@@ -1,0 +1,58 @@
+[
+  {
+    "population": "central",
+    "outside_mask": 6632450,
+    "total_records": 31719812,
+    "outside_mask_unique_polymorphic": 6244577,
+    "outside_mask_monomorphic": 245907,
+    "outside_mask_all_records_at_duplicate_position": 141966,
+    "outside_mask_duplicate_positions": 70521,
+    "inside_mask": 25087362,
+    "inside_mask_unique_polymorphic": 23798895,
+    "inside_mask_monomorphic": 1044319,
+    "inside_mask_all_records_at_duplicate_position": 244148,
+    "inside_mask_duplicate_positions": 121875
+  },
+  {
+    "population": "eastern",
+    "outside_mask": 4973162,
+    "total_records": 22843801,
+    "outside_mask_unique_polymorphic": 4588070,
+    "outside_mask_monomorphic": 283566,
+    "outside_mask_all_records_at_duplicate_position": 101526,
+    "outside_mask_duplicate_positions": 50417,
+    "inside_mask": 17870639,
+    "inside_mask_unique_polymorphic": 16518880,
+    "inside_mask_monomorphic": 1226407,
+    "inside_mask_all_records_at_duplicate_position": 125352,
+    "inside_mask_duplicate_positions": 62596
+  },
+  {
+    "population": "nigerian",
+    "outside_mask": 2881187,
+    "total_records": 15563948,
+    "outside_mask_unique_polymorphic": 2615432,
+    "outside_mask_monomorphic": 239170,
+    "inside_mask": 12682761,
+    "inside_mask_unique_polymorphic": 11550753,
+    "inside_mask_monomorphic": 1070673,
+    "outside_mask_all_records_at_duplicate_position": 26585,
+    "outside_mask_duplicate_positions": 13263,
+    "inside_mask_all_records_at_duplicate_position": 61335,
+    "inside_mask_duplicate_positions": 30643
+  },
+  {
+    "population": "western",
+    "outside_mask": 2548205,
+    "total_records": 9501610,
+    "outside_mask_unique_polymorphic": 2479396,
+    "outside_mask_all_records_at_duplicate_position": 35446,
+    "outside_mask_duplicate_positions": 17674,
+    "inside_mask": 6953405,
+    "inside_mask_unique_polymorphic": 6844716,
+    "inside_mask_all_records_at_duplicate_position": 19298,
+    "inside_mask_duplicate_positions": 9642,
+    "outside_mask_monomorphic": 33363,
+    "inside_mask_monomorphic": 89391
+  }
+]

@@ -1,0 +1,401 @@
+[
+  {
+    "panel": "central",
+    "native_id": "Alfred",
+    "sex": "male",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Blanquita",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Brigitta",
+    "sex": "male",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Cindy_troglodytes",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Clara",
+    "sex": "female",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Doris",
+    "sex": "female",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Gamin",
+    "sex": "male",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Julie_A959",
+    "sex": "female",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Lara",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Luky",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Marlin",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Mirinda",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Negrita",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Noemie",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Tibe",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Ula",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Vaillant",
+    "sex": "male",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "central",
+    "native_id": "Yogui",
+    "sex": "male",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Andromeda",
+    "sex": "female",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Athanga",
+    "sex": "male",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Bihati",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Bwambale",
+    "sex": "male",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Cindy_schwein",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Cleo",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Coco",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Frederike",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Harriet",
+    "sex": "female",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Ikuru",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Kidongo",
+    "sex": "female",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Maya",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Mgbadolite",
+    "sex": "male",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Nakuu",
+    "sex": "female",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Padda",
+    "sex": "male",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Tongo",
+    "sex": "male",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Trixie",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Vincent",
+    "sex": "male",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "eastern",
+    "native_id": "Washu",
+    "sex": "male",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "nigerian",
+    "native_id": "Akwaya-Jean",
+    "sex": "male",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "nigerian",
+    "native_id": "Banyo",
+    "sex": "female",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "nigerian",
+    "native_id": "Basho",
+    "sex": "male",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "nigerian",
+    "native_id": "Damian",
+    "sex": "male",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "nigerian",
+    "native_id": "Julie_LWC21",
+    "sex": "female",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "nigerian",
+    "native_id": "Kopongo",
+    "sex": "female",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "nigerian",
+    "native_id": "Koto",
+    "sex": "male",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "nigerian",
+    "native_id": "Paquita",
+    "sex": "female",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "nigerian",
+    "native_id": "Tobi",
+    "sex": "female",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "western",
+    "native_id": "Alice",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "western",
+    "native_id": "Annie",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "western",
+    "native_id": "Berta",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "western",
+    "native_id": "Bosco",
+    "sex": "male",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "western",
+    "native_id": "Cindy_verus",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "western",
+    "native_id": "Clint",
+    "sex": "male",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "western",
+    "native_id": "Jimmie",
+    "sex": "female",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "western",
+    "native_id": "Koby",
+    "sex": "male",
+    "original_source": "Prado-Martinez et al. 2013",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "western",
+    "native_id": "Linda",
+    "sex": "female",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "western",
+    "native_id": "Mike",
+    "sex": "male",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  },
+  {
+    "panel": "western",
+    "native_id": "SeppToni",
+    "sex": "male",
+    "original_source": "de Manuel et al. 2016",
+    "match": "Makova2024 TableS42 exact name+subspecies"
+  }
+]

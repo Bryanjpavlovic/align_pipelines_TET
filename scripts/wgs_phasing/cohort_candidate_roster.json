@@ -1,0 +1,656 @@
+{
+  "schema": "cohort_candidate_inventory_v1",
+  "status": "INVENTORY_CANDIDATES_NOT_A_LAUNCH_LIST",
+  "scope": "Historical named sequencing/candidate identities; not a count of distinct donors or verified input files.",
+  "source_limits": [
+    "September filename sources contain later ATAC updates, but WGS identity tables remain historical and conflict with newer user corrections.",
+    "Actual current FASTQ inventory, sample mapping, BCF samples and culture/library identity must resolve candidates before launch.",
+    "No cluster files have been inspected by this local audit."
+  ],
+  "raw_read_roots": [
+    "/mnt/beegfs/reads/GenomeSequencing/BPAP08_230830",
+    "/mnt/beegfs/reads/GenomeSequencing/RMAP07_RM12218",
+    "/mnt/beegfs/reads/GenomeSequencing/RMAP08_RM12217",
+    "/mnt/beegfs/reads/GenomeSequencing/BP14543"
+  ],
+  "existing_ancestral_callset": {
+    "path": "/mnt/beegfs/genomes_annotations/tetvarcalls/tet.vars.all.use.bcf",
+    "record_count": 136311821,
+    "evidence": "Recent user-pasted bcftools index -n output; header/sample roster still needed",
+    "historical_caller": "FreeBayes1.3.6 --pooled-discrete (project narrative; require BCF header to confirm actual run)"
+  },
+  "candidates": [
+    {
+      "sample_id": "C6007",
+      "wgs_ids": [
+        "WGS_1"
+      ],
+      "species_code": "C",
+      "reported_sex": "male",
+      "full_line_ids": [
+        "C6007B"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "exclude_by_newer_user_correction_unless_resolved",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 807
+      },
+      "notes": [
+        "Newer conversation explicitly identifies 6007/4955 as phantom/absent; historical workbook/table is not launch authorization."
+      ]
+    },
+    {
+      "sample_id": "H25576",
+      "wgs_ids": [
+        "WGS_4"
+      ],
+      "species_code": "H",
+      "reported_sex": "male",
+      "full_line_ids": [
+        "H25576D"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 808
+      },
+      "notes": [
+        "Male confirmed in newer user/project corrections; stale conflicting line metadata must not override."
+      ]
+    },
+    {
+      "sample_id": "H20157",
+      "wgs_ids": [
+        "WGS_7"
+      ],
+      "species_code": "H",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "H20157D"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 809
+      },
+      "notes": [
+        "Newer correction: H21057 is a mistaken alias; VCF identity is H20157. Confirm actual FASTQ/header labels rather than creating another donor."
+      ],
+      "historical_aliases": [
+        "H21057"
+      ]
+    },
+    {
+      "sample_id": "H21194",
+      "wgs_ids": [
+        "WGS_8"
+      ],
+      "species_code": "H",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "H21194I"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 810
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "H20961",
+      "wgs_ids": [
+        "WGS_10"
+      ],
+      "species_code": "H",
+      "reported_sex": "male",
+      "full_line_ids": [
+        "H20961B"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 811
+      },
+      "notes": [
+        "User reports platinum/long-read data available; exact platform, paths, library and assembly provenance not yet inventoried.",
+        "Selected by user as the human/chimp validation pair; retain accepted outputs for the cohort. Requires specimen/library reconciliation before launch."
+      ],
+      "planned_role": "cohort_validation_pair"
+    },
+    {
+      "sample_id": "H21792",
+      "wgs_ids": [
+        "WGS_11"
+      ],
+      "species_code": "H",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "H21792A"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 812
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "C40210",
+      "wgs_ids": [
+        "WGS_12"
+      ],
+      "species_code": "C",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "C40210A"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 813
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "H29089",
+      "wgs_ids": [
+        "WGS_13"
+      ],
+      "species_code": "H",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "H29089A"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 814
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "H28834",
+      "wgs_ids": [
+        "WGS_14"
+      ],
+      "species_code": "H",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "H28834H"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 815
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "C3624",
+      "wgs_ids": [
+        "WGS_15"
+      ],
+      "species_code": "C",
+      "reported_sex": "male",
+      "full_line_ids": [
+        "C3624K"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 816
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "H23555",
+      "wgs_ids": [
+        "WGS_17"
+      ],
+      "species_code": "H",
+      "reported_sex": "male",
+      "full_line_ids": [
+        "H23555A"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 817
+      },
+      "notes": [
+        "Male confirmed in newer user/project corrections; stale conflicting line metadata must not override."
+      ]
+    },
+    {
+      "sample_id": "C40280",
+      "wgs_ids": [
+        "WGS_18"
+      ],
+      "species_code": "C",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "C40280L"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 818
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "H28126",
+      "wgs_ids": [
+        "WGS_20"
+      ],
+      "species_code": "H",
+      "reported_sex": "male",
+      "full_line_ids": [
+        "H28126B"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 819
+      },
+      "notes": [
+        "Male confirmed in newer user/project corrections; stale conflicting line metadata must not override."
+      ]
+    },
+    {
+      "sample_id": "CongoA4B",
+      "wgs_ids": [
+        "WGS_22"
+      ],
+      "species_code": "B",
+      "reported_sex": "male",
+      "full_line_ids": [
+        "CongoA4B"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 820
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "C8861",
+      "wgs_ids": [
+        "WGS_24"
+      ],
+      "species_code": "C",
+      "reported_sex": "male",
+      "full_line_ids": [
+        "C8861G"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 821
+      },
+      "notes": [
+        "User reports platinum/long-read data available; exact platform, paths, library and assembly provenance not yet inventoried.",
+        "Selected by user as the human/chimp validation pair; retain accepted outputs for the cohort. Requires specimen/library reconciliation before launch."
+      ],
+      "planned_role": "cohort_validation_pair"
+    },
+    {
+      "sample_id": "C40670",
+      "wgs_ids": [
+        "WGS_25"
+      ],
+      "species_code": "C",
+      "reported_sex": "male",
+      "full_line_ids": [
+        "C40670B"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 822
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "H27322",
+      "wgs_ids": [
+        "WGS_26"
+      ],
+      "species_code": "H",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "H27322B"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 823
+      },
+      "notes": [
+        "Female confirmed in newer project corrections."
+      ]
+    },
+    {
+      "sample_id": "Chinobo-mCherry",
+      "wgs_ids": [
+        "WGS_27"
+      ],
+      "species_code": "Hy",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "Chinobo-mCherry"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 824
+      },
+      "notes": [
+        "Female chimp\u2013bonobo F1; CongoA4B is reported bonobo father, chimp parent absent. Hybrid-specific plan, not pure-species route."
+      ]
+    },
+    {
+      "sample_id": "C3651",
+      "wgs_ids": [
+        "WGS_29"
+      ],
+      "species_code": "C",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "C3651D"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 825
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "KOLF",
+      "wgs_ids": [
+        "WGS_30"
+      ],
+      "species_code": "H",
+      "reported_sex": "male",
+      "full_line_ids": [
+        "KOLF"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 826
+      },
+      "notes": [],
+      "historical_aliases": [
+        "KOLF2.1J"
+      ]
+    },
+    {
+      "sample_id": "H9",
+      "wgs_ids": [
+        "WGS_31"
+      ],
+      "species_code": "H",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "H9"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 827
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "C3649",
+      "wgs_ids": [
+        "WGS_32"
+      ],
+      "species_code": "C",
+      "reported_sex": "male",
+      "full_line_ids": [
+        "C3649B"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 828
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "JOS3C1",
+      "wgs_ids": [
+        "WGS_33"
+      ],
+      "species_code": "O",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "JOS3C1"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 829
+      },
+      "notes": [
+        "Species confirmed by user 14 November 2026 in updated native-reference registry, libfile_c57fb78db86081919de8929913d10e58; not Bornean orangutan.",
+        "User reports platinum/long-read data available; exact platform, paths, library and assembly provenance not yet inventoried."
+      ],
+      "species_detail": "Pongo abelii / Sumatran orangutan"
+    },
+    {
+      "sample_id": "H1",
+      "wgs_ids": [
+        "WGS_34"
+      ],
+      "species_code": "H",
+      "reported_sex": "male",
+      "full_line_ids": [
+        "H1"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 830
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "C3647",
+      "wgs_ids": [
+        "WGS_35"
+      ],
+      "species_code": "C",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "C3647-B1"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 831
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "C4933",
+      "wgs_ids": [
+        "WGS_36"
+      ],
+      "species_code": "C",
+      "reported_sex": "female",
+      "full_line_ids": [
+        "4933F"
+      ],
+      "sequencing_scope": "historical_WGS_table",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "line": 832
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "H20682",
+      "wgs_ids": [],
+      "species_code": "H",
+      "reported_sex": "female",
+      "full_line_ids": [],
+      "sequencing_scope": "conversion_only_WGS_mapping_missing",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "section": "8.2 additional identities; convert_extra for H20682"
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "C4955",
+      "wgs_ids": [],
+      "species_code": "C",
+      "reported_sex": "male",
+      "full_line_ids": [],
+      "sequencing_scope": "conversion_and_additional_WGS_narrative",
+      "disposition": "exclude_by_newer_user_correction_unless_resolved",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "section": "8.2 additional identities; convert_extra for H20682"
+      },
+      "notes": [
+        "Newer conversation explicitly identifies 6007/4955 as phantom/absent; historical workbook/table is not launch authorization."
+      ]
+    },
+    {
+      "sample_id": "Chinobo-mNeon",
+      "wgs_ids": [],
+      "species_code": "Hy",
+      "reported_sex": "female",
+      "full_line_ids": [],
+      "sequencing_scope": "conversion_and_additional_WGS_narrative",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "section": "8.2 additional identities; convert_extra for H20682"
+      },
+      "notes": [
+        "Reporter subline sharing Chinobo biological background, not automatically independent donor; do not automatically combine libraries/cultures."
+      ]
+    },
+    {
+      "sample_id": "H24759",
+      "wgs_ids": [],
+      "species_code": "H",
+      "reported_sex": null,
+      "full_line_ids": [],
+      "sequencing_scope": "additional_WGS_narrative",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "section": "8.2 additional identities; convert_extra for H20682"
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "JW-Macaque",
+      "wgs_ids": [],
+      "species_code": "macaque",
+      "reported_sex": null,
+      "full_line_ids": [],
+      "sequencing_scope": "additional_WGS_narrative",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "section": "8.2 additional identities; convert_extra for H20682"
+      },
+      "notes": []
+    },
+    {
+      "sample_id": "20961P15_6_12_2023",
+      "wgs_ids": [],
+      "species_code": "H",
+      "reported_sex": null,
+      "full_line_ids": [],
+      "sequencing_scope": "additional_WGS_narrative",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "section": "8.2 additional identities; convert_extra for H20682"
+      },
+      "notes": [
+        "Possible same-donor derived culture from name; verify biological identity/library provenance before merging or counting as independent donor."
+      ],
+      "possible_background_id": "H20961"
+    },
+    {
+      "sample_id": "8861_TF2_oNGN2",
+      "wgs_ids": [],
+      "species_code": "C",
+      "reported_sex": null,
+      "full_line_ids": [],
+      "sequencing_scope": "additional_WGS_narrative",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "section": "8.2 additional identities; convert_extra for H20682"
+      },
+      "notes": [
+        "Possible same-donor derived culture from name; verify biological identity/library provenance before merging or counting as independent donor."
+      ],
+      "possible_background_id": "C8861"
+    },
+    {
+      "sample_id": "20961_TF2_oNGN2",
+      "wgs_ids": [],
+      "species_code": "H",
+      "reported_sex": null,
+      "full_line_ids": [],
+      "sequencing_scope": "additional_WGS_narrative",
+      "disposition": "candidate_requires_inventory",
+      "source": {
+        "file": "/workspace/scratch/0a07d8024739/project_sources/04-04-04-Tet_2025_Library_Sequencing_and_Metrics_FINAL_20260915-2-.md",
+        "section": "8.2 additional identities; convert_extra for H20682"
+      },
+      "notes": [
+        "Possible same-donor derived culture from name; verify biological identity/library provenance before merging or counting as independent donor."
+      ],
+      "possible_background_id": "H20961"
+    }
+  ],
+  "excluded_sample_ids": [
+    "WGS_2"
+  ],
+  "validation_sample_ids": [
+    "H20961",
+    "C8861"
+  ]
+}

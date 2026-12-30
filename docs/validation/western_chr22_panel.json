@@ -1,0 +1,66 @@
+{
+  "schema": "chimp_population_panel_v1",
+  "species": "chimp",
+  "assembly": "GCA_028858775.2",
+  "assembly_name": "NHGRI_mPanTro3-v2.0_pri",
+  "samples": [
+    "Alice",
+    "Annie",
+    "Berta",
+    "Bosco",
+    "Cindy_verus",
+    "Clint",
+    "Jimmie",
+    "Koby",
+    "Linda",
+    "Mike",
+    "SeppToni"
+  ],
+  "sample_population": {
+    "Alice": "western_chimpanzee",
+    "Annie": "western_chimpanzee",
+    "Berta": "western_chimpanzee",
+    "Bosco": "western_chimpanzee",
+    "Cindy_verus": "western_chimpanzee",
+    "Clint": "western_chimpanzee",
+    "Jimmie": "western_chimpanzee",
+    "Koby": "western_chimpanzee",
+    "Linda": "western_chimpanzee",
+    "Mike": "western_chimpanzee",
+    "SeppToni": "western_chimpanzee"
+  },
+  "selected_population": "western_chimpanzee",
+  "contigs": {
+    "CM054456.2": 51350302
+  },
+  "records": 94049,
+  "polymorphic_records": 94049,
+  "filters": {
+    "input_records": 172220,
+    "excluded_outside_accessibility_mask": 74527,
+    "excluded_ambiguous_position_records": 2072,
+    "retained": 94049,
+    "excluded_monomorphic": 1572
+  },
+  "accessibility_mask": "scripts/wgs_phasing/resources/chimp_accessibility/chr22_hap1_hsa21.bed.gz",
+  "accessibility_policy": "Keep released positive-mask intervals; drop every repeated position and monomorphic marker",
+  "accessibility_release_note": "Current released-mask filtering does not reproduce every final-site count in Supplementary Table VII.29; this product records its actual masks and filters",
+  "source_contig": "chr22_hap1_hsa21",
+  "coordinate_transform": "contig rename only; positions and alleles unchanged",
+  "construction": "released_subspecies_panel",
+  "missing_policy": "No missing-to-reference fill; all phased reference genotypes are called and diploid",
+  "map_policy": "constant_1cM_per_Mb",
+  "genetic_map": "genetic_map.txt",
+  "map_interpretation": "Constant 1 cM/Mb modeling assumption, matching the released analysis approach; not an empirical chimp recombination map",
+  "source_publication": "https://doi.org/10.1038/s41586-025-08816-3",
+  "source_files": [
+    "mPanTro3_v2.0.pri.western_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz"
+  ],
+  "source_phasing": "beagle.22Jul22.46e.jar",
+  "panel_file": "panel.bcf",
+  "limitations": [
+    "Autosomal biallelic SNP reference only",
+    "Population phase is inferred, not a measured truth set",
+    "Distinct subspecies panels omit different sites; absence is not a reference genotype"
+  ]
+}

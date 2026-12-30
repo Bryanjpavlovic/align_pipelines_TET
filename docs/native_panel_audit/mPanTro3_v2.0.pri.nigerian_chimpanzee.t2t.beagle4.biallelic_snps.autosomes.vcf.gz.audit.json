@@ -1,0 +1,53 @@
+{
+  "file": "/workspace/scratch/0a07d8024739/chimp_panel_research/native/mPanTro3_v2.0.pri.nigerian_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+  "n_samples": 9,
+  "samples": [
+    "Akwaya-Jean",
+    "Banyo",
+    "Basho",
+    "Damian",
+    "Julie_LWC21",
+    "Kopongo",
+    "Koto",
+    "Paquita",
+    "Tobi"
+  ],
+  "counts": {
+    "records": 15563948,
+    "nonincreasing_or_duplicate_positions": 44014
+  },
+  "chromosome_record_counts": {
+    "chr10_hap1_hsa12": 727260,
+    "chr11_hap1_hsa9": 680098,
+    "chr12_hap1_hsa2a": 631819,
+    "chr13_hap1_hsa2b": 737446,
+    "chr14_hap1_hsa13": 586798,
+    "chr15_hap1_hsa14": 494359,
+    "chr16_hap1_hsa15": 489277,
+    "chr17_hap1_hsa18": 440025,
+    "chr18_hap1_hsa16": 482135,
+    "chr19_hap1_hsa17": 458011,
+    "chr1_hap1_hsa1": 1182879,
+    "chr20_hap1_hsa19": 339109,
+    "chr21_hap1_hsa20": 376972,
+    "chr22_hap1_hsa21": 240900,
+    "chr23_hap1_hsa22": 217355,
+    "chr2_hap1_hsa3": 1128802,
+    "chr3_hap1_hsa4": 1134793,
+    "chr4_hap1_hsa5": 1002199,
+    "chr5_hap1_hsa6": 956709,
+    "chr6_hap1_hsa7": 896328,
+    "chr7_hap1_hsa8": 850307,
+    "chr8_hap1_hsa10": 776888,
+    "chr9_hap1_hsa11": 733479
+  },
+  "filter_counts": {
+    "PASS": 15563948
+  },
+  "genotypes": {
+    "0|1": 16942911,
+    "0|0": 78016546,
+    "1|0": 16922597,
+    "1|1": 28193478
+  }
+}

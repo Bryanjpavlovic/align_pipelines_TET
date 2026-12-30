@@ -1,0 +1,63 @@
+{
+  "file": "/workspace/scratch/0a07d8024739/chimp_panel_research/native/mPanTro3_v2.0.pri.eastern_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+  "n_samples": 19,
+  "samples": [
+    "Andromeda",
+    "Athanga",
+    "Bihati",
+    "Bwambale",
+    "Cindy_schwein",
+    "Cleo",
+    "Coco",
+    "Frederike",
+    "Harriet",
+    "Ikuru",
+    "Kidongo",
+    "Maya",
+    "Mgbadolite",
+    "Nakuu",
+    "Padda",
+    "Tongo",
+    "Trixie",
+    "Vincent",
+    "Washu"
+  ],
+  "counts": {
+    "records": 22843801,
+    "nonincreasing_or_duplicate_positions": 113865
+  },
+  "chromosome_record_counts": {
+    "chr10_hap1_hsa12": 1065544,
+    "chr11_hap1_hsa9": 994485,
+    "chr12_hap1_hsa2a": 943401,
+    "chr13_hap1_hsa2b": 1061195,
+    "chr14_hap1_hsa13": 906664,
+    "chr15_hap1_hsa14": 734337,
+    "chr16_hap1_hsa15": 727241,
+    "chr17_hap1_hsa18": 638720,
+    "chr18_hap1_hsa16": 699611,
+    "chr19_hap1_hsa17": 655898,
+    "chr1_hap1_hsa1": 1751284,
+    "chr20_hap1_hsa19": 510830,
+    "chr21_hap1_hsa20": 565528,
+    "chr22_hap1_hsa21": 390573,
+    "chr23_hap1_hsa22": 340024,
+    "chr2_hap1_hsa3": 1611105,
+    "chr3_hap1_hsa4": 1614804,
+    "chr4_hap1_hsa5": 1447257,
+    "chr5_hap1_hsa6": 1401535,
+    "chr6_hap1_hsa7": 1359961,
+    "chr7_hap1_hsa8": 1246878,
+    "chr8_hap1_hsa10": 1097418,
+    "chr9_hap1_hsa11": 1079508
+  },
+  "filter_counts": {
+    "PASS": 22843801
+  },
+  "genotypes": {
+    "0|0": 273568187,
+    "0|1": 44437434,
+    "1|0": 44362604,
+    "1|1": 71663994
+  }
+}

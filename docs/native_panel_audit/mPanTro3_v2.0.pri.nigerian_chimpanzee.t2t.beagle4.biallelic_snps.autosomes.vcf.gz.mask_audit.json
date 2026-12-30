@@ -1,0 +1,159 @@
+{
+  "file": "/workspace/scratch/0a07d8024739/chimp_panel_research/native/mPanTro3_v2.0.pri.nigerian_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+  "mask_bed": "/workspace/scratch/0a07d8024739/chimp_panel_research/alternatives/mPanTro3_v2.0.accessibility_mask.bed",
+  "counts": {
+    "outside_mask": 2881187,
+    "total_records": 15563948,
+    "outside_mask_unique_polymorphic": 2615432,
+    "outside_mask_monomorphic": 239170,
+    "inside_mask": 12682761,
+    "inside_mask_unique_polymorphic": 11550753,
+    "inside_mask_monomorphic": 1070673,
+    "outside_mask_all_records_at_duplicate_position": 26585,
+    "outside_mask_duplicate_positions": 13263,
+    "inside_mask_all_records_at_duplicate_position": 61335,
+    "inside_mask_duplicate_positions": 30643
+  },
+  "duplicate_examples": [
+    [
+      "chr10_hap1_hsa12",
+      217166,
+      [
+        [
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "T"
+        ]
+      ]
+    ],
+    [
+      "chr10_hap1_hsa12",
+      218629,
+      [
+        [
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "G"
+        ]
+      ]
+    ],
+    [
+      "chr10_hap1_hsa12",
+      219301,
+      [
+        [
+          "T",
+          "A"
+        ],
+        [
+          "T",
+          "G"
+        ]
+      ]
+    ],
+    [
+      "chr10_hap1_hsa12",
+      222031,
+      [
+        [
+          "G",
+          "C"
+        ],
+        [
+          "G",
+          "T"
+        ]
+      ]
+    ],
+    [
+      "chr10_hap1_hsa12",
+      1196466,
+      [
+        [
+          "G",
+          "A"
+        ],
+        [
+          "G",
+          "C"
+        ]
+      ]
+    ],
+    [
+      "chr10_hap1_hsa12",
+      1197329,
+      [
+        [
+          "C",
+          "A"
+        ],
+        [
+          "C",
+          "G"
+        ]
+      ]
+    ],
+    [
+      "chr10_hap1_hsa12",
+      1204641,
+      [
+        [
+          "G",
+          "A"
+        ],
+        [
+          "G",
+          "C"
+        ]
+      ]
+    ],
+    [
+      "chr10_hap1_hsa12",
+      1284056,
+      [
+        [
+          "T",
+          "A"
+        ],
+        [
+          "T",
+          "G"
+        ]
+      ]
+    ],
+    [
+      "chr10_hap1_hsa12",
+      1284933,
+      [
+        [
+          "C",
+          "G"
+        ],
+        [
+          "C",
+          "T"
+        ]
+      ]
+    ],
+    [
+      "chr10_hap1_hsa12",
+      1968611,
+      [
+        [
+          "C",
+          "G"
+        ],
+        [
+          "C",
+          "T"
+        ]
+      ]
+    ]
+  ]
+}

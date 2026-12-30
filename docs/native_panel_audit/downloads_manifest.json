@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://genomeark.s3.amazonaws.com/species/Pan_troglodytes/mPanTro3/assembly_curated/variants/mPanTro3_v2.0.pri.central_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+    "name": "mPanTro3_v2.0.pri.central_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+    "bytes": 384727138,
+    "etag": "\"4019f25b7d7796190b73d9295a1fcd86-46\"",
+    "sha256": "e22fa465ff5fed1f3e04aa98cc5df4619a8aabb438b1894570229b8723ca5076",
+    "md5": "c20e760783bdc085c7a19d728982e3af",
+    "local_path": "/workspace/scratch/0a07d8024739/chimp_panel_research/native/mPanTro3_v2.0.pri.central_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz"
+  },
+  {
+    "url": "https://genomeark.s3.amazonaws.com/species/Pan_troglodytes/mPanTro3/assembly_curated/variants/mPanTro3_v2.0.pri.central_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi",
+    "name": "mPanTro3_v2.0.pri.central_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi",
+    "bytes": 2022456,
+    "etag": "\"6e0e941491de52b3bcf65e6fe78139f7\"",
+    "sha256": "8c7763abf5ed958255853e08c003d6ce1473a161c0f00213b2eb800cf05eb19b",
+    "md5": "6e0e941491de52b3bcf65e6fe78139f7",
+    "local_path": "/workspace/scratch/0a07d8024739/chimp_panel_research/native/mPanTro3_v2.0.pri.central_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi"
+  },
+  {
+    "url": "https://genomeark.s3.amazonaws.com/species/Pan_troglodytes/mPanTro3/assembly_curated/variants/mPanTro3_v2.0.pri.eastern_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+    "name": "mPanTro3_v2.0.pri.eastern_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+    "bytes": 280667836,
+    "etag": "\"67764385e4690ffd61d3ea5f583e0559-34\"",
+    "sha256": "00274145c863dff470aedb2373e03a58ef45a1f2ca4a3c26d1a46f65c193584c",
+    "md5": "2c4f1bae5e340a30f58c6c7a3d6edb92",
+    "local_path": "/workspace/scratch/0a07d8024739/chimp_panel_research/native/mPanTro3_v2.0.pri.eastern_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz"
+  },
+  {
+    "url": "https://genomeark.s3.amazonaws.com/species/Pan_troglodytes/mPanTro3/assembly_curated/variants/mPanTro3_v2.0.pri.eastern_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi",
+    "name": "mPanTro3_v2.0.pri.eastern_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi",
+    "bytes": 1919951,
+    "etag": "\"11aa3403bb103047696fcdc8aeb0d1dc\"",
+    "sha256": "2c3f970d5bc69fb1dba82839367773e7dd6d61b51c4f2fdc2cebc7640d76175f",
+    "md5": "11aa3403bb103047696fcdc8aeb0d1dc",
+    "local_path": "/workspace/scratch/0a07d8024739/chimp_panel_research/native/mPanTro3_v2.0.pri.eastern_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi"
+  },
+  {
+    "url": "https://genomeark.s3.amazonaws.com/species/Pan_troglodytes/mPanTro3/assembly_curated/variants/mPanTro3_v2.0.pri.nigerian_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+    "name": "mPanTro3_v2.0.pri.nigerian_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+    "bytes": 146063626,
+    "etag": "\"3bd520497ba9cf5c549cb2eeeece8091-18\"",
+    "sha256": "4d24d9e3b44c741fc6acaf835eb3b80ac247e62288450a0913b25ebf8ff66ce9",
+    "md5": "d4cae8b3a470e056dd58fa0d89414850",
+    "local_path": "/workspace/scratch/0a07d8024739/chimp_panel_research/native/mPanTro3_v2.0.pri.nigerian_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz"
+  },
+  {
+    "url": "https://genomeark.s3.amazonaws.com/species/Pan_troglodytes/mPanTro3/assembly_curated/variants/mPanTro3_v2.0.pri.nigerian_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi",
+    "name": "mPanTro3_v2.0.pri.nigerian_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi",
+    "bytes": 1726974,
+    "etag": "\"12260d03827374b63e5f1bafc2783006\"",
+    "sha256": "1cc26b9aff371fb1ed691d32fe038c57608d80a4c5faf5267f10a39374e9e51b",
+    "md5": "12260d03827374b63e5f1bafc2783006",
+    "local_path": "/workspace/scratch/0a07d8024739/chimp_panel_research/native/mPanTro3_v2.0.pri.nigerian_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi"
+  },
+  {
+    "url": "https://genomeark.s3.amazonaws.com/species/Pan_troglodytes/mPanTro3/assembly_curated/variants/mPanTro3_v2.0.pri.western_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+    "name": "mPanTro3_v2.0.pri.western_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+    "bytes": 93511698,
+    "etag": "\"19c9c232ae413555256083b6b798fc0b-12\"",
+    "sha256": "14b2f676538e0ce931ba985f31c43620cfcfeaf065db7085da7df87dec243220",
+    "md5": "4501b07b3ec267fe102b9dc651bf108b",
+    "local_path": "/workspace/scratch/0a07d8024739/chimp_panel_research/native/mPanTro3_v2.0.pri.western_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz"
+  },
+  {
+    "url": "https://genomeark.s3.amazonaws.com/species/Pan_troglodytes/mPanTro3/assembly_curated/variants/mPanTro3_v2.0.pri.western_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi",
+    "name": "mPanTro3_v2.0.pri.western_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi",
+    "bytes": 1696279,
+    "etag": "\"b6a1c80b31e1fc4dae28cea8e197c36e\"",
+    "sha256": "01e74c911da59d4f4b693f9ec41eb405c1365422736b30671c0b8690c3472868",
+    "md5": "b6a1c80b31e1fc4dae28cea8e197c36e",
+    "local_path": "/workspace/scratch/0a07d8024739/chimp_panel_research/native/mPanTro3_v2.0.pri.western_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz.tbi"
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "file": "/workspace/scratch/0a07d8024739/chimp_panel_research/native/mPanTro3_v2.0.pri.central_chimpanzee.t2t.beagle4.biallelic_snps.autosomes.vcf.gz",
+  "n_samples": 18,
+  "samples": [
+    "Alfred",
+    "Blanquita",
+    "Brigitta",
+    "Cindy_troglodytes",
+    "Clara",
+    "Doris",
+    "Gamin",
+    "Julie_A959",
+    "Lara",
+    "Luky",
+    "Marlin",
+    "Mirinda",
+    "Negrita",
+    "Noemie",
+    "Tibe",
+    "Ula",
+    "Vaillant",
+    "Yogui"
+  ],
+  "counts": {
+    "records": 31719812,
+    "nonincreasing_or_duplicate_positions": 193718
+  },
+  "chromosome_record_counts": {
+    "chr10_hap1_hsa12": 1487892,
+    "chr11_hap1_hsa9": 1396717,
+    "chr12_hap1_hsa2a": 1272079,
+    "chr13_hap1_hsa2b": 1467752,
+    "chr14_hap1_hsa13": 1245290,
+    "chr15_hap1_hsa14": 1019825,
+    "chr16_hap1_hsa15": 992884,
+    "chr17_hap1_hsa18": 904021,
+    "chr18_hap1_hsa16": 983967,
+    "chr19_hap1_hsa17": 900374,
+    "chr1_hap1_hsa1": 2445538,
+    "chr20_hap1_hsa19": 691650,
+    "chr21_hap1_hsa20": 769897,
+    "chr22_hap1_hsa21": 520090,
+    "chr23_hap1_hsa22": 460680,
+    "chr2_hap1_hsa3": 2231784,
+    "chr3_hap1_hsa4": 2286811,
+    "chr4_hap1_hsa5": 2027862,
+    "chr5_hap1_hsa6": 1954425,
+    "chr6_hap1_hsa7": 1884630,
+    "chr7_hap1_hsa8": 1742605,
+    "chr8_hap1_hsa10": 1537727,
+    "chr9_hap1_hsa11": 1495312
+  },
+  "filter_counts": {
+    "PASS": 31719812
+  },
+  "genotypes": {
+    "0|0": 408472708,
+    "1|0": 50215861,
+    "0|1": 50289903,
+    "1|1": 61978144
+  }
+}

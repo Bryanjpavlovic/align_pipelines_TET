@@ -1,0 +1,127 @@
+{
+  "chr1_hap1_hsa1": {
+    "graph_contig": "CM054434.2",
+    "length": 231299448,
+    "role": "1"
+  },
+  "chr2_hap1_hsa3": {
+    "graph_contig": "CM068905.1",
+    "length": 201579334,
+    "role": "2"
+  },
+  "chr3_hap1_hsa4": {
+    "graph_contig": "CM054437.2",
+    "length": 191670129,
+    "role": "3"
+  },
+  "chr4_hap1_hsa5": {
+    "graph_contig": "CM054438.2",
+    "length": 178964043,
+    "role": "4"
+  },
+  "chr5_hap1_hsa6": {
+    "graph_contig": "CM054439.2",
+    "length": 183320697,
+    "role": "5"
+  },
+  "chr6_hap1_hsa7": {
+    "graph_contig": "CM054440.2",
+    "length": 174648847,
+    "role": "6"
+  },
+  "chr7_hap1_hsa8": {
+    "graph_contig": "CM054441.2",
+    "length": 155691389,
+    "role": "7"
+  },
+  "chr8_hap1_hsa10": {
+    "graph_contig": "CM054442.2",
+    "length": 146288486,
+    "role": "8"
+  },
+  "chr9_hap1_hsa11": {
+    "graph_contig": "CM054443.2",
+    "length": 136991367,
+    "role": "9"
+  },
+  "chr10_hap1_hsa12": {
+    "graph_contig": "CM054444.2",
+    "length": 140160335,
+    "role": "10"
+  },
+  "chr11_hap1_hsa9": {
+    "graph_contig": "CM054445.2",
+    "length": 118863153,
+    "role": "11"
+  },
+  "chr12_hap1_hsa2a": {
+    "graph_contig": "CM054446.2",
+    "length": 122853238,
+    "role": "12"
+  },
+  "chr13_hap1_hsa2b": {
+    "graph_contig": "CM054447.2",
+    "length": 144476839,
+    "role": "13"
+  },
+  "chr14_hap1_hsa13": {
+    "graph_contig": "CM054448.2",
+    "length": 120149342,
+    "role": "14"
+  },
+  "chr15_hap1_hsa14": {
+    "graph_contig": "CM054449.2",
+    "length": 104701121,
+    "role": "15"
+  },
+  "chr16_hap1_hsa15": {
+    "graph_contig": "CM054450.2",
+    "length": 93846347,
+    "role": "16"
+  },
+  "chr17_hap1_hsa18": {
+    "graph_contig": "CM054451.2",
+    "length": 90695042,
+    "role": "17"
+  },
+  "chr18_hap1_hsa16": {
+    "graph_contig": "CM054452.2",
+    "length": 94528409,
+    "role": "18"
+  },
+  "chr19_hap1_hsa17": {
+    "graph_contig": "CM054453.2",
+    "length": 99595324,
+    "role": "19"
+  },
+  "chr20_hap1_hsa19": {
+    "graph_contig": "CM054454.2",
+    "length": 68087067,
+    "role": "20"
+  },
+  "chr21_hap1_hsa20": {
+    "graph_contig": "CM054455.2",
+    "length": 78115444,
+    "role": "21"
+  },
+  "chr22_hap1_hsa21": {
+    "graph_contig": "CM054456.2",
+    "length": 51350302,
+    "role": "22"
+  },
+  "chr23_hap1_hsa22": {
+    "graph_contig": "CM068906.1",
+    "length": 59520411,
+    "role": "23"
+  },
+  "chrX_hap1_hsaX": {
+    "graph_contig": "CM054457.2",
+    "length": 153896354,
+    "role": "X"
+  },
+  "chrY_hap2_hsaY": {
+    "graph_contig": "CM054458.2",
+    "length": 36447294,
+    "role": "Y"
+  }
+}

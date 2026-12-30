@@ -1,0 +1,1224 @@
+{
+  "schema": "wgs_cohort_source_libraries_v1",
+  "status": "METADATA_RESOLVED_IN_PART_NOT_A_PRODUCTION_LAUNCH_CONFIG",
+  "validation_sample_ids": [
+    "H20961",
+    "C8861"
+  ],
+  "excluded_sample_ids": [
+    "WGS_2"
+  ],
+  "source_workbook": {
+    "file": "WGS_LineInfo.xlsx",
+    "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+    "sheet": "Sheet1"
+  },
+  "library_grouping_basis": "User: each source line has one physical library sequenced multiple times. Preserve distinct workbook library IDs when combining Chinobo reporters.",
+  "source_libraries": [
+    {
+      "source_sample_id": "C3624",
+      "output_sample_id": "C3624",
+      "wgs_id": "WGS_15",
+      "cell_line_id": "3624K",
+      "physical_library_id": "3624",
+      "adapter_well": "G10",
+      "reported_species_sex": "CM",
+      "reported_sex": "male",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 2,
+        "original_fields": {
+          "WGS": "WGS15",
+          "WGS_Filename": "WGS_15",
+          "CellLineID": "3624K",
+          "VCF_ID": "C3624",
+          "Library": "3624",
+          "Adapter_ Well": "G10",
+          "spsx": "CM"
+        }
+      }
+    },
+    {
+      "source_sample_id": "C3647",
+      "output_sample_id": "C3647",
+      "wgs_id": "WGS_35",
+      "cell_line_id": "3647-B1",
+      "physical_library_id": "3647",
+      "adapter_well": "F11",
+      "reported_species_sex": "CF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 3,
+        "original_fields": {
+          "WGS": "WGS35",
+          "WGS_Filename": "WGS_35",
+          "CellLineID": "3647-B1",
+          "VCF_ID": "C3647",
+          "Library": "3647",
+          "Adapter_ Well": "F11",
+          "spsx": "CF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "C3649",
+      "output_sample_id": "C3649",
+      "wgs_id": "WGS_32",
+      "cell_line_id": "3649B",
+      "physical_library_id": "3649",
+      "adapter_well": "C11",
+      "reported_species_sex": "CM",
+      "reported_sex": "male",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 4,
+        "original_fields": {
+          "WGS": "WGS32",
+          "WGS_Filename": "WGS_32",
+          "CellLineID": "3649B",
+          "VCF_ID": "C3649",
+          "Library": "3649",
+          "Adapter_ Well": "C11",
+          "spsx": "CM"
+        }
+      }
+    },
+    {
+      "source_sample_id": "C3651",
+      "output_sample_id": "C3651",
+      "wgs_id": "WGS_29",
+      "cell_line_id": "3651",
+      "physical_library_id": "3651",
+      "adapter_well": "C5",
+      "reported_species_sex": "CF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 5,
+        "original_fields": {
+          "WGS": "WGS29",
+          "WGS_Filename": "WGS_29",
+          "CellLineID": "3651",
+          "VCF_ID": "C3651",
+          "Library": "3651",
+          "Adapter_ Well": "C5",
+          "spsx": "CF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "C4933",
+      "output_sample_id": "C4933",
+      "wgs_id": "WGS_36",
+      "cell_line_id": "4933",
+      "physical_library_id": "4933",
+      "adapter_well": "G11",
+      "reported_species_sex": "CF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 6,
+        "original_fields": {
+          "WGS": "WGS36",
+          "WGS_Filename": "WGS_36",
+          "CellLineID": "4933",
+          "VCF_ID": "C4933",
+          "Library": "4933",
+          "Adapter_ Well": "G11",
+          "spsx": "CF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "C4955",
+      "output_sample_id": "C4955",
+      "wgs_id": "WGS_43",
+      "cell_line_id": "4955D",
+      "physical_library_id": "4955",
+      "adapter_well": "G8",
+      "reported_species_sex": "CM",
+      "reported_sex": "male",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "review_prior_exclusion_conflict",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 7,
+        "original_fields": {
+          "WGS": "WGS43",
+          "WGS_Filename": "WGS_43",
+          "CellLineID": "4955D",
+          "VCF_ID": "C4955",
+          "Library": "4955",
+          "Adapter_ Well": "G8",
+          "spsx": "CM"
+        }
+      }
+    },
+    {
+      "source_sample_id": "C6007",
+      "output_sample_id": "C6007",
+      "wgs_id": "WGS_1",
+      "cell_line_id": "6007B",
+      "physical_library_id": "6007",
+      "adapter_well": "A9",
+      "reported_species_sex": "CM",
+      "reported_sex": "male",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "review_prior_exclusion_conflict",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 8,
+        "original_fields": {
+          "WGS": "WGS1",
+          "WGS_Filename": "WGS_1",
+          "CellLineID": "6007B",
+          "VCF_ID": "C6007",
+          "Library": "6007",
+          "Adapter_ Well": "A9",
+          "spsx": "CM"
+        }
+      }
+    },
+    {
+      "source_sample_id": "C8861",
+      "output_sample_id": "C8861",
+      "wgs_id": "WGS_24",
+      "cell_line_id": "8861",
+      "physical_library_id": "8861",
+      "adapter_well": "F9",
+      "reported_species_sex": "CM",
+      "reported_sex": "male",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 9,
+        "original_fields": {
+          "WGS": "WGS24",
+          "WGS_Filename": "WGS_24",
+          "CellLineID": "8861",
+          "VCF_ID": "C8861",
+          "Library": "8861",
+          "Adapter_ Well": "F9",
+          "spsx": "CM"
+        }
+      }
+    },
+    {
+      "source_sample_id": "H20157",
+      "output_sample_id": "H20157",
+      "wgs_id": "WGS_7",
+      "cell_line_id": "20157D",
+      "physical_library_id": "20157",
+      "adapter_well": "G9",
+      "reported_species_sex": "HF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 10,
+        "original_fields": {
+          "WGS": "WGS7",
+          "WGS_Filename": "WGS_7",
+          "CellLineID": "20157D",
+          "VCF_ID": "H20157",
+          "Library": "20157",
+          "Adapter_ Well": "G9",
+          "spsx": "HF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "H20682",
+      "output_sample_id": "H20682",
+      "wgs_id": "WGS_19",
+      "cell_line_id": "20682I",
+      "physical_library_id": "20682",
+      "adapter_well": "C3",
+      "reported_species_sex": "HF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 11,
+        "original_fields": {
+          "WGS": "WGS19",
+          "WGS_Filename": "WGS_19",
+          "CellLineID": "20682I",
+          "VCF_ID": "H20682",
+          "Library": "20682",
+          "Adapter_ Well": "C3",
+          "spsx": "HF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "H20961",
+      "output_sample_id": "H20961",
+      "wgs_id": "WGS_10",
+      "cell_line_id": "20961B",
+      "physical_library_id": "20961",
+      "adapter_well": "B10",
+      "reported_species_sex": "HM",
+      "reported_sex": "male",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 12,
+        "original_fields": {
+          "WGS": "WGS10",
+          "WGS_Filename": "WGS_10",
+          "CellLineID": "20961B",
+          "VCF_ID": "H20961",
+          "Library": "20961",
+          "Adapter_ Well": "B10",
+          "spsx": "HM"
+        }
+      }
+    },
+    {
+      "source_sample_id": "H21194",
+      "output_sample_id": "H21194",
+      "wgs_id": "WGS_8",
+      "cell_line_id": "21194I",
+      "physical_library_id": "21194",
+      "adapter_well": "H9",
+      "reported_species_sex": "HF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 13,
+        "original_fields": {
+          "WGS": "WGS8",
+          "WGS_Filename": "WGS_8",
+          "CellLineID": "21194I",
+          "VCF_ID": "H21194",
+          "Library": "21194",
+          "Adapter_ Well": "H9",
+          "spsx": "HF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "H21792",
+      "output_sample_id": "H21792",
+      "wgs_id": "WGS_11",
+      "cell_line_id": "21792A",
+      "physical_library_id": "21792",
+      "adapter_well": "C10",
+      "reported_species_sex": "HF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 14,
+        "original_fields": {
+          "WGS": "WGS11",
+          "WGS_Filename": "WGS_11",
+          "CellLineID": "21792A",
+          "VCF_ID": "H21792",
+          "Library": "21792",
+          "Adapter_ Well": "C10",
+          "spsx": "HF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "H23555",
+      "output_sample_id": "H23555",
+      "wgs_id": "WGS_17",
+      "cell_line_id": "23555A",
+      "physical_library_id": "23555",
+      "adapter_well": "C1",
+      "reported_species_sex": "HM",
+      "reported_sex": "male",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 15,
+        "original_fields": {
+          "WGS": "WGS17",
+          "WGS_Filename": "WGS_17",
+          "CellLineID": "23555A",
+          "VCF_ID": "H23555",
+          "Library": "23555",
+          "Adapter_ Well": "C1",
+          "spsx": "HM"
+        }
+      }
+    },
+    {
+      "source_sample_id": "H25576",
+      "output_sample_id": "H25576",
+      "wgs_id": "WGS_4",
+      "cell_line_id": "25576D",
+      "physical_library_id": "25576",
+      "adapter_well": "D9",
+      "reported_species_sex": "HM",
+      "reported_sex": "male",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 16,
+        "original_fields": {
+          "WGS": "WGS4",
+          "WGS_Filename": "WGS_4",
+          "CellLineID": "25576D",
+          "VCF_ID": "H25576",
+          "Library": "25576",
+          "Adapter_ Well": "D9",
+          "spsx": "HM"
+        }
+      }
+    },
+    {
+      "source_sample_id": "H27322",
+      "output_sample_id": "H27322",
+      "wgs_id": "WGS_26",
+      "cell_line_id": "27322",
+      "physical_library_id": "27322",
+      "adapter_well": "H10",
+      "reported_species_sex": "HF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 17,
+        "original_fields": {
+          "WGS": "WGS26",
+          "WGS_Filename": "WGS_26",
+          "CellLineID": "27322",
+          "VCF_ID": "H27322",
+          "Library": "27322",
+          "Adapter_ Well": "H10",
+          "spsx": "HF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "H28126",
+      "output_sample_id": "H28126",
+      "wgs_id": "WGS_20",
+      "cell_line_id": "28126B",
+      "physical_library_id": "28126",
+      "adapter_well": "C4",
+      "reported_species_sex": "HM",
+      "reported_sex": "male",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 18,
+        "original_fields": {
+          "WGS": "WGS20",
+          "WGS_Filename": "WGS_20",
+          "CellLineID": "28126B",
+          "VCF_ID": "H28126",
+          "Library": "28126",
+          "Adapter_ Well": "C4",
+          "spsx": "HM"
+        }
+      }
+    },
+    {
+      "source_sample_id": "H28834",
+      "output_sample_id": "H28834",
+      "wgs_id": "WGS_14",
+      "cell_line_id": "28834H",
+      "physical_library_id": "28834",
+      "adapter_well": "F10",
+      "reported_species_sex": "HF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 19,
+        "original_fields": {
+          "WGS": "WGS14",
+          "WGS_Filename": "WGS_14",
+          "CellLineID": "28834H",
+          "VCF_ID": "H28834",
+          "Library": "28834",
+          "Adapter_ Well": "F10",
+          "spsx": "HF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "H29089",
+      "output_sample_id": "H29089",
+      "wgs_id": "WGS_13",
+      "cell_line_id": "29089A",
+      "physical_library_id": "29089",
+      "adapter_well": "E10",
+      "reported_species_sex": "HF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 20,
+        "original_fields": {
+          "WGS": "WGS13",
+          "WGS_Filename": "WGS_13",
+          "CellLineID": "29089A",
+          "VCF_ID": "H29089",
+          "Library": "29089",
+          "Adapter_ Well": "E10",
+          "spsx": "HF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "C40210",
+      "output_sample_id": "C40210",
+      "wgs_id": "WGS_12",
+      "cell_line_id": "40210A",
+      "physical_library_id": "40210",
+      "adapter_well": "D10",
+      "reported_species_sex": "CF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 21,
+        "original_fields": {
+          "WGS": "WGS12",
+          "WGS_Filename": "WGS_12",
+          "CellLineID": "40210A",
+          "VCF_ID": "C40210",
+          "Library": "40210",
+          "Adapter_ Well": "D10",
+          "spsx": "CF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "C40280",
+      "output_sample_id": "C40280",
+      "wgs_id": "WGS_18",
+      "cell_line_id": "40280L",
+      "physical_library_id": "40280",
+      "adapter_well": "C2",
+      "reported_species_sex": "CF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 22,
+        "original_fields": {
+          "WGS": "WGS18",
+          "WGS_Filename": "WGS_18",
+          "CellLineID": "40280L",
+          "VCF_ID": "C40280",
+          "Library": "40280",
+          "Adapter_ Well": "C2",
+          "spsx": "CF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "C40670",
+      "output_sample_id": "C40670",
+      "wgs_id": "WGS_25",
+      "cell_line_id": "40670",
+      "physical_library_id": "40670",
+      "adapter_well": "A10",
+      "reported_species_sex": "CM",
+      "reported_sex": "male",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 23,
+        "original_fields": {
+          "WGS": "WGS25",
+          "WGS_Filename": "WGS_25",
+          "CellLineID": "40670",
+          "VCF_ID": "C40670",
+          "Library": "40670",
+          "Adapter_ Well": "A10",
+          "spsx": "CM"
+        }
+      }
+    },
+    {
+      "source_sample_id": "Chinobo-mCherry",
+      "output_sample_id": "Chinobo",
+      "wgs_id": "WGS_27",
+      "cell_line_id": "Chinobo-mCherry",
+      "physical_library_id": "ChinoboC",
+      "adapter_well": "C9",
+      "reported_species_sex": "HyF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 24,
+        "original_fields": {
+          "WGS": "WGS27",
+          "WGS_Filename": "WGS_27",
+          "CellLineID": "Chinobo-mCherry",
+          "VCF_ID": "Chinobo-mCherry",
+          "Library": "ChinoboC",
+          "Adapter_ Well": "C9",
+          "spsx": "HyF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "Chinobo-mNeon",
+      "output_sample_id": "Chinobo",
+      "wgs_id": "WGS_28",
+      "cell_line_id": "Chinobo-Mneon",
+      "physical_library_id": "Chinobo-mNeon",
+      "adapter_well": "C6",
+      "reported_species_sex": "HyF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 25,
+        "original_fields": {
+          "WGS": "WGS28",
+          "WGS_Filename": "WGS_28",
+          "CellLineID": "Chinobo-Mneon",
+          "VCF_ID": "Chinobo-mNeon",
+          "Library": "Chinobo-mNeon",
+          "Adapter_ Well": "C6",
+          "spsx": "HyF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "CongoA4B",
+      "output_sample_id": "CongoA4B",
+      "wgs_id": "WGS_22",
+      "cell_line_id": "CongoA4B-mNeon",
+      "physical_library_id": "CongoA4B",
+      "adapter_well": "E9",
+      "reported_species_sex": "BM",
+      "reported_sex": "male",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 26,
+        "original_fields": {
+          "WGS": "WGS22",
+          "WGS_Filename": "WGS_22",
+          "CellLineID": "CongoA4B-mNeon",
+          "VCF_ID": "CongoA4B",
+          "Library": "CongoA4B",
+          "Adapter_ Well": "E9",
+          "spsx": "BM"
+        }
+      }
+    },
+    {
+      "source_sample_id": "H1",
+      "output_sample_id": "H1",
+      "wgs_id": "WGS_34",
+      "cell_line_id": "H1",
+      "physical_library_id": "H1",
+      "adapter_well": "E11",
+      "reported_species_sex": "HM",
+      "reported_sex": "male",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 27,
+        "original_fields": {
+          "WGS": "WGS34",
+          "WGS_Filename": "WGS_34",
+          "CellLineID": "H1",
+          "VCF_ID": "H1",
+          "Library": "H1",
+          "Adapter_ Well": "E11",
+          "spsx": "HM"
+        }
+      }
+    },
+    {
+      "source_sample_id": "H9",
+      "output_sample_id": "H9",
+      "wgs_id": "WGS_31",
+      "cell_line_id": "H9-P39",
+      "physical_library_id": "H9",
+      "adapter_well": "B11",
+      "reported_species_sex": "HF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 28,
+        "original_fields": {
+          "WGS": "WGS31",
+          "WGS_Filename": "WGS_31",
+          "CellLineID": "H9-P39",
+          "VCF_ID": "H9",
+          "Library": "H9",
+          "Adapter_ Well": "B11",
+          "spsx": "HF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "JOS3C1",
+      "output_sample_id": "JOS3C1",
+      "wgs_id": "WGS_33",
+      "cell_line_id": "JOS",
+      "physical_library_id": "JOS3C1",
+      "adapter_well": "D11",
+      "reported_species_sex": "OF",
+      "reported_sex": "female",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 29,
+        "original_fields": {
+          "WGS": "WGS33",
+          "WGS_Filename": "WGS_33",
+          "CellLineID": "JOS",
+          "VCF_ID": "JOS3C1",
+          "Library": "JOS3C1",
+          "Adapter_ Well": "D11",
+          "spsx": "OF"
+        }
+      }
+    },
+    {
+      "source_sample_id": "KOLF",
+      "output_sample_id": "KOLF",
+      "wgs_id": "WGS_30",
+      "cell_line_id": "KOLF2.1J",
+      "physical_library_id": "KOLF",
+      "adapter_well": "A11",
+      "reported_species_sex": "HM",
+      "reported_sex": "male",
+      "library_prep_kit": null,
+      "adapter_kit": null,
+      "umi_mode": null,
+      "sequencing_runs_share_library": true,
+      "scope_status": "listed_in_current_workbook",
+      "source": {
+        "file": "WGS_LineInfo.xlsx",
+        "sha256": "19c8115caa68d8f5ede3595c9c61d50beccbadc0e2fc366525392cfbddda9d02",
+        "sheet": "Sheet1",
+        "row": 30,
+        "original_fields": {
+          "WGS": "WGS30",
+          "WGS_Filename": "WGS_30",
+          "CellLineID": "KOLF2.1J",
+          "VCF_ID": "KOLF",
+          "Library": "KOLF",
+          "Adapter_ Well": "A11",
+          "spsx": "HM"
+        }
+      }
+    }
+  ],
+  "analysis_samples": [
+    {
+      "sample_id": "C3624",
+      "source_sample_ids": [
+        "C3624"
+      ],
+      "physical_library_ids": [
+        "3624"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "C3647",
+      "source_sample_ids": [
+        "C3647"
+      ],
+      "physical_library_ids": [
+        "3647"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "C3649",
+      "source_sample_ids": [
+        "C3649"
+      ],
+      "physical_library_ids": [
+        "3649"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "C3651",
+      "source_sample_ids": [
+        "C3651"
+      ],
+      "physical_library_ids": [
+        "3651"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "C4933",
+      "source_sample_ids": [
+        "C4933"
+      ],
+      "physical_library_ids": [
+        "4933"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "C4955",
+      "source_sample_ids": [
+        "C4955"
+      ],
+      "physical_library_ids": [
+        "4955"
+      ],
+      "scope_status": "review_prior_exclusion_conflict"
+    },
+    {
+      "sample_id": "C6007",
+      "source_sample_ids": [
+        "C6007"
+      ],
+      "physical_library_ids": [
+        "6007"
+      ],
+      "scope_status": "review_prior_exclusion_conflict"
+    },
+    {
+      "sample_id": "C8861",
+      "source_sample_ids": [
+        "C8861"
+      ],
+      "physical_library_ids": [
+        "8861"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "H20157",
+      "source_sample_ids": [
+        "H20157"
+      ],
+      "physical_library_ids": [
+        "20157"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "H20682",
+      "source_sample_ids": [
+        "H20682"
+      ],
+      "physical_library_ids": [
+        "20682"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "H20961",
+      "source_sample_ids": [
+        "H20961"
+      ],
+      "physical_library_ids": [
+        "20961"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "H21194",
+      "source_sample_ids": [
+        "H21194"
+      ],
+      "physical_library_ids": [
+        "21194"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "H21792",
+      "source_sample_ids": [
+        "H21792"
+      ],
+      "physical_library_ids": [
+        "21792"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "H23555",
+      "source_sample_ids": [
+        "H23555"
+      ],
+      "physical_library_ids": [
+        "23555"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "H25576",
+      "source_sample_ids": [
+        "H25576"
+      ],
+      "physical_library_ids": [
+        "25576"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "H27322",
+      "source_sample_ids": [
+        "H27322"
+      ],
+      "physical_library_ids": [
+        "27322"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "H28126",
+      "source_sample_ids": [
+        "H28126"
+      ],
+      "physical_library_ids": [
+        "28126"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "H28834",
+      "source_sample_ids": [
+        "H28834"
+      ],
+      "physical_library_ids": [
+        "28834"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "H29089",
+      "source_sample_ids": [
+        "H29089"
+      ],
+      "physical_library_ids": [
+        "29089"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "C40210",
+      "source_sample_ids": [
+        "C40210"
+      ],
+      "physical_library_ids": [
+        "40210"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "C40280",
+      "source_sample_ids": [
+        "C40280"
+      ],
+      "physical_library_ids": [
+        "40280"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "C40670",
+      "source_sample_ids": [
+        "C40670"
+      ],
+      "physical_library_ids": [
+        "40670"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "Chinobo",
+      "source_sample_ids": [
+        "Chinobo-mCherry",
+        "Chinobo-mNeon"
+      ],
+      "physical_library_ids": [
+        "ChinoboC",
+        "Chinobo-mNeon"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "CongoA4B",
+      "source_sample_ids": [
+        "CongoA4B"
+      ],
+      "physical_library_ids": [
+        "CongoA4B"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "H1",
+      "source_sample_ids": [
+        "H1"
+      ],
+      "physical_library_ids": [
+        "H1"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "H9",
+      "source_sample_ids": [
+        "H9"
+      ],
+      "physical_library_ids": [
+        "H9"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "JOS3C1",
+      "source_sample_ids": [
+        "JOS3C1"
+      ],
+      "physical_library_ids": [
+        "JOS3C1"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    },
+    {
+      "sample_id": "KOLF",
+      "source_sample_ids": [
+        "KOLF"
+      ],
+      "physical_library_ids": [
+        "KOLF"
+      ],
+      "scope_status": "listed_in_current_workbook"
+    }
+  ],
+  "sample_combinations": [
+    {
+      "output_sample_id": "Chinobo",
+      "source_sample_ids": [
+        "Chinobo-mCherry",
+        "Chinobo-mNeon"
+      ],
+      "wgs_ids": [
+        "WGS_27",
+        "WGS_28"
+      ],
+      "physical_library_ids": [
+        "ChinoboC",
+        "Chinobo-mNeon"
+      ],
+      "policy": "Mark duplicates across repeated runs within each physical library; retain reporter and library read-group provenance; combine the libraries for final Chinobo calls and phase.",
+      "basis": "Explicit user instruction to combine the two reporter lines in the final result."
+    }
+  ],
+  "unresolved_historical_candidates": [
+    {
+      "sample_id": "H24759",
+      "wgs_ids": [],
+      "status": "historical_candidate_not_in_current_workbook"
+    },
+    {
+      "sample_id": "JW-Macaque",
+      "wgs_ids": [],
+      "status": "historical_candidate_not_in_current_workbook"
+    },
+    {
+      "sample_id": "20961P15_6_12_2023",
+      "wgs_ids": [],
+      "status": "historical_candidate_not_in_current_workbook"
+    },
+    {
+      "sample_id": "8861_TF2_oNGN2",
+      "wgs_ids": [],
+      "status": "historical_candidate_not_in_current_workbook"
+    },
+    {
+      "sample_id": "20961_TF2_oNGN2",
+      "wgs_ids": [],
+      "status": "historical_candidate_not_in_current_workbook"
+    }
+  ],
+  "notes": [
+    "Current workbook provides sample/library/adapter-well IDs and species/sex, but no kit identifier or UMI layout.",
+    "C4955 and C6007 have current workbook entries and observed input files, conflicting with older exclusions; retain the conflict for scope reconciliation, not automatic removal or launch.",
+    "Blank long-read paths in the pair manifest remain unresolved; not a claim that the data do not exist."
+  ]
+}

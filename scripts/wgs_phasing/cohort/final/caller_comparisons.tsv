@@ -1,0 +1,16 @@
+source	donor	input	method	snp_f1_pct	indel_f1_pct	correct	eligible
+Tet_Barney_Results.zip/scores.tsv	C8861	40	DeepVariant	97.679958	90.724034	6602	9800
+Tet_Barney_Results.zip/scores.tsv	C8861	60	DeepVariant	96.396483	90.268767	6230	9800
+Tet_Barney_Results.zip/scores.tsv	C8861	full	DeepVariant	82.099478	83.679525	3461	9800
+Tet_Barney_Results.zip/scores.tsv	C8861	40	GATK	96.951103	90.459849	6497	9800
+Tet_Barney_Results.zip/scores.tsv	C8861	60	GATK	97.225411	90.991604	6537	9800
+Tet_Barney_Results.zip/scores.tsv	C8861	full	GATK	97.247355	91.422122	6528	9800
+Tet_Barney_Results.zip/scores.tsv	C8861	40	Selective repair	97.638095	90.724034	6601	9800
+Tet_Barney_Results.zip/scores.tsv	C8861	60	Selective repair	97.72446	90.268767	6598	9800
+Tet_Barney_Results.zip/scores.tsv	C8861	full	Selective repair	97.183031	83.679525	6448	9800
+Tet_One_Rule_Results.zip/assembly.tsv	C8861	full	DeepVariant	83.92305	84.33515	1431	3524
+Tet_One_Rule_Results.zip/assembly.tsv	C8861	40	DeepVariant	99.67275	95.65930	2800	3524
+Tet_One_Rule_Results.zip/assembly.tsv	C8861	full	GATK	99.57748	95.75856	2792	3524
+Tet_One_Rule_Results.zip/assembly.tsv	H20961	full	DeepVariant	99.56353	97.04510	1930	2418
+Tet_One_Rule_Results.zip/assembly.tsv	H20961	40	DeepVariant	99.74579	97.20497	1952	2418
+Tet_One_Rule_Results.zip/assembly.tsv	H20961	full	GATK	99.72111	97.99692	1951	2418

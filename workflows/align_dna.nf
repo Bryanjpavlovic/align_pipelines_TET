@@ -2,6 +2,15 @@
 import java.util.zip.GZIPInputStream
 import java.nio.file.Files
 
+// Resolve outside the task body: an unused baseDir fallback must not alter a
+// split task's cache key when identical workflow code is staged elsewhere.
+def dna_splitter = params.splitter ?: "${baseDir}/split_read_files"
+
+/** Quote a scalar argument for the Bash task script. */
+def dna_shell_quote(value){
+    return "'" + value.toString().replace("'", "'\"'\"'") + "'"
+}
+
 // Load source-unit metadata: complete FASTQ basename -> minimap2 read-group line.
 // Collision-safe FASTQ names and this table are produced upstream.
 def rg_meta = [:]
@@ -30,7 +39,7 @@ def canonical_library_name(s){
 
 process align_dna_files{
     time { 36.hour * task.attempt }
-    cpus params.threads
+    cpus Math.max(5, params.threads as int)
     memory params.memgb + ' GB'
     errorStrategy { task.exitStatus in 137..140 ? 'retry' : 'terminate' }
     maxRetries 3
@@ -49,10 +58,19 @@ process align_dna_files{
     tuple val(lib), file("${basename}_${num}_sorted.bam"), file("${basename}_${num}_sorted.bam.bai")
 
     script:
+    // -t is the mapper pool; also allow its I/O thread and the three SAM workers.
+    def mapper_threads = Math.max(1, (task.cpus as int) - 4)
+    def sort_memory = Math.max(1, (task.memory.toMega() * 0.60 / 2) as long)
+    def hts_threads = Math.max(0, (task.cpus as int) - 1)
     """
-    minimap2 -t ${params.threads} -a -x sr -R "${rg_string}" ${idx} ${r1} ${r2} \
-| samtools sort -n - | samtools fixmate -m - - | samtools sort -o ${basename}_${num}_sorted.bam
-    samtools index ${basename}_${num}_sorted.bam    
+    set -eo pipefail
+    mkdir -p tmp
+    minimap2 -t ${mapper_threads} -a -x sr -R ${dna_shell_quote(rg_string)} ${dna_shell_quote(idx)} ${dna_shell_quote(r1)} ${dna_shell_quote(r2)} \
+| samtools sort -n -u -@ 0 -m ${sort_memory}M -T "\$PWD/tmp/name" - \
+| samtools fixmate -m -u - - \
+| samtools sort -@ 0 -m ${sort_memory}M -T "\$PWD/tmp/coordinate" -o ${dna_shell_quote(basename + '_' + num + '_sorted.bam')}
+    samtools quickcheck -v ${dna_shell_quote(basename + '_' + num + '_sorted.bam')}
+    samtools index -@ ${hts_threads} ${dna_shell_quote(basename + '_' + num + '_sorted.bam')}
     """    
    
 }
@@ -73,15 +91,20 @@ process cat_dna_bams{
     tuple val(lib), file("${lib}_merged.bam"), file("${lib}_merged.bam.bai")
 
     script:
+    def hts_threads = Math.max(0, (task.cpus as int) - 1)
+    def bam_args = bams.collect { dna_shell_quote(it) }.join(' ')
     """
-    samtools merge -@ ${params.threads} ${lib}_merged.bam ${bams}
-    samtools index ${lib}_merged.bam
+    set -eo pipefail
+    samtools merge -c -@ ${hts_threads} ${dna_shell_quote(lib + '_merged.bam')} ${bam_args}
+    samtools quickcheck -v ${dna_shell_quote(lib + '_merged.bam')}
+    samtools index -@ ${hts_threads} ${dna_shell_quote(lib + '_merged.bam')}
     """
 }
 
 process dna_mkdup{
     time '24h'
     cpus params.threads
+    memory params.memgb + ' GB'
     
     input:
     tuple val(lib),
@@ -93,12 +116,17 @@ process dna_mkdup{
     output:
     tuple val(lib),
     file("${lib}.bam"),
-    file("${lib}.bam.bai")
+    file("${lib}.bam.bai"),
+    file("${lib}.markdup.txt")
 
     script:
+    def hts_threads = Math.max(0, (task.cpus as int) - 1)
     """
-    samtools markdup -@ ${params.threads} -m t ${bam} ${lib}.bam
-    samtools index ${lib}.bam    
+    set -eo pipefail
+    mkdir -p tmp
+    samtools markdup -@ ${hts_threads} -m t -s -f ${dna_shell_quote(lib + '.markdup.txt')} -T "\$PWD/tmp/markdup" ${dna_shell_quote(bam)} ${dna_shell_quote(lib + '.bam')}
+    samtools quickcheck -v ${dna_shell_quote(lib + '.bam')}
+    samtools index -@ ${hts_threads} ${dna_shell_quote(lib + '.bam')}
     """
 }
 
@@ -178,6 +206,7 @@ process cat_vcf{
 process mm2_idx{
     time 2.hour
     cpus 1
+    memory params.memgb + ' GB'
 
     input:
     path(fa)
@@ -187,12 +216,13 @@ process mm2_idx{
 
     script:
     """
-    if [ \$( file -L --mime-type -b ${fa} | grep "gzip" | wc -l ) -gt 0 ]; then 
-        zcat ${fa} > genome_unzip.fa
+    set -eo pipefail
+    if file -L --mime-type -b ${dna_shell_quote(fa)} | grep -q 'gzip'; then
+        gzip -dc ${dna_shell_quote(fa)} > genome_unzip.fa
     else 
-        cp ${fa} genome_unzip.fa
+        cp ${dna_shell_quote(fa)} genome_unzip.fa
     fi
-    minimap2 -d ${fa}.mm2 genome_unzip.fa
+    minimap2 -t ${Math.max(1, (task.cpus as int) - 1)} -x sr -I 8G -d ${dna_shell_quote(fa.toString() + '.mm2')} genome_unzip.fa
     """
 }
 
@@ -235,7 +265,8 @@ process split_reads{
 
     script:
     """
-    ${baseDir}/split_read_files -1 ${r1} -2 ${r2} -o . -n ${params.num_chunks}
+    set -eo pipefail
+    ${dna_shell_quote(dna_splitter)} -1 ${dna_shell_quote(r1)} -2 ${dna_shell_quote(r2)} -o . -n ${params.num_chunks}
     """
 }
 

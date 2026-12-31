@@ -28,7 +28,9 @@ Use the final donor and native chromosome routes for analyses of phased variants
 
 The nuclear manifest covers **671 donor–chromosome routes and 178,464,251 records**. Autosomes account for 170,885,709 records and sex chromosomes for 7,578,542. Variant records can be filtered, unphased or homozygous. The BCF export preserves these records, along with genotype and phase fields. It creates independent files without symlinks back to the working directories.
 
-For each rebuilt donor use `bcf/<donor>.autosomes.bcf` for autosomes and `bcf/<donor>.sex.bcf` for X and Y when present. The two caller headers can define fields differently. Separate files preserve the definitions and exclude superseded autosomes. For each retained donor use `bcf/<donor>.nuclear.bcf`. This yields 50 BCFs with 50 matching `.bcf.csi` indexes. The set has four reference coordinate systems. Even a successful lookup of a similarly named contig on another reference does not establish equivalent coordinates.
+Use **one indexed nuclear BCF per donor**, `bcf/<donor>.nuclear.bcf` and `bcf/<donor>.nuclear.bcf.csi`. The primary directory contains **28 BCFs and 28 indexes**. For the 22 rebuilt donors, each file combines the final autosomes with the original X and, where assigned, Y. The other six donors retain their original nuclear records. Superseded autosomes and mitochondrial records stay out of the export. The original VCFs and separate mitochondrial products remain in place.
+
+Each file contains one sample. Its contigs follow the donor's native FASTA index. The set has four reference coordinate systems. Even a successful lookup of a similarly named contig on another reference does not establish equivalent coordinates.
 
 The optional **preliminary 40× DeepVariant comparison** is a separate release under `preliminary_40x/`. Its own `panel.tsv`, `manifest.json`, `sources.json` and `SHA256SUMS` cover three autosomal BCFs and matching CSI indexes. The primary manifest continues to select the 28 final donors. Use the specific manifest for each analysis instead of recursively collecting BCFs.
 
@@ -45,10 +47,10 @@ To read Barney on the cluster after publication, select the route explicitly.
 ```bash
 cd /mnt/beegfs/genomes_annotations/Tetraploid_Donor_LinePhased
 awk -F '\t' '$1=="C8861" && $3=="CM054434.2"' panel.tsv
-bcftools query -r CM054434.2:1000000-1100000 -f '%CHROM\t%POS\t%REF\t%ALT\t%FILTER[\t%GT\t%PS\t%PHS]\n' bcf/C8861.autosomes.bcf
+bcftools query -r CM054434.2:1000000-1100000 -f '%CHROM\t%POS\t%REF\t%ALT\t%FILTER[\t%GT\t%PS\t%PHS]\n' bcf/C8861.nuclear.bcf
 ```
 
-In Python, `manifest["donors"][donor]["contigs"][chrom]` gives `bcf` and `csi`. The original VCF manifest uses `vcf` and `csi` at that level. Restrict queries to the assigned contig. A header can list other reference sequences. Before export, the final VCF manifest is the authoritative way to combine autosomes and sex chromosomes. A rebuilt donor's `primary_vcf` alone omits sex chromosomes.
+In Python, `manifest["donors"][donor]["contigs"][chrom]` gives `bcf` and `csi`. The original VCF manifest uses `vcf` and `csi` at that level. In the BCF manifest (`tet_native_bcf_v2`), every contig for a donor points to the same file. The `origin` field identifies which caller product supplied the record. The `role` column keeps the existing chromosome categories. Before export, the final VCF manifest is the authoritative way to combine autosomes and sex chromosomes. A rebuilt donor's `primary_vcf` alone omits sex chromosomes.
 
 - **For relative phase** require two appropriate heterozygotes with a phased GT separator and the same explicit nonmissing PS within one donor, product and chromosome. Equal PS numbers on separate contigs are unrelated. Different PS values can interleave along the chromosome. A singleton PS cannot establish a pairwise relationship.
 - **For parental origin** consult the parent and integration ledgers. `PHS` gives input provenance. A first allele in GT can reflect a local convention. Never interpret all first alleles as maternal or as a particular species.
@@ -372,7 +374,13 @@ python3 -B scripts/wgs_phasing/publish_phase_panel.py status
 
 With `--with-dv40`, the three comparison conversions depend on successful primary publication. A separate publication step verifies all 69 autosomal streams against the archived 40× audit and compares reference sequence hashes against the final panel. It adds only the comparison subdirectory. If the primary panel already exists, repeat the same command to add missing comparison work. Run `sha256sum -c SHA256SUMS` separately in each release directory. The checksums in the parent directory cover the final panel only.
 
-The converter checks each source stream against its record count and SHA-256, preserves GT, PS and PHS, reads back the indexed BCF and compares every decoded row with the parsed source. It checks the FASTA dictionary, records sequence digests, verifies file checksums and writes `SHA256SUMS`. Until `status` reports publication, continue using the verified VCF routing. A repeated launch skips completed donors and leaves published releases unchanged. After a failure, inspect `/mnt/beegfs/genomes_annotations/.Tetraploid_Donor_LinePhased.publish/` and repeat the launch after resolving the cause. To recheck archived bytes, run `sha256sum -c SHA256SUMS` from the published directory on a compute node.
+The converter reads only the chromosome routes in the verified manifest. It checks each source record count and SHA-256 against the original audit. It writes the original allele order, ploidy, genotype separators and phase annotations without calling variants or recomputing phase. `GT`, `PS` and `PHS` keep their names. A phase field with incompatible type or cardinality stops the export. Phase sets remain local to a donor and chromosome.
+
+Each donor's `source_headers` in `manifest.json` retains the source VCF headers by origin. Compatible declarations share a field name. If another INFO or FORMAT declaration has conflicting type or cardinality, or a FILTER has a different definition, the production field receives a `PROD_` prefix with a numeric suffix if needed. `field_aliases` records each rename by origin, section and original ID. The values stay intact. For example, inspect `manifest["donors"]["C8861"]["field_aliases"]` when comparing caller annotations.
+
+The converter reads back each indexed chromosome and checks the full decoded rows against the parsed source after accounting for field aliases. Publication also verifies the FASTA dictionary, sequence digests and file checksums. Each donor must have exactly one BCF and its CSI. An older split release or staging area must be left in place. Use a fresh `--destination` in that case.
+
+Until `status` reports publication, continue using the verified VCF routing. A repeated launch skips completed donors and leaves published releases unchanged. After a failure, inspect `/mnt/beegfs/genomes_annotations/.Tetraploid_Donor_LinePhased.publish/` and repeat the launch after resolving the cause. To recheck archived bytes, run `sha256sum -c SHA256SUMS` from the published directory on a compute node.
 
 For a plot-only refresh on a system with Python and Matplotlib, run from the repository root.
 

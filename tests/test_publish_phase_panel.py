@@ -33,7 +33,7 @@ class Preliminary(unittest.TestCase):
     def setUp(self):
         source = Path(export.__file__).parent / "cohort" / "final" / "preliminary_40x.json"
         self.data = json.loads(source.read_bytes())
-        self.final = dict(schema="tet_native_bcf_v1", donors={})
+        self.final = dict(schema="tet_native_bcf_v2", donors={})
         for d, spec in self.data["donors"].items():
             contigs = {c: dict(origin="final_panel_autosomal") for c in spec["contigs"]}
             contigs["CM054457.2"] = dict(origin="production")
@@ -139,48 +139,122 @@ class Publish(unittest.TestCase):
         )
         self.panel = dict(donors={"H1": self.spec}, algorithm="test", scope="nuclear", accuracy="test")
 
-    def vcf(self, origin, fields):
+    def vcf(self, origin, fields, phs_number="1"):
         path = self.work / (origin + ".vcf.gz")
         kind = "Integer" if origin == "production" else "Float"
         header = f"""##fileformat=VCFv4.2
-##contig=<ID=chr1,length=4>
 ##contig=<ID=chrX>
+##contig=<ID=chr1,length=4>
+##contig=<ID=chrM,length=3>
 ##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
-##FORMAT=<ID=PS,Number=1,Type=Integer,Description="Phase set">
-##FORMAT=<ID=PHS,Number=1,Type=String,Description="Source">
+##FORMAT=<ID=PS,Number=1,Type=Integer,Description="Phase set in {origin}">
+##FORMAT=<ID=PHS,Number={phs_number},Type=String,Description="Source in {origin}">
+##INFO=<ID=XX,Number=1,Type={kind},Description="Information">
+##FORMAT=<ID=PL,Number=G,Type=Integer,Description="Genotype likelihoods">
+##FILTER=<ID=Test,Description="Filter from {origin}">
+##INFO=<ID=NOTE,Number=1,Type=String,Description="Free text">
 ##FORMAT=<ID=XX,Number=1,Type={kind},Description="Other">
 #CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tH1
 """
         routes = {}
         with pysam.BGZFile(str(path), "wb") as f:
             f.write(header.encode())
-            for c, value in fields.items():
+            for c in ("chrX", "chr1"):
+                if c not in fields:
+                    continue
+                value = fields[c]
                 row = f"{c}\t2\t.\tC\tA\t90.00\tPASS\t.\tGT:PS:PHS:XX\t{value}\n".encode()
+                if c == "chrX":
+                    row += b"chrX\t3\tXX\tG\tT,GA\t.\tTest\tXX=13;NOTE=XX\tGT:PS:PHS:XX:PL\t2|1:2:READ:8:90,80,70,60,0,40\n"
+                    row += b"chrX\t3\t.\tG\tA\t.\t.\t.\tGT:PS:PHS\t.|1:2:READ\n"
+                    row += b"chrX\t4\t.\tT\tC\t.\tPASS\t.\tGT:PS:PHS\t0/1:.:UNPHASED\n"
                 f.write(row)
                 routes[c] = dict(
                     origin=origin,
                     vcf=str(path),
                     csi=str(path) + ".csi",
-                    records=1,
+                    records=row.count(b"\n"),
                     records_sha256=hashlib.sha256(row).hexdigest(),
                 )
-        pysam.tabix_index(str(path), preset="vcf", csi=True)
+        pysam.tabix_index(str(path), preset="vcf", csi=True, force=True)
         return routes
 
-    def test_separate_headers_no_stale_autosomes(self):
+    def test_one_indexed_file_no_stale_autosomes(self):
         export.convert(self.work, "H1", self.spec)
         self.assertTrue(export.completed(self.work, "H1"))
         export.publish(self.work, self.dest, self.panel)
         m = json.loads((self.dest / "manifest.json").read_text())
-        routes = m["donors"]["H1"]["contigs"]
+        self.assertEqual(m["schema"], "tet_native_bcf_v2")
+        donor = m["donors"]["H1"]
+        routes = donor["contigs"]
+        self.assertEqual(set(donor["files"]), {"bcf/H1.nuclear.bcf", "bcf/H1.nuclear.bcf.csi"})
+        self.assertEqual(routes["chr1"]["bcf"], routes["chrX"]["bcf"])
+        self.assertEqual([routes[c]["role"] for c in ("chr1", "chrX")], ["autosomes", "sex"])
+        self.assertEqual(
+            donor["field_aliases"]["production"],
+            {"FORMAT": {"XX": "PROD_XX_2"}, "INFO": {"XX": "PROD_XX"}, "FILTER": {"Test": "PROD_Test"}},
+        )
+        for name in ("production", "final_panel_autosomal"):
+            self.assertIn("Source in " + name, "\n".join(donor["source_headers"][name]))
         with pysam.VariantFile(str(self.dest / routes["chr1"]["bcf"])) as bcf:
             (record,) = bcf.fetch("chr1")
             self.assertEqual(dict(record.samples["H1"]), dict(GT=(1, 0), PS=2, PHS="READ", XX=2.75))
             self.assertTrue(record.samples["H1"].phased)
-        with pysam.VariantFile(str(self.dest / routes["chrX"]["bcf"])) as bcf:
-            self.assertEqual([r.contig for r in bcf], ["chrX"])
-            self.assertEqual(next(bcf.fetch("chrX")).samples["H1"]["GT"], (1,))
+            self.assertEqual(list(bcf.header.contigs), ["chr1", "chrX"])
+            hap, multi, partial, unphased = bcf.fetch("chrX")
+            self.assertEqual(dict(hap.samples[0]), dict(GT=(1,), PS=None, PHS="INELIGIBLE", PROD_XX_2=9))
+            self.assertEqual(multi.id, "XX")
+            self.assertEqual(multi.alleles, ("G", "T", "GA"))
+            self.assertEqual(list(multi.filter), ["PROD_Test"])
+            self.assertEqual(dict(multi.info), dict(PROD_XX=13, NOTE="XX"))
+            self.assertEqual(multi.samples[0]["PL"], (90, 80, 70, 60, 0, 40))
+            self.assertEqual(export.phase(str(multi)), ("2|1", "2", "READ"))
+            self.assertEqual(export.phase(str(partial)), (".|1", "2", "READ"))
+            self.assertEqual(export.phase(str(unphased)), ("0/1", ".", "UNPHASED"))
         subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=self.dest, check=True)
+
+    def test_incompatible_phase_tag_stops_publication(self):
+        old = self.vcf(
+            "production", {"chr1": "0|1:2:FAMILY:12", "chrX": "1:.:INELIGIBLE:9"}, phs_number="."
+        )
+        self.spec["contigs"]["chrX"] = old["chrX"]
+        with self.assertRaisesRegex(ValueError, "FORMAT/PHS"):
+            export.convert(self.work, "H1", self.spec)
+        self.assertFalse(export.completed(self.work, "H1"))
+        self.assertFalse(list((self.work / "pending/bcf").iterdir()))
+
+    def test_swapping_phased_alleles_after_source_verification_is_detected(self):
+        rename = export.rename_fields
+
+        def corrupted(line, aliases):
+            # Simulate a writer that flips phased allele order on the way into BCF.
+            if not line.endswith("\n"):
+                line = line.replace("\t1|0:2:READ", "\t0|1:2:READ")
+            return rename(line, aliases)
+
+        with patch.object(export, "rename_fields", side_effect=corrupted):
+            with self.assertRaisesRegex(ValueError, "BCF round trip differs"):
+                export.convert(self.work, "H1", self.spec)
+        self.assertFalse(export.completed(self.work, "H1"))
+        self.assertFalse(list((self.work / "pending/bcf").iterdir()))
+
+    def test_never_reuse_split_or_stale_receipt(self):
+        export.convert(self.work, "H1", self.spec)
+        receipt = self.work / "H1.json"
+        rec = json.loads(receipt.read_bytes())
+        rec.pop("schema")
+        receipt.write_text(json.dumps(rec))
+        self.assertFalse(export.completed(self.work, "H1"))
+        rec["schema"] = export.FINAL_SCHEMA
+        rec["contigs"]["chr1"]["bcf"] = "bcf/H1.autosomes.bcf"
+        receipt.write_text(json.dumps(rec))
+        self.assertFalse(export.completed(self.work, "H1"))
+        rec["contigs"]["chr1"]["bcf"] = "bcf/H1.nuclear.bcf"
+        rec["contigs"]["chr1"]["source_records_sha256"] = "0" * 64
+        receipt.write_text(json.dumps(rec))
+        with self.assertRaisesRegex(ValueError, "Stale export receipt"):
+            export.publish(self.work, self.dest, self.panel)
+        self.assertFalse(self.dest.exists())
 
     def test_carry_and_do_not_overwrite(self):
         self.spec.update(action="carry_unchanged_user_excluded", contigs=self.old)

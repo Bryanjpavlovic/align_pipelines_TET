@@ -12,8 +12,10 @@ import re
 import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
+from contextlib import ExitStack
 from functools import lru_cache
 from itertools import zip_longest
 from pathlib import Path
@@ -83,6 +85,7 @@ def read_panel(archive):
     return panel
 
 
+FINAL_SCHEMA = "tet_native_bcf_v2"
 DV40 = "preliminary_40x"
 DV40_COUNTS = {"C40280": 10332177, "C8861": 9173627, "C3649": 6643609}
 DV40_SCHEMA = "tet_preliminary_dv40_bcf_v1"
@@ -108,7 +111,7 @@ def comparison_panel(source, final):
         source["target_x"] == 40 and source["donors"].keys() == DV40_COUNTS.keys(),
         "Unexpected 40x comparison set",
     )
-    require(final["schema"] == "tet_native_bcf_v1", "Expected a published final panel")
+    require(final["schema"] == FINAL_SCHEMA, "Expected a published final panel")
     donors = {}
     for d, old in source["donors"].items():
         base = final["donors"][d]
@@ -129,7 +132,6 @@ def comparison_panel(source, final):
             f"Wrong 40x counts for {d}",
         )
         routes = {c: dict(r, vcf=vcf, csi=vcf + ".csi", origin=DV40) for c, r in old["contigs"].items()}
-        # The audit lists contigs lexicographically. Order the BCF by source header RID.
         binding = dict(
             sample=d,
             reference=ref,
@@ -147,18 +149,7 @@ def comparison_panel(source, final):
 
 
 def groups(spec):
-    if spec["action"] == DV40:
-        return {"dv40.autosomes": spec["contigs"]}
-    # The former nuclear VCF contains superseded autosomes. Export only routed records.
-    result = {}
-    for c, r in spec["contigs"].items():
-        role = (
-            "nuclear"
-            if spec["action"] != REBUILT
-            else ("autosomes" if r["origin"] == "final_panel_autosomal" else "sex")
-        )
-        result.setdefault(role, {})[c] = r
-    return result
+    return {"dv40.autosomes" if spec["action"] == DV40 else "nuclear": spec["contigs"]}
 
 
 @lru_cache(maxsize=128)
@@ -175,54 +166,178 @@ def phase(line):
     return tuple(fields[i] if 0 <= i < len(fields) else "." for i in phase_indices(fmt))
 
 
-def encode(donor, routes, lengths, output):
-    """Check raw VCF rows against the original audit and BCF against parsed VCF rows."""
+def merged_header(donor, sources, order, routes, lengths, reference):
+    """Give routed records one dictionary, keeping conflicting caller fields distinct."""
+    import pysam
+
+    header = pysam.VariantHeader()
+    header.add_line("##reference=" + reference)
+    for chrom in order:
+        header.contigs.add(chrom, length=lengths[chrom], tetOrigin=routes[chrom]["origin"])
+    header.add_sample(donor)
+
+    # Header indices are local to each VCF. Resolve fields by section and name only.
+    definitions = []
+    reserved = set()
+    for origin, src in sources.items():
+        for record in src.header.records:
+            section = record.key
+            if section == "final_panel_algorithm" and origin == "final_panel_autosomal":
+                header.add_line(str(record).rstrip())
+            if section not in {"INFO", "FORMAT", "FILTER", "ALT"}:
+                continue
+            attrs = dict(record.items())
+            name = attrs["ID"]
+            if (section, name) == ("FILTER", "PASS"):
+                continue  # Provided by VariantHeader.
+            reserved.add(name)
+            definitions.append((origin, section, name, attrs, str(record).rstrip()))
+
+    aliases = {origin: {} for origin in sources}
+    seen = {}
+    protected = {"GT", "PS", "PHS", "PGT", "PID", "HP", "PQ"}
+    shared_phase = {
+        "PS": ("Integer", "Phase set within this sample and contig"),
+        "PHS": ("String", "Phase evidence or unphased status as recorded by the source"),
+    }
+    for origin, section, name, attrs, line in definitions:
+        key = section, name
+        signature = (attrs.get("Number"), attrs.get("Type"))
+        if len(sources) > 1 and section == "FORMAT" and name in shared_phase:
+            kind, description = shared_phase[name]
+            require(signature == ("1", kind), f"Incompatible FORMAT/{name} definition for {donor}")
+            line = f'##FORMAT=<ID={name},Number=1,Type={kind},Description="{description}">'
+        if section == "FILTER":
+            signature = attrs.get("Description")
+        if key in seen:
+            if seen[key] == signature:
+                continue
+            require(
+                origin == "production"
+                and not (section == "FORMAT" and name in protected)
+                and key != ("INFO", "END"),
+                f"Incompatible {section}/{name} definitions for {donor}",
+            )
+            alias = "PROD_" + name
+            suffix = 2
+            while alias in reserved:
+                alias = f"PROD_{name}_{suffix}"
+                suffix += 1
+            reserved.add(alias)
+            aliases[origin].setdefault(section, {})[name] = alias
+            line, substitutions = re.subn(
+                r"([<,]ID=)" + re.escape(name) + r"(?=[,>])", lambda m: m[1] + alias, line, count=1
+            )
+            require(substitutions == 1, f"Could not rename {section}/{name}")
+        else:
+            seen[key] = signature
+        header.add_line(line)
+    return header, aliases
+
+
+def rename_fields(line, aliases):
+    """Rename keys only. Preserve the original sample, allele order and numeric text."""
+    if not aliases:
+        return line
+    fields = line.split("\t")
+    for section, names in aliases.items():
+        if section == "INFO":
+            items = []
+            for item in fields[7].split(";"):
+                key, sep, value = item.partition("=")
+                items.append(names.get(key, key) + sep + value)
+            fields[7] = ";".join(items)
+        else:
+            column, sep = (8, ":") if section == "FORMAT" else (6, ";")
+            fields[column] = sep.join(names.get(k, k) for k in fields[column].split(sep))
+    return "\t".join(fields)
+
+
+def encode(donor, routes, lengths, output, reference):
+    """Stream original rows under a reconciled header, then verify every indexed record."""
     import pysam
     import pysam.bcftools
 
-    ((vcf, csi),) = {(r["vcf"], r["csi"]) for r in routes.values()}
-    decoded = {}
-    with pysam.TabixFile(vcf, index=csi) as text, pysam.VariantFile(vcf, index_filename=csi) as src:
-        require(list(src.header.samples) == [donor], f"Wrong sample in {vcf}")
-        require(set(routes) <= set(src.header.contigs), f"Missing contig in {vcf}")
-        with pysam.VariantFile(str(output), "wb", header=src.header) as dst:
-            for c in src.header.contigs:  # BCF sorting follows the source RID dictionary.
-                if c not in routes:
-                    continue
+    order = [c for c in lengths if c in routes]
+    require(set(order) == set(routes), f"Missing reference contig for {donor}")
+    original, decoded, headers, sources, raw_sources = {}, {}, {}, {}, {}
+    with ExitStack() as stack:
+        # Resolve the new autosomal definitions first, irrespective of input JSON order.
+        for origin in sorted(
+            {r["origin"] for r in routes.values()}, key=lambda x: x != "final_panel_autosomal"
+        ):
+            ((vcf, csi),) = {(r["vcf"], r["csi"]) for r in routes.values() if r["origin"] == origin}
+            src = stack.enter_context(pysam.VariantFile(vcf, index_filename=csi))
+            require(list(src.header.samples) == [donor], f"Wrong sample in {vcf}")
+            sources[origin] = src
+            raw_sources[origin] = stack.enter_context(pysam.TabixFile(vcf, index=csi))
+            # Preserve the complete original declarations, descriptions and command lines.
+            headers[origin] = list(raw_sources[origin].header)
+        header, aliases = merged_header(donor, sources, order, routes, lengths, reference)
+        # Feed the original text directly to HTSlib to avoid rounding floats, rewriting GT
+        # or using numeric tag/contig IDs from the wrong dictionary. No intermediate VCF.
+        encoder = (
+            "import sys, pysam.bcftools as b; "
+            'b.view("--no-version", "-Ob", "-o", sys.argv[1], "-", catch_stdout=False)'
+        )
+        with subprocess.Popen(
+            [sys.executable, "-B", "-c", encoder, str(output)], stdin=subprocess.PIPE, bufsize=1 << 20
+        ) as writer:
+            writer.stdin.write(str(header).encode())
+            for c in order:
+                route = routes[c]
+                origin = route["origin"]
+                src, text = sources[origin], raw_sources[origin]
                 require(
-                    src.header.contigs[c].length in (None, lengths[c]),
-                    f"Wrong reference length for {donor} {c}",
+                    c in src.header.contigs and src.header.contigs[c].length in (None, lengths[c]),
+                    f"Invalid source dictionary for {donor} {c}",
                 )
                 raw, canonical, n = hashlib.sha256(), hashlib.sha256(), 0
                 lines = text.fetch(c) if c in text.contigs else ()
                 for line, rec in zip_longest(lines, src.fetch(c)):
-                    if line is None or rec is None or rec.contig != c or rec.pos > lengths[c]:
-                        raise ValueError(f"Invalid record or CSI for {vcf} {c}")
+                    if line is None or rec is None or rec.contig != c or not 1 <= rec.pos <= lengths[c]:
+                        raise ValueError(f"Invalid record or CSI for {donor} {c}")
                     raw.update((line + "\n").encode())
                     parsed = str(rec)
                     if phase(line) != phase(parsed):
                         raise ValueError(f"Phase changed during parsing at {donor} {c} {rec.pos}")
                     canonical.update(parsed.encode())
-                    dst.write(rec)
+                    writer.stdin.write((rename_fields(line, aliases[origin]) + "\n").encode())
                     n += 1
                 require(
-                    n == routes[c]["records"] and raw.hexdigest() == routes[c]["records_sha256"],
+                    n == route["records"] and raw.hexdigest() == route["records_sha256"],
                     f"Source differs from the panel receipt for {donor} {c}",
                 )
-                decoded[c] = canonical.hexdigest()
+                original[c] = canonical.hexdigest()
+            writer.stdin.close()
+            require(writer.wait() == 0, f"BCF encoding failed for {donor}")
     pysam.bcftools.index("--csi", str(output))
     with pysam.VariantFile(str(output)) as check:
-        require(list(check.header.samples) == [donor], f"Wrong BCF sample for {donor}")
-        for c in decoded:
+        require(
+            list(check.header.samples) == [donor]
+            and list(check.header.contigs) == order
+            and all(check.header.contigs[c].length == lengths[c] for c in order),
+            f"Wrong BCF sample or dictionary for {donor}",
+        )
+        for c in order:
+            reverse = {
+                section: {dst: src for src, dst in fields.items()}
+                for section, fields in aliases[routes[c]["origin"]].items()
+            }
             seen, n = hashlib.sha256(), 0
+            restored = hashlib.sha256() if reverse else seen
             for rec in check.fetch(c):
-                seen.update(str(rec).encode())
+                line = str(rec)
+                seen.update(line.encode())
+                if reverse:
+                    restored.update(rename_fields(line, reverse).encode())
                 n += 1
             require(
-                n == routes[c]["records"] and seen.hexdigest() == decoded[c],
+                n == routes[c]["records"] and restored.hexdigest() == original[c],
                 f"BCF round trip differs for {donor} {c}",
             )
-    return decoded
+            decoded[c] = seen.hexdigest()
+    return decoded, headers, aliases
 
 
 def convert(work, donor, spec):
@@ -250,25 +365,33 @@ def convert(work, donor, spec):
     )
     routes, files = {}, {}
     with tempfile.TemporaryDirectory(dir=work) as tmp:
-        for role, subset in groups(spec).items():
-            out = Path(tmp) / f"{donor}.{role}.bcf"
-            for c, digest in encode(donor, subset, lengths, out).items():
-                r = subset[c]
-                routes[c] = dict(
-                    role=role,
-                    bcf="bcf/" + out.name,
-                    csi="bcf/" + out.name + ".csi",
-                    records=r["records"],
-                    origin=r["origin"],
-                    length=lengths[c],
-                    source_records_sha256=r["records_sha256"],
-                    decoded_sha256=digest,
-                )
+        ((role, subset),) = groups(spec).items()
+        out = Path(tmp) / f"{donor}.{role}.bcf"
+        decoded, headers, aliases = encode(donor, subset, lengths, out, spec["reference"])
+        for c, digest in decoded.items():
+            r = subset[c]
+            routes[c] = dict(
+                role=(
+                    role
+                    if spec["action"] != REBUILT
+                    else ("autosomes" if r["origin"] == "final_panel_autosomal" else "sex")
+                ),
+                bcf="bcf/" + out.name,
+                csi="bcf/" + out.name + ".csi",
+                records=r["records"],
+                origin=r["origin"],
+                length=lengths[c],
+                source_records_sha256=r["records_sha256"],
+                decoded_sha256=digest,
+            )
         for path in Path(tmp).iterdir():
             rel = "bcf/" + path.name
             files[rel] = dict(bytes=path.stat().st_size, sha256=checksum(path))
             os.replace(path, work / "pending" / rel)
         record = dict(
+            schema=DV40_SCHEMA if spec["action"] == DV40 else FINAL_SCHEMA,
+            source_headers=headers,
+            field_aliases=aliases,
             contigs=routes,
             action=spec["action"],
             species=spec["species"],
@@ -279,16 +402,31 @@ def convert(work, donor, spec):
             pysam=pysam.__version__,
         )
         receipt = Path(tmp) / "receipt.json"
-        receipt.write_text(json.dumps(record, sort_keys=True))
+        receipt.write_text(json.dumps(record))
         os.replace(receipt, work / (donor + ".json"))
     print(donor, "verified", len(routes), "contigs")
+
+
+def single_file(donor, rec, schema):
+    if rec.get("schema") != schema or (rec["action"] == DV40) != (schema == DV40_SCHEMA):
+        return False
+    role = "dv40.autosomes" if schema == DV40_SCHEMA else "nuclear"
+    bcf = f"bcf/{donor}.{role}.bcf"
+    return (
+        set(rec["files"]) == {bcf, bcf + ".csi"}
+        and bool(rec["contigs"])
+        and all(r["bcf"] == bcf and r["csi"] == bcf + ".csi" for r in rec["contigs"].values())
+    )
 
 
 def completed(work, donor):
     receipt = work / (donor + ".json")
     if not receipt.is_file():
         return False
-    for rel, info in json.loads(receipt.read_bytes())["files"].items():
+    rec = json.loads(receipt.read_bytes())
+    if not single_file(donor, rec, DV40_SCHEMA if rec.get("action") == DV40 else FINAL_SCHEMA):
+        return False
+    for rel, info in rec["files"].items():
         path = work / "pending" / rel
         if not path.is_file() or path.stat().st_size != info["bytes"]:
             return False
@@ -299,11 +437,14 @@ README = """# Native nuclear phase panel
 
 Look up donor and contig in panel.tsv or manifest.json (donors → donor → contigs → native contig).
 BCF and CSI paths are relative to this directory. Each BCF has a single sample.
-Use only the routed contigs. A header can list other chromosomes of the reference.
-Rebuilt donors have separate autosomal and sex files because the caller headers differ.
-Retained donors have one nuclear file. Keep whole-genome references in native coordinates.
+Use bcf/<donor>.nuclear.bcf and its matching .bcf.csi for each of the 28 donors.
+Only assigned native nuclear contigs are included, in reference order.
+For rebuilt donors the final autosomes and original X and Y where present share one file.
+The origin column identifies the source of each chromosome. The donor entry in manifest.json
+preserves source_headers and lists any conflicting production tags renamed under field_aliases.
+The optional preliminary_40x/ directory has its own manifest and three autosome-only controls.
 
-    bcftools view -r chr1:1000000-1100000 bcf/H20961.autosomes.bcf
+    bcftools view -r chr1:1000000-1100000 bcf/H20961.nuclear.bcf
 
 Use the GT phase separator and PS within one donor, chromosome and file.
 PHS records evidence provenance. Phase order alone does not identify a parent.
@@ -346,18 +487,20 @@ def publish(work, dest, panel, *, comparison=False):
     for donor, spec in sorted(panel["donors"].items()):
         require(completed(work, donor), f"Incomplete donor {donor}")
         rec = json.loads((work / (donor + ".json")).read_bytes())
-        require(set(rec["contigs"]) == set(spec["contigs"]), f"Route mismatch for {donor}")
-        if comparison:
-            require(
-                rec["action"] == DV40
-                and all(
-                    r["origin"] == DV40
-                    and r["records"] == spec["contigs"][c]["records"]
-                    and r["source_records_sha256"] == spec["contigs"][c]["records_sha256"]
-                    for c, r in rec["contigs"].items()
-                ),
-                f"Stale comparison receipt for {donor}",
-            )
+        require(
+            single_file(donor, rec, DV40_SCHEMA if comparison else FINAL_SCHEMA)
+            and rec["action"] == spec["action"]
+            and rec["reference"] == spec["reference"]
+            and rec["species"] == spec["species"]
+            and set(rec["contigs"]) == set(spec["contigs"])
+            and all(
+                r["origin"] == spec["contigs"][c]["origin"]
+                and r["records"] == spec["contigs"][c]["records"]
+                and r["source_records_sha256"] == spec["contigs"][c]["records_sha256"]
+                for c, r in rec["contigs"].items()
+            ),
+            f"Stale export receipt for {donor}",
+        )
         for rel, info in rec["files"].items():
             if checksum(pending / rel) != info["sha256"]:
                 (work / (donor + ".json")).unlink()  # Re-export this donor on the next launch.
@@ -369,7 +512,7 @@ def publish(work, dest, panel, *, comparison=False):
         "Unexpected files in pending BCF directory",
     )
     manifest = dict(
-        schema=DV40_SCHEMA if comparison else "tet_native_bcf_v1",
+        schema=DV40_SCHEMA if comparison else FINAL_SCHEMA,
         algorithm=panel["algorithm"],
         scope=panel["scope"],
         accuracy=panel["accuracy"],
@@ -439,12 +582,28 @@ python3 -c 'import pysam, pysam.bcftools'
 def check_published(dest, schema):
     require(dest.is_dir() and not dest.is_symlink(), f"Unexpected publication path {dest}")
     m = json.loads((dest / "manifest.json").read_bytes())
-    require(m["schema"] == schema and (dest / "SHA256SUMS").is_file(), f"Unrecognized directory {dest}")
+    require(
+        m["schema"] == schema and (dest / "SHA256SUMS").is_file(),
+        f"Incompatible release at {dest}. Keep it and use a new --destination.",
+    )
     if schema == DV40_SCHEMA:
         require(set(m["donors"]) == set(DV40_COUNTS), "Incomplete comparison")
-    for spec in m["donors"].values():
+    else:
+        require(
+            len(m["donors"]) == 28 and sum(len(r["contigs"]) for r in m["donors"].values()) == 671,
+            "Incomplete final release",
+        )
+    expected = {rel for spec in m["donors"].values() for rel in spec["files"]}
+    require(
+        {f"bcf/{p.name}" for p in (dest / "bcf").iterdir()} == expected, "Unexpected BCF directory contents"
+    )
+    for donor, spec in m["donors"].items():
+        require(single_file(donor, spec, schema), f"Expected one indexed BCF for {donor}")
         for rel, file in spec["files"].items():
-            require((dest / rel).stat().st_size == file["bytes"], f"Published file size changed {rel}")
+            require(
+                (dest / rel).is_file() and (dest / rel).stat().st_size == file["bytes"],
+                f"Published file size changed {rel}",
+            )
     print("Published", len(m["donors"]), "donors. See", dest / "panel.tsv")
 
 
@@ -492,7 +651,7 @@ def main():
     published = os.path.lexists(dest)
     lock_path = work / "launch.lock"
     if published:
-        check_published(dest, "tet_native_bcf_v1")
+        check_published(dest, FINAL_SCHEMA)
         if os.path.lexists(comparison_dest):
             check_published(comparison_dest, DV40_SCHEMA)
             return
@@ -557,6 +716,17 @@ def main():
                 + (" with --with-dv40." if comparison_source.exists() else ".")
             )
             return
+        layout = work / "layout"
+        if layout.exists():
+            require(
+                layout.read_text().strip() == FINAL_SCHEMA, "Incompatible export. Choose a new --destination."
+            )
+        else:
+            require(
+                not (work / "export.py").exists() and not pending.exists(),
+                "Older export staged here. Keep it and use a new --destination.",
+            )
+            layout.write_text(FINAL_SCHEMA + "\n")
         copies = [(Path(__file__), work / "export.py")]
         if not published:
             (pending / "bcf").mkdir(parents=True, exist_ok=True)
@@ -594,7 +764,7 @@ def main():
                 str(work),
                 "--partition",
                 a.partition,
-                "--cpus-per-task=1",
+                "--cpus-per-task=2" if task.endswith("_convert") else "--cpus-per-task=1",
                 "--mem=4G",
                 "--time",
                 a.time,
